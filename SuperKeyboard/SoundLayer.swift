@@ -1,0 +1,115 @@
+//
+//  SoundLayer.swift
+//  SuperKeyboard
+//
+//  Created by muge on 2026/4/15.
+//
+
+import Foundation
+import AVFoundation
+
+struct SoundLayer {
+    
+    enum LayerType {
+        case attack
+        case body
+        case resonance
+        case release
+    }
+    
+    let type: LayerType
+    let samples: [AVAudioPCMBuffer]
+    let volumeRange: ClosedRange<Float> = 0.9...1.1 // ±10%
+    let pitchRange: ClosedRange<Float> = 0.97...1.03 // ±3%
+    let delayRange: ClosedRange<TimeInterval> = 0...0.01 // 0-10ms
+    
+    init(type: LayerType, sampleFiles: [String]) {
+        self.type = type
+        self.samples = sampleFiles.compactMap { SoundLayer.loadSample(named: $0) }
+    }
+    
+    private static func loadSample(named fileName: String) -> AVAudioPCMBuffer? {
+        // 尝试从 Bundle 加载文件，支持不同扩展名
+        if let url = Bundle.main.url(forResource: fileName, withExtension: nil) {
+            do {
+                let audioFile = try AVAudioFile(forReading: url)
+                let format = audioFile.processingFormat
+                let frameCount = UInt32(audioFile.length)
+                let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount)
+                try audioFile.read(into: buffer!)
+                return buffer
+            } catch {
+                print("Failed to load sample: \(error)")
+                return nil
+            }
+        }
+        
+        // 尝试分解路径，分别指定目录和文件名
+        let components = fileName.components(separatedBy: "/")
+        if components.count > 1 {
+            let directory = components[0..<components.count-1].joined(separator: "/")
+            let fileNameOnly = components.last ?? ""
+            
+            // 尝试不同的扩展名
+            let extensions = ["", "wav", "mp3"]
+            for ext in extensions {
+                if let url = Bundle.main.url(forResource: fileNameOnly, withExtension: ext.isEmpty ? nil : ext, subdirectory: directory) {
+                    do {
+                        let audioFile = try AVAudioFile(forReading: url)
+                        let format = audioFile.processingFormat
+                        let frameCount = UInt32(audioFile.length)
+                        let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount)
+                        try audioFile.read(into: buffer!)
+                        return buffer
+                    } catch {
+                        continue
+                    }
+                }
+            }
+        }
+        
+        // 尝试从 Resources 目录加载文件（兼容旧路径）
+        let resourcePath = Bundle.main.resourcePath ?? ""
+        let audioPath = "\(resourcePath)/\(fileName)"
+        
+        // 尝试不同的扩展名
+        let extensions = ["", "wav", "mp3"]
+        for ext in extensions {
+            let fullPath = ext.isEmpty ? audioPath : "\(audioPath).\(ext)"
+            if FileManager.default.fileExists(atPath: fullPath) {
+                let url = URL(fileURLWithPath: fullPath)
+                do {
+                    let audioFile = try AVAudioFile(forReading: url)
+                    let format = audioFile.processingFormat
+                    let frameCount = UInt32(audioFile.length)
+                    let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount)
+                    try audioFile.read(into: buffer!)
+                    return buffer
+                } catch {
+                    continue
+                }
+            }
+        }
+        
+        print("Failed to find sample: \(fileName)")
+        return nil
+    }
+    
+    func getRandomSample() -> AVAudioPCMBuffer? {
+        guard !samples.isEmpty else { return nil }
+        let index = Int.random(in: 0..<samples.count)
+        return samples[index]
+    }
+    
+    func getRandomVolume() -> Float {
+        return Float.random(in: volumeRange)
+    }
+    
+    func getRandomPitch() -> Float {
+        return Float.random(in: pitchRange)
+    }
+    
+    func getRandomDelay() -> TimeInterval {
+        return TimeInterval.random(in: delayRange)
+    }
+}
