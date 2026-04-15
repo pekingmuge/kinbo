@@ -70,44 +70,36 @@ class StatusBarController: NSObject {
         menu.addItem(profileMenuItem)
         menu.addItem(NSMenuItem.separator())
         
-        // 音量调节子菜单
-        let volumeMenu = NSMenu(title: NSLocalizedString("menu_volume", comment: "Volume menu"))
-        let volumeLevels = [
-            (title: NSLocalizedString("volume_mute", comment: "Mute"), value: 0.0),
-            (title: NSLocalizedString("volume_25", comment: "25% volume"), value: 0.25),
-            (title: NSLocalizedString("volume_50", comment: "50% volume"), value: 0.5),
-            (title: NSLocalizedString("volume_75", comment: "75% volume"), value: 0.75),
-            (title: NSLocalizedString("volume_100", comment: "100% volume"), value: 1.0)
-        ]
-        
-        let currentVolume = soundEngine.getVolume()
-        for level in volumeLevels {
-            let menuItem = NSMenuItem(title: level.title, action: #selector(changeVolume(_:)), keyEquivalent: "")
-            menuItem.target = self
-            menuItem.state = abs(Double(level.value) - Double(currentVolume)) < 0.01 ? .on : .off
-            menuItem.representedObject = level.value
-            
-            // 添加音量图标
-            switch level.value {
-            case 0.0:
-                menuItem.image = NSImage(systemSymbolName: "volume.mute", accessibilityDescription: nil)
-            case 0.25:
-                menuItem.image = NSImage(systemSymbolName: "volume.low", accessibilityDescription: nil)
-            case 0.5:
-                menuItem.image = NSImage(systemSymbolName: "volume.medium", accessibilityDescription: nil)
-            case 0.75, 1.0:
-                menuItem.image = NSImage(systemSymbolName: "volume.high", accessibilityDescription: nil)
-            default:
-                menuItem.image = NSImage(systemSymbolName: "volume.medium", accessibilityDescription: nil)
-            }
-            
-            volumeMenu.addItem(menuItem)
-        }
-        
-        let volumeMenuItem = NSMenuItem(title: NSLocalizedString("menu_volume", comment: "Volume menu"), action: nil, keyEquivalent: "")
+        // 音量调节滑块
+        let volumeMenuItem = NSMenuItem()
+        volumeMenuItem.title = NSLocalizedString("menu_volume", comment: "Volume menu")
         volumeMenuItem.image = NSImage(systemSymbolName: "volume.3", accessibilityDescription: nil)
-        volumeMenuItem.submenu = volumeMenu
         menu.addItem(volumeMenuItem)
+        
+        // 创建音量滑块
+        let volumeSlider = NSSlider()
+        volumeSlider.sliderType = .linear
+        volumeSlider.minValue = 0.0
+        volumeSlider.maxValue = 1.0
+        volumeSlider.doubleValue = Double(soundEngine.getVolume())
+        volumeSlider.target = self
+        volumeSlider.action = #selector(volumeSliderChanged(_:))
+        volumeSlider.controlSize = .small
+        
+        // 监听鼠标释放事件
+        volumeSlider.target = self
+        volumeSlider.action = #selector(volumeSliderChanged(_:))
+        volumeSlider.sendAction(on: [.leftMouseUp])
+        
+        // 创建容器视图来调整边距
+        let containerView = NSView(frame: NSRect(x: 0, y: 0, width: 200, height: 24))
+        volumeSlider.frame = NSRect(x: 10, y: 2, width: 180, height: 20)
+        containerView.addSubview(volumeSlider)
+        
+        // 创建包含滑块的自定义菜单项
+        let sliderMenuItem = NSMenuItem()
+        sliderMenuItem.view = containerView
+        menu.addItem(sliderMenuItem)
         menu.addItem(NSMenuItem.separator())
         
         // 退出按钮
@@ -133,18 +125,11 @@ class StatusBarController: NSObject {
         }
     }
     
-    @objc private func changeVolume(_ sender: NSMenuItem) {
-        if let volumeValue = sender.representedObject as? Float {
-            soundEngine.setVolume(volumeValue)
-            // 更新菜单状态
-            if let submenu = sender.menu {
-                for item in submenu.items {
-                    if let itemValue = item.representedObject as? Float {
-                        item.state = abs(Double(itemValue) - Double(volumeValue)) < 0.01 ? .on : .off
-                    }
-                }
-            }
-        }
+    @objc private func volumeSliderChanged(_ sender: NSSlider) {
+        let volumeValue = Float(sender.doubleValue)
+        soundEngine.setVolume(volumeValue)
+        // 播放键盘音以预览当前音量
+        soundEngine.playSound(for: 0, isKeyDown: true)
     }
     
     @objc private func quitApp() {
