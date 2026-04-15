@@ -28,6 +28,25 @@ struct SoundLayer {
         self.samples = sampleFiles.compactMap { SoundLayer.loadSample(named: $0) }
     }
     
+    // 静态方法，根据样本对创建 attack 和 release 层
+    static func createLayers(from samplePairs: [(attack: String, release: String)]) -> [SoundLayer] {
+        var layers: [SoundLayer] = []
+        
+        // 收集所有 attack 样本文件
+        let attackFiles = samplePairs.map { $0.attack }
+        if !attackFiles.isEmpty {
+            layers.append(SoundLayer(type: .attack, sampleFiles: attackFiles))
+        }
+        
+        // 收集所有 release 样本文件
+        let releaseFiles = samplePairs.map { $0.release }.filter { !$0.isEmpty }
+        if !releaseFiles.isEmpty {
+            layers.append(SoundLayer(type: .release, sampleFiles: releaseFiles))
+        }
+        
+        return layers
+    }
+    
     private static func loadSample(named fileName: String) -> AVAudioPCMBuffer? {
         // 尝试从 Bundle 加载文件，支持不同扩展名
         if let url = Bundle.main.url(forResource: fileName, withExtension: nil) {
