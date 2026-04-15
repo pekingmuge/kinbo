@@ -64,20 +64,33 @@ class StatusBarController: NSObject {
             profileMenu.addItem(menuItem)
         }
         
-        menu.addItem(withTitle: "音效风格", action: nil, keyEquivalent: "")
-        menu.addItem(NSMenuItem.separator())
-        menu.addItem(withTitle: "选择风格", action: nil, keyEquivalent: "").submenu = profileMenu
+        menu.addItem(withTitle: "Keyboard", action: nil, keyEquivalent: "").submenu = profileMenu
         menu.addItem(NSMenuItem.separator())
         
-        // 声音开关
-        let soundEnabledItem = NSMenuItem(title: "启用声音", action: #selector(toggleSound(_:)), keyEquivalent: "")
-        soundEnabledItem.target = self
-        soundEnabledItem.state = soundEngine.getIsEnabled() ? .on : .off
-        menu.addItem(soundEnabledItem)
+        // 音量调节子菜单
+        let volumeMenu = NSMenu(title: "Volumn")
+        let volumeLevels = [
+            (title: "Mute", value: 0.0),
+            (title: "25%", value: 0.25),
+            (title: "50%", value: 0.5),
+            (title: "75%", value: 0.75),
+            (title: "100%", value: 1.0)
+        ]
+        
+        let currentVolume = soundEngine.getVolume()
+        for level in volumeLevels {
+            let menuItem = NSMenuItem(title: level.title, action: #selector(changeVolume(_:)), keyEquivalent: "")
+            menuItem.target = self
+            menuItem.state = abs(Double(level.value) - Double(currentVolume)) < 0.01 ? .on : .off
+            menuItem.representedObject = level.value
+            volumeMenu.addItem(menuItem)
+        }
+        
+        menu.addItem(withTitle: "Volumn", action: nil, keyEquivalent: "").submenu = volumeMenu
         menu.addItem(NSMenuItem.separator())
         
         // 退出按钮
-        let quitItem = NSMenuItem(title: "退出应用", action: #selector(quitApp), keyEquivalent: "")
+        let quitItem = NSMenuItem(title: "Quit", action: #selector(quitApp), keyEquivalent: "")
         quitItem.target = self
         menu.addItem(quitItem)
         
@@ -98,10 +111,18 @@ class StatusBarController: NSObject {
         }
     }
     
-    @objc private func toggleSound(_ sender: NSMenuItem) {
-        let newState = !soundEngine.getIsEnabled()
-        soundEngine.setEnabled(newState)
-        sender.state = newState ? .on : .off
+    @objc private func changeVolume(_ sender: NSMenuItem) {
+        if let volumeValue = sender.representedObject as? Float {
+            soundEngine.setVolume(volumeValue)
+            // 更新菜单状态
+            if let submenu = sender.menu {
+                for item in submenu.items {
+                    if let itemValue = item.representedObject as? Float {
+                        item.state = abs(Double(itemValue) - Double(volumeValue)) < 0.01 ? .on : .off
+                    }
+                }
+            }
+        }
     }
     
     @objc private func quitApp() {
