@@ -15,19 +15,20 @@ class EventTapManager {
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
     private let callback: KeyEventCallback
+    private var previousFlags: CGEventFlags = [] // 用于跟踪之前的 flags 状态
     
     init(callback: @escaping KeyEventCallback) {
         self.callback = callback
     }
     
     func startListening() {
-        // 创建事件监听，同时监听 keyDown 和 keyUp 事件
+        // 创建事件监听，同时监听 keyDown、keyUp 和 flagsChanged 事件
         let eventTap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
             options: .defaultTap,
             eventsOfInterest: CGEventMask(
-                (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue)
+                (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue) | (1 << CGEventType.flagsChanged.rawValue)
             ),
             callback: EventTapManager.eventTapCallback,
             userInfo: Unmanaged.passUnretained(self).toOpaque()
@@ -76,8 +77,17 @@ class EventTapManager {
          event: CGEvent, 
          userInfo: UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>? in
         
-        guard type == .keyDown || type == .keyUp else {
+        guard type == .keyDown || type == .keyUp || type == .flagsChanged else {
             return Unmanaged.passRetained(event)
+        }
+        
+        // 检查是否是按键重复事件
+        if type == .keyDown {
+            let isRepeat = event.getIntegerValueField(.keyboardEventAutorepeat) != 0
+            if isRepeat {
+                // 按键重复，不触发声音
+                return Unmanaged.passRetained(event)
+            }
         }
         
         let manager = Unmanaged<EventTapManager>
@@ -85,7 +95,36 @@ class EventTapManager {
             .takeUnretainedValue()
         
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
-        manager.callback(CGKeyCode(keyCode), type == .keyDown)
+        
+        // 对于 flagsChanged 事件，需要判断是按下还是释放
+        // 通过比较当前和之前的 flags 状态来确定
+        if type == .flagsChanged {
+            let currentFlags = event.flags
+            
+            // 检查是否是控制键（cmd、shift、option、control）
+            let isCommandKey = currentFlags.contains(.maskCommand) != manager.previousFlags.contains(.maskCommand)
+            let isShiftKey = currentFlags.contains(.maskShift) != manager.previousFlags.contains(.maskShift)
+            let isOptionKey = currentFlags.contains(.maskAlternate) != manager.previousFlags.contains(.maskAlternate)
+            let isControlKey = currentFlags.contains(.maskControl) != manager.previousFlags.contains(.maskControl)
+            
+            let isControlKeyEvent = isCommandKey || isShiftKey || isOptionKey || isControlKey
+            
+            if isControlKeyEvent {
+                // 确定是按下还是释放
+                let isKeyDown = currentFlags.contains(.maskCommand) || 
+                               currentFlags.contains(.maskShift) || 
+                               currentFlags.contains(.maskAlternate) || 
+                               currentFlags.contains(.maskControl)
+                
+                manager.callback(CGKeyCode(keyCode), isKeyDown)
+            }
+            
+            // 更新之前的 flags 状态
+            manager.previousFlags = currentFlags
+        } else {
+            // 对于 keyDown 和 keyUp 事件，直接传递
+            manager.callback(CGKeyCode(keyCode), type == .keyDown)
+        }
         
         return Unmanaged.passRetained(event)
     }
