@@ -7,7 +7,7 @@
 
 import Cocoa
 
-class StatusBarController: NSObject {
+class StatusBarController: NSObject, NSMenuDelegate {
     
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let soundEngine: SoundEngine
@@ -63,6 +63,9 @@ class StatusBarController: NSObject {
             menuItem.representedObject = item.type
             profileMenu.addItem(menuItem)
         }
+        
+        // 设置菜单代理
+        profileMenu.delegate = self
         
         let profileMenuItem = NSMenuItem(title: NSLocalizedString("menu_sound_profiles", comment: "Sound profiles menu"), action: nil, keyEquivalent: "")
         profileMenuItem.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: nil)
@@ -134,5 +137,73 @@ class StatusBarController: NSObject {
     
     @objc private func quitApp() {
         NSApplication.shared.terminate(nil)
+    }
+    
+    private var previewTimer: Timer?
+    private var currentPreviewProfile: SoundProfileType?
+    private var lastPreviewTime: TimeInterval = 0
+    
+    // 处理菜单项高亮事件
+    func menu(_ menu: NSMenu, willHighlight item: NSMenuItem?) {
+        // 停止之前的预览
+        stopPreview()
+        
+        if let item = item, let profileType = item.representedObject as? SoundProfileType {
+            currentPreviewProfile = profileType
+            // 开始连续预览
+            startPreview()
+        }
+    }
+    
+    // 开始连续预览
+    private func startPreview() {
+        guard let profileType = currentPreviewProfile else { return }
+        
+        // 立即播放一次
+        playPreviewSound(for: profileType)
+        lastPreviewTime = Date.timeIntervalSinceReferenceDate
+        
+        // 使用 RunLoop 模式确保定时器在菜单打开时也能工作
+        previewTimer = Timer.scheduledTimer(timeInterval: 0.5, target: self, selector: #selector(previewTimerFired), userInfo: profileType, repeats: false)
+        RunLoop.current.add(previewTimer!, forMode: .common)
+    }
+    
+    // 定时器触发方法
+    @objc private func previewTimerFired(_ timer: Timer) {
+        if let profileType = timer.userInfo as? SoundProfileType {
+            playPreviewSound(for: profileType)
+            
+            // 停止当前定时器
+            timer.invalidate()
+            
+            // 使用随机间隔创建新的定时器
+            if currentPreviewProfile == profileType {
+                // 生成0.2-0.5秒之间的随机延迟
+                let randomDelay = 0.1 + Double.random(in: 0...0.3)
+                previewTimer = Timer.scheduledTimer(timeInterval: randomDelay, target: self, selector: #selector(previewTimerFired), userInfo: profileType, repeats: false)
+                RunLoop.current.add(previewTimer!, forMode: .common)
+            }
+        }
+    }
+    
+    // 停止预览
+    private func stopPreview() {
+        previewTimer?.invalidate()
+        previewTimer = nil
+        currentPreviewProfile = nil
+    }
+    
+    // 播放预览声音
+    private func playPreviewSound(for profileType: SoundProfileType) {
+        // 临时保存当前配置
+        let currentProfile = soundEngine.getCurrentProfileType()
+        // 切换到预览的配置
+        soundEngine.setProfile(profileType)
+        // 随机选择一个 keyCode 来模拟整个键盘
+        let randomKeyCode = UInt16(Int.random(in: 0...127))
+        // 播放按键声音
+        soundEngine.playSound(for: randomKeyCode, isKeyDown: true)
+        // 恢复原来的配置
+        soundEngine.setProfile(currentProfile)
     }
 }

@@ -287,7 +287,6 @@ class SoundProfile {
                 (attack: "profiles/mx-speed-silver/mx-speed-silver-4_press.wav", release: "profiles/mx-speed-silver/mx-speed-silver-4_release.wav"),
                 (attack: "profiles/mx-speed-silver/mx-speed-silver-5_press.wav", release: "profiles/mx-speed-silver/mx-speed-silver-5_release.wav"),
                 (attack: "profiles/mx-speed-silver/mx-speed-silver-6_press.wav", release: "profiles/mx-speed-silver/mx-speed-silver-6_release.wav"),
-                (attack: "profiles/mx-speed-silver/mx-speed-silver-7_press.wav", release: "profiles/mx-speed-silver/mx-speed-silver-7_release.wav"),
             ])
             self.specialSounds = [:]
             
