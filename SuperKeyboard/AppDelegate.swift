@@ -50,10 +50,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     
     func showPermissionAlert() {
         let alert = NSAlert()
-        alert.messageText = "需要辅助功能权限"
-        alert.informativeText = "SuperKeyboard 需要辅助功能权限来监听键盘输入。请在系统设置中开启。"
-        alert.addButton(withTitle: "前往设置")
-        alert.addButton(withTitle: "取消")
+        alert.messageText = NSLocalizedString("permission_title", comment: "Permission alert title")
+        alert.informativeText = NSLocalizedString("permission_message", comment: "Permission alert message")
+        alert.addButton(withTitle: NSLocalizedString("permission_button_settings", comment: "Go to settings button"))
+        alert.addButton(withTitle: NSLocalizedString("permission_button_cancel", comment: "Cancel button"))
         
         let response = alert.runModal()
         if response == .alertFirstButtonReturn {

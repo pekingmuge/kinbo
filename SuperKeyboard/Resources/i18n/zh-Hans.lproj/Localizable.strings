@@ -1,0 +1,40 @@
+/* 权限提示 */
+"permission_title" = "需要辅助功能权限";
+"permission_message" = "Thock 需要辅助功能权限来监听键盘输入。请在系统设置中开启。";
+"permission_button_settings" = "前往设置";
+"permission_button_cancel" = "取消";
+
+/* 状态栏菜单 */
+"menu_sound_profiles" = "键盘";
+"menu_volume" = "音量";
+"menu_quit" = "退出";
+
+/* 音量级别 */
+"volume_mute" = "静音";
+"volume_25" = "25%";
+"volume_50" = "50%";
+"volume_75" = "75%";
+"volume_100" = "100%";
+
+/* 音效风格 */
+"profile_keychron" = "Keychron K2 Max";
+"profile_typewriter" = "Typewriter";
+"profile_alpaca" = "Alpaca";
+"profile_apex_pro_tkl_v2" = "Apex Pro TKL v2";
+"profile_banana_split" = "Banana Split";
+"profile_g502x_wireless" = "G502x Wireless";
+"profile_gateron_black_ink" = "Gateron Black Ink";
+"profile_gateron_red_ink" = "Gateron Red Ink";
+"profile_holy_panda" = "Holy Panda";
+"profile_ios" = "iOS";
+"profile_logitech_g915_tkl_brown" = "Logitech G915 TKL Brown";
+"profile_mx_black" = "MX Black";
+"profile_mx_blue" = "MX Blue";
+"profile_mx_brown" = "MX Brown";
+"profile_mx_speed_silver" = "MX Speed Silver";
+"profile_nk_cream" = "NK Cream";
+"profile_opera_gx" = "Opera GX";
+"profile_telios_v2" = "Telios V2";
+
+/* 无障碍 */
+"accessibility_keyboard" = "SuperKeyboard";

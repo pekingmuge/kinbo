@@ -25,7 +25,7 @@ class StatusBarController: NSObject {
     
     private func setupStatusBar() {
         if let button = statusItem.button {
-            button.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: "SuperKeyboard")
+            button.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: NSLocalizedString("accessibility_keyboard", comment: "SuperKeyboard"))
         }
     }
 
@@ -33,26 +33,26 @@ class StatusBarController: NSObject {
         let menu = NSMenu()
         
         // 音效风格子菜单
-        let profileMenu = NSMenu(title: "音效风格")
+        let profileMenu = NSMenu(title: NSLocalizedString("menu_sound_profiles", comment: "Keyboards"))
         let profileItems = [
-            (title: "Keychron", type: SoundProfileType.keychron),
-            (title: "Typewriter", type: SoundProfileType.typewriter),
-            (title: "Alpaca", type: SoundProfileType.alpaca),
-            (title: "Apex Pro TKL v2", type: SoundProfileType.apexProTKLv2),
-            (title: "Banana Split", type: SoundProfileType.bananaSplit),
-            (title: "G502x Wireless", type: SoundProfileType.g502xWireless),
-            (title: "Gateron Black Ink", type: SoundProfileType.gateronBlackInk),
-            (title: "Gateron Red Ink", type: SoundProfileType.gateronRedInk),
-            (title: "Holy Panda", type: SoundProfileType.holyPanda),
-            (title: "iOS", type: SoundProfileType.ios),
-            (title: "Logitech G915 TKL Brown", type: SoundProfileType.logitechG915TKLBrown),
-            (title: "MX Black", type: SoundProfileType.mxBlack),
-            (title: "MX Blue", type: SoundProfileType.mxBlue),
-            (title: "MX Brown", type: SoundProfileType.mxBrown),
-            (title: "MX Speed Silver", type: SoundProfileType.mxSpeedSilver),
-            (title: "NK Cream", type: SoundProfileType.nkCream),
-            (title: "Opera GX", type: SoundProfileType.operaGX),
-            (title: "Telios V2", type: SoundProfileType.teliosV2)
+            (title: NSLocalizedString("profile_alpaca", comment: "Alpaca profile"), type: SoundProfileType.alpaca),
+            (title: NSLocalizedString("profile_apex_pro_tkl_v2", comment: "Apex Pro TKL v2 profile"), type: SoundProfileType.apexProTKLv2),
+            (title: NSLocalizedString("profile_banana_split", comment: "Banana Split profile"), type: SoundProfileType.bananaSplit),
+            (title: NSLocalizedString("profile_g502x_wireless", comment: "G502x Wireless profile"), type: SoundProfileType.g502xWireless),
+            (title: NSLocalizedString("profile_gateron_black_ink", comment: "Gateron Black Ink profile"), type: SoundProfileType.gateronBlackInk),
+            (title: NSLocalizedString("profile_gateron_red_ink", comment: "Gateron Red Ink profile"), type: SoundProfileType.gateronRedInk),
+            (title: NSLocalizedString("profile_holy_panda", comment: "Holy Panda profile"), type: SoundProfileType.holyPanda),
+            (title: NSLocalizedString("profile_ios", comment: "iOS profile"), type: SoundProfileType.ios),
+            (title: NSLocalizedString("profile_logitech_g915_tkl_brown", comment: "Logitech G915 TKL Brown profile"), type: SoundProfileType.logitechG915TKLBrown),
+            (title: NSLocalizedString("profile_mx_black", comment: "MX Black profile"), type: SoundProfileType.mxBlack),
+            (title: NSLocalizedString("profile_mx_blue", comment: "MX Blue profile"), type: SoundProfileType.mxBlue),
+            (title: NSLocalizedString("profile_mx_brown", comment: "MX Brown profile"), type: SoundProfileType.mxBrown),
+            (title: NSLocalizedString("profile_mx_speed_silver", comment: "MX Speed Silver profile"), type: SoundProfileType.mxSpeedSilver),
+            (title: NSLocalizedString("profile_nk_cream", comment: "NK Cream profile"), type: SoundProfileType.nkCream),
+            (title: NSLocalizedString("profile_keychron", comment: "Keychron profile"), type: SoundProfileType.keychron),
+            (title: NSLocalizedString("profile_opera_gx", comment: "Opera GX profile"), type: SoundProfileType.operaGX),
+            (title: NSLocalizedString("profile_telios_v2", comment: "Telios V2 profile"), type: SoundProfileType.teliosV2),
+            (title: NSLocalizedString("profile_typewriter", comment: "Typewriter profile"), type: SoundProfileType.typewriter),
         ]
         
         let currentProfile = soundEngine.getCurrentProfileType()
@@ -64,20 +64,20 @@ class StatusBarController: NSObject {
             profileMenu.addItem(menuItem)
         }
         
-        let profileMenuItem = NSMenuItem(title: "Keyboard", action: nil, keyEquivalent: "")
+        let profileMenuItem = NSMenuItem(title: NSLocalizedString("menu_sound_profiles", comment: "Sound profiles menu"), action: nil, keyEquivalent: "")
         profileMenuItem.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: nil)
         profileMenuItem.submenu = profileMenu
         menu.addItem(profileMenuItem)
         menu.addItem(NSMenuItem.separator())
         
         // 音量调节子菜单
-        let volumeMenu = NSMenu(title: "Volumn")
+        let volumeMenu = NSMenu(title: NSLocalizedString("menu_volume", comment: "Volume menu"))
         let volumeLevels = [
-            (title: "Mute", value: 0.0),
-            (title: "25%", value: 0.25),
-            (title: "50%", value: 0.5),
-            (title: "75%", value: 0.75),
-            (title: "100%", value: 1.0)
+            (title: NSLocalizedString("volume_mute", comment: "Mute"), value: 0.0),
+            (title: NSLocalizedString("volume_25", comment: "25% volume"), value: 0.25),
+            (title: NSLocalizedString("volume_50", comment: "50% volume"), value: 0.5),
+            (title: NSLocalizedString("volume_75", comment: "75% volume"), value: 0.75),
+            (title: NSLocalizedString("volume_100", comment: "100% volume"), value: 1.0)
         ]
         
         let currentVolume = soundEngine.getVolume()
@@ -104,14 +104,14 @@ class StatusBarController: NSObject {
             volumeMenu.addItem(menuItem)
         }
         
-        let volumeMenuItem = NSMenuItem(title: "Volumn", action: nil, keyEquivalent: "")
+        let volumeMenuItem = NSMenuItem(title: NSLocalizedString("menu_volume", comment: "Volume menu"), action: nil, keyEquivalent: "")
         volumeMenuItem.image = NSImage(systemSymbolName: "volume.3", accessibilityDescription: nil)
         volumeMenuItem.submenu = volumeMenu
         menu.addItem(volumeMenuItem)
         menu.addItem(NSMenuItem.separator())
         
         // 退出按钮
-        let quitItem = NSMenuItem(title: "Quit", action: #selector(quitApp), keyEquivalent: "")
+        let quitItem = NSMenuItem(title: NSLocalizedString("menu_quit", comment: "Quit menu item"), action: #selector(quitApp), keyEquivalent: "")
         quitItem.target = self
         quitItem.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
         menu.addItem(quitItem)

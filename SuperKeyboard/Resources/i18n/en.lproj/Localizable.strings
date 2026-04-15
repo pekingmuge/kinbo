@@ -1,0 +1,40 @@
+/* Permission Alert */
+"permission_title" = "Accessibility Permission Required";
+"permission_message" = "SuperKeyboard needs accessibility permission to listen to keyboard input. Please enable it in System Settings.";
+"permission_button_settings" = "Go to Settings";
+"permission_button_cancel" = "Cancel";
+
+/* Status Bar Menu */
+"menu_sound_profiles" = "keyboards";
+"menu_volume" = "Volume";
+"menu_quit" = "Quit";
+
+/* Volume Levels */
+"volume_mute" = "Mute";
+"volume_25" = "25%";
+"volume_50" = "50%";
+"volume_75" = "75%";
+"volume_100" = "100%";
+
+/* Sound Profiles */
+"profile_keychron" = "Keychron K2 Max";
+"profile_typewriter" = "Typewriter";
+"profile_alpaca" = "Alpaca";
+"profile_apex_pro_tkl_v2" = "Apex Pro TKL v2";
+"profile_banana_split" = "Banana Split";
+"profile_g502x_wireless" = "G502x Wireless";
+"profile_gateron_black_ink" = "Gateron Black Ink";
+"profile_gateron_red_ink" = "Gateron Red Ink";
+"profile_holy_panda" = "Holy Panda";
+"profile_ios" = "iOS";
+"profile_logitech_g915_tkl_brown" = "Logitech G915 TKL Brown";
+"profile_mx_black" = "MX Black";
+"profile_mx_blue" = "MX Blue";
+"profile_mx_brown" = "MX Brown";
+"profile_mx_speed_silver" = "MX Speed Silver";
+"profile_nk_cream" = "NK Cream";
+"profile_opera_gx" = "Opera GX";
+"profile_telios_v2" = "Telios V2";
+
+/* Accessibility */
+"accessibility_keyboard" = "SuperKeyboard";
