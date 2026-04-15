@@ -64,7 +64,10 @@ class StatusBarController: NSObject {
             profileMenu.addItem(menuItem)
         }
         
-        menu.addItem(withTitle: "Keyboard", action: nil, keyEquivalent: "").submenu = profileMenu
+        let profileMenuItem = NSMenuItem(title: "Keyboard", action: nil, keyEquivalent: "")
+        profileMenuItem.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: nil)
+        profileMenuItem.submenu = profileMenu
+        menu.addItem(profileMenuItem)
         menu.addItem(NSMenuItem.separator())
         
         // 音量调节子菜单
@@ -83,15 +86,34 @@ class StatusBarController: NSObject {
             menuItem.target = self
             menuItem.state = abs(Double(level.value) - Double(currentVolume)) < 0.01 ? .on : .off
             menuItem.representedObject = level.value
+            
+            // 添加音量图标
+            switch level.value {
+            case 0.0:
+                menuItem.image = NSImage(systemSymbolName: "volume.mute", accessibilityDescription: nil)
+            case 0.25:
+                menuItem.image = NSImage(systemSymbolName: "volume.low", accessibilityDescription: nil)
+            case 0.5:
+                menuItem.image = NSImage(systemSymbolName: "volume.medium", accessibilityDescription: nil)
+            case 0.75, 1.0:
+                menuItem.image = NSImage(systemSymbolName: "volume.high", accessibilityDescription: nil)
+            default:
+                menuItem.image = NSImage(systemSymbolName: "volume.medium", accessibilityDescription: nil)
+            }
+            
             volumeMenu.addItem(menuItem)
         }
         
-        menu.addItem(withTitle: "Volumn", action: nil, keyEquivalent: "").submenu = volumeMenu
+        let volumeMenuItem = NSMenuItem(title: "Volumn", action: nil, keyEquivalent: "")
+        volumeMenuItem.image = NSImage(systemSymbolName: "volume.3", accessibilityDescription: nil)
+        volumeMenuItem.submenu = volumeMenu
+        menu.addItem(volumeMenuItem)
         menu.addItem(NSMenuItem.separator())
         
         // 退出按钮
         let quitItem = NSMenuItem(title: "Quit", action: #selector(quitApp), keyEquivalent: "")
         quitItem.target = self
+        quitItem.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
         menu.addItem(quitItem)
         
         statusItem.menu = menu

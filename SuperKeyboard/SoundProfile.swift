@@ -20,7 +20,7 @@ enum SpecialKeyCode {
     static let space = CGKeyCode(49)        // Space 键
 }
 
-enum SoundProfileType {
+enum SoundProfileType: String, CaseIterable {
     case keychron
     case typewriter
     case alpaca

@@ -14,25 +14,32 @@ class SoundEngine {
     private var currentProfile: SoundProfile
     private var isEnabled = true
     private var volume: Float = 1.0
+    private let settingsStorage = SettingsStorage()
     
     // 存储每个按键的 attack 层信息，用于实现 attack 与 release 一一对应
     private var keyAttackInfo: [CGKeyCode: (sample: AVAudioPCMBuffer, volume: Float, pitch: Float, delay: TimeInterval)] = [:]
     
     init() {
-        // 初始化默认使用 Keychron 风格
-        self.currentProfile = SoundProfile(type: .keychron)
+        // 加载保存的设置
+        let savedProfile = settingsStorage.loadProfile()
+        self.currentProfile = SoundProfile(type: savedProfile)
+        self.volume = settingsStorage.loadVolume()
+        self.isEnabled = settingsStorage.loadEnabled()
     }
     
     func setProfile(_ type: SoundProfileType) {
         currentProfile = SoundProfile(type: type)
+        settingsStorage.saveProfile(type)
     }
     
     func setEnabled(_ enabled: Bool) {
         isEnabled = enabled
+        settingsStorage.saveEnabled(enabled)
     }
     
     func setVolume(_ volume: Float) {
         self.volume = max(0.0, min(1.0, volume))
+        settingsStorage.saveVolume(self.volume)
     }
     
     func playSound(for keyCode: CGKeyCode, isKeyDown: Bool) {
