@@ -11,25 +11,32 @@ import Carbon
 class EventTapManager {
     
     typealias KeyEventCallback = (CGKeyCode, Bool) -> Void // Bool 表示是否为 keyDown 事件
+    typealias MouseEventCallback = (CGMouseButton, Bool) -> Void // Bool 表示是否为 mouseDown 事件
     
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
-    private let callback: KeyEventCallback
+    private let keyCallback: KeyEventCallback
+    private let mouseCallback: MouseEventCallback
     private var previousFlags: CGEventFlags = [] // 用于跟踪之前的 flags 状态
     
-    init(callback: @escaping KeyEventCallback) {
-        self.callback = callback
+    init(keyCallback: @escaping KeyEventCallback, mouseCallback: @escaping MouseEventCallback) {
+        self.keyCallback = keyCallback
+        self.mouseCallback = mouseCallback
     }
     
     func startListening() {
-        // 创建事件监听，同时监听 keyDown、keyUp 和 flagsChanged 事件
+        // 创建事件监听，同时监听键盘和鼠标事件
+        let keyboardEvents: CGEventMask = (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue) | (1 << CGEventType.flagsChanged.rawValue)
+        let mouseEvents: CGEventMask = (1 << CGEventType.leftMouseDown.rawValue) | (1 << CGEventType.leftMouseUp.rawValue) |
+                                        (1 << CGEventType.rightMouseDown.rawValue) | (1 << CGEventType.rightMouseUp.rawValue) |
+                                        (1 << CGEventType.otherMouseDown.rawValue) | (1 << CGEventType.otherMouseUp.rawValue)
+        let eventsOfInterest = keyboardEvents | mouseEvents
+        
         let eventTap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
             options: .defaultTap,
-            eventsOfInterest: CGEventMask(
-                (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue) | (1 << CGEventType.flagsChanged.rawValue)
-            ),
+            eventsOfInterest: eventsOfInterest,
             callback: EventTapManager.eventTapCallback,
             userInfo: Unmanaged.passUnretained(self).toOpaque()
         )
@@ -77,6 +84,33 @@ class EventTapManager {
          event: CGEvent, 
          userInfo: UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>? in
         
+        let manager = Unmanaged<EventTapManager>
+            .fromOpaque(userInfo!)
+            .takeUnretainedValue()
+        
+        // 处理鼠标事件
+        if type == .leftMouseDown || type == .leftMouseUp || 
+           type == .rightMouseDown || type == .rightMouseUp ||
+           type == .otherMouseDown || type == .otherMouseUp {
+            
+            let button: CGMouseButton
+            switch type {
+            case .leftMouseDown, .leftMouseUp:
+                button = .left
+            case .rightMouseDown, .rightMouseUp:
+                button = .right
+            case .otherMouseDown, .otherMouseUp:
+                button = .center
+            default:
+                button = .left
+            }
+            
+            let isDown = type == .leftMouseDown || type == .rightMouseDown || type == .otherMouseDown
+            manager.mouseCallback(button, isDown)
+            return Unmanaged.passRetained(event)
+        }
+        
+        // 处理键盘事件
         guard type == .keyDown || type == .keyUp || type == .flagsChanged else {
             return Unmanaged.passRetained(event)
         }
@@ -89,10 +123,6 @@ class EventTapManager {
                 return Unmanaged.passRetained(event)
             }
         }
-        
-        let manager = Unmanaged<EventTapManager>
-            .fromOpaque(userInfo!)
-            .takeUnretainedValue()
         
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
         
@@ -111,29 +141,29 @@ class EventTapManager {
             // 对于每个控制键，单独判断其状态变化
             if isCommandKey {
                 let isKeyDown = currentFlags.contains(.maskCommand)
-                manager.callback(CGKeyCode(keyCode), isKeyDown)
+                manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
             }
             
             if isShiftKey {
                 let isKeyDown = currentFlags.contains(.maskShift)
-                manager.callback(CGKeyCode(keyCode), isKeyDown)
+                manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
             }
             
             if isOptionKey {
                 let isKeyDown = currentFlags.contains(.maskAlternate)
-                manager.callback(CGKeyCode(keyCode), isKeyDown)
+                manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
             }
             
             if isControlKey {
                 let isKeyDown = currentFlags.contains(.maskControl)
-                manager.callback(CGKeyCode(keyCode), isKeyDown)
+                manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
             }
                         
             // 更新之前的 flags 状态
             manager.previousFlags = currentFlags
         } else {
             // 对于 keyDown 和 keyUp 事件，直接传递
-            manager.callback(CGKeyCode(keyCode), type == .keyDown)
+            manager.keyCallback(CGKeyCode(keyCode), type == .keyDown)
         }
         
         return Unmanaged.passRetained(event)

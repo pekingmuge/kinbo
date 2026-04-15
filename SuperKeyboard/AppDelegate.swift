@@ -19,10 +19,18 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         soundEngine = SoundEngine()
         
         // 初始化 EventTapManager
-        eventTapManager = EventTapManager {
-            [weak self] keyCode, isKeyDown in
-            self?.soundEngine?.playSound(for: keyCode, isKeyDown: isKeyDown)
-        }
+        eventTapManager = EventTapManager(
+            keyCallback: { [weak self] keyCode, isKeyDown in
+                if self?.statusBarController?.isSoundEnabled() == true {
+                    self?.soundEngine?.playSound(for: keyCode, isKeyDown: isKeyDown)
+                }
+            },
+            mouseCallback: { [weak self] button, isDown in
+                if self?.statusBarController?.isMouseSoundEnabled() == true {
+                    self?.soundEngine?.playMouseSound(isDown: isDown)
+                }
+            }
+        )
         
         // 初始化状态栏控制器
         statusBarController = StatusBarController(

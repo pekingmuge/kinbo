@@ -12,10 +12,18 @@ class StatusBarController: NSObject, NSMenuDelegate {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let soundEngine: SoundEngine
     private let eventTapManager: EventTapManager
+    private let settingsStorage = SettingsStorage()
+    private var volumeMenuItem: NSMenuItem!
+    private var isMuted = false
+    private var previousVolume: Float = 1.0
+    private var isEnabled: Bool
+    private var mouseSoundEnabled: Bool
     
     init(soundEngine: SoundEngine, eventTapManager: EventTapManager) {
         self.soundEngine = soundEngine
         self.eventTapManager = eventTapManager
+        self.isEnabled = settingsStorage.loadEnabled()
+        self.mouseSoundEnabled = settingsStorage.loadMouseSoundEnabled()
         
         super.init()
         
@@ -74,10 +82,10 @@ class StatusBarController: NSObject, NSMenuDelegate {
         menu.addItem(NSMenuItem.separator())
         
         // 音量调节滑块
-        let volumeMenuItem = NSMenuItem()
-        volumeMenuItem.title = NSLocalizedString("menu_volume", comment: "Volume menu")
-        volumeMenuItem.image = NSImage(systemSymbolName: "volume.3", accessibilityDescription: nil)
-        menu.addItem(volumeMenuItem)
+        // self.volumeMenuItem = NSMenuItem()
+        // self.volumeMenuItem.title = NSLocalizedString("menu_volume", comment: "Volume menu")
+        // updateVolumeIcon()
+        // menu.addItem(self.volumeMenuItem)
         
         // 创建音量滑块
         let volumeSlider = NSSlider()
@@ -94,15 +102,41 @@ class StatusBarController: NSObject, NSMenuDelegate {
         volumeSlider.action = #selector(volumeSliderChanged(_:))
         volumeSlider.sendAction(on: [.leftMouseUp])
         
-        // 创建容器视图来调整边距
-        let containerView = NSView(frame: NSRect(x: 0, y: 0, width: 200, height: 24))
-        volumeSlider.frame = NSRect(x: 10, y: 2, width: 180, height: 20)
+        // 创建容器视图，包含音量图标和滑块
+        let containerView = NSView(frame: NSRect(x: 0, y: 0, width: 220, height: 24))
+        
+        // 创建音量图标按钮
+        let volumeIconButton = NSButton(frame: NSRect(x: 16, y: 2, width: 20, height: 20))
+        volumeIconButton.bezelStyle = .inline
+        volumeIconButton.isBordered = false
+        volumeIconButton.target = self
+        volumeIconButton.action = #selector(toggleVolumeMute(_:))
+        updateVolumeButtonIcon(volumeIconButton)
+        
+        // 滑块位置调整，给图标留空间
+        volumeSlider.frame = NSRect(x: 40, y: 2, width: 164, height: 20)
+        
+        containerView.addSubview(volumeIconButton)
         containerView.addSubview(volumeSlider)
         
         // 创建包含滑块的自定义菜单项
         let sliderMenuItem = NSMenuItem()
         sliderMenuItem.view = containerView
         menu.addItem(sliderMenuItem)
+        
+        // 启用/禁用键盘音
+        let enableItem = NSMenuItem(title: NSLocalizedString("menu_enable_sound", comment: "Enable sound menu"), action: #selector(toggleEnabled(_:)), keyEquivalent: "")
+        enableItem.target = self
+        enableItem.state = isEnabled ? .on : .off
+        // enableItem.image = NSImage(systemSymbolName: isEnabled ? "speaker.wave.2" : "speaker.slash", accessibilityDescription: nil)
+        menu.addItem(enableItem)
+        
+        // 启用/禁用鼠标音
+        let mouseEnableItem = NSMenuItem(title: NSLocalizedString("menu_enable_mouse_sound", comment: "Enable mouse sound menu"), action: #selector(toggleMouseSoundEnabled(_:)), keyEquivalent: "")
+        mouseEnableItem.target = self
+        mouseEnableItem.state = mouseSoundEnabled ? .on : .off
+        mouseEnableItem.image = NSImage(systemSymbolName: mouseSoundEnabled ? "computer.mouse" : "computer.mouse.fill", accessibilityDescription: nil)
+        menu.addItem(mouseEnableItem)
         menu.addItem(NSMenuItem.separator())
         
         // 退出按钮
@@ -128,11 +162,99 @@ class StatusBarController: NSObject, NSMenuDelegate {
         }
     }
     
+    @objc private func toggleEnabled(_ sender: NSMenuItem) {
+        isEnabled = !isEnabled
+        settingsStorage.saveEnabled(isEnabled)
+        sender.state = isEnabled ? .on : .off
+        sender.image = NSImage(systemSymbolName: isEnabled ? "speaker.wave.2" : "speaker.slash", accessibilityDescription: nil)
+    }
+    
+    func isSoundEnabled() -> Bool {
+        return isEnabled
+    }
+    
+    @objc private func toggleMouseSoundEnabled(_ sender: NSMenuItem) {
+        mouseSoundEnabled = !mouseSoundEnabled
+        settingsStorage.saveMouseSoundEnabled(mouseSoundEnabled)
+        soundEngine.setMouseSoundEnabled(mouseSoundEnabled)
+        sender.state = mouseSoundEnabled ? .on : .off
+        sender.image = NSImage(systemSymbolName: mouseSoundEnabled ? "computer.mouse" : "computer.mouse.fill", accessibilityDescription: nil)
+    }
+    
+    func isMouseSoundEnabled() -> Bool {
+        return mouseSoundEnabled
+    }
+    
     @objc private func volumeSliderChanged(_ sender: NSSlider) {
         let volumeValue = Float(sender.doubleValue)
+        if volumeValue > 0 {
+            isMuted = false
+        }
         soundEngine.setVolume(volumeValue)
+        // updateVolumeIcon()
+        if let containerView = sender.superview {
+            for subview in containerView.subviews where subview is NSButton {
+                if let button = subview as? NSButton {
+                    updateVolumeButtonIcon(button)
+                }
+            }
+        }
         // 播放键盘音以预览当前音量
         soundEngine.playSound(for: 0, isKeyDown: true)
+    }
+    
+    private func updateVolumeIcon() {
+        let volume = isMuted ? 0 : soundEngine.getVolume()
+        let symbolName: String
+        
+        if volume <= 0 {
+            symbolName = "speaker.slash"
+        } else if volume <= 0.33 {
+            symbolName = "speaker.wave.1"
+        } else if volume <= 0.66 {
+            symbolName = "speaker.wave.2"
+        } else {
+            symbolName = "speaker.wave.3"
+        }
+        
+        volumeMenuItem.image = NSImage(systemSymbolName: symbolName, accessibilityDescription: nil)
+    }
+    
+    private func updateVolumeButtonIcon(_ button: NSButton) {
+        let volume = isMuted ? 0 : soundEngine.getVolume()
+        let symbolName: String
+        
+        if volume <= 0 {
+            symbolName = "speaker.slash"
+        } else if volume <= 0.33 {
+            symbolName = "speaker.wave.1"
+        } else if volume <= 0.66 {
+            symbolName = "speaker.wave.2"
+        } else {
+            symbolName = "speaker.wave.3"
+        }
+        
+        button.image = NSImage(systemSymbolName: symbolName, accessibilityDescription: nil)
+    }
+    
+    @objc private func toggleVolumeMute(_ sender: NSButton) {
+        if isMuted {
+            isMuted = false
+            soundEngine.setVolume(previousVolume)
+            soundEngine.playSound(for: 0, isKeyDown: true)
+        } else {
+            previousVolume = soundEngine.getVolume()
+            isMuted = true
+            soundEngine.setVolume(0)
+        }
+        updateVolumeButtonIcon(sender)
+        if let containerView = sender.superview {
+            for subview in containerView.subviews where subview is NSSlider {
+                if let slider = subview as? NSSlider {
+                    slider.doubleValue = isMuted ? 0 : Double(previousVolume)
+                }
+            }
+        }
     }
     
     @objc private func quitApp() {

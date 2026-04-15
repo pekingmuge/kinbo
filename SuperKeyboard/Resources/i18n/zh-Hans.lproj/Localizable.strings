@@ -7,6 +7,8 @@
 /* 状态栏菜单 */
 "menu_sound_profiles" = "键盘";
 "menu_volume" = "音量";
+"menu_enable_sound" = "按键声音";
+"menu_enable_mouse_sound" = "鼠标点击声音";
 "menu_quit" = "退出";
 
 /* 音量级别 */

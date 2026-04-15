@@ -13,8 +13,12 @@ class SoundEngine {
     private let playerPool = AudioPlayerPool()
     private var currentProfile: SoundProfile
     private var isEnabled = true
+    private var mouseSoundEnabled = true
     private var volume: Float = 1.0
     private let settingsStorage = SettingsStorage()
+    
+    private var mouseDownBuffer: AVAudioPCMBuffer?
+    private var mouseUpBuffer: AVAudioPCMBuffer?
     
     // 存储每个按键的 attack 层信息，用于实现 attack 与 release 一一对应
     private var keyAttackInfo: [CGKeyCode: (sample: AVAudioPCMBuffer, volume: Float, pitch: Float, delay: TimeInterval)] = [:]
@@ -25,6 +29,36 @@ class SoundEngine {
         self.currentProfile = SoundProfile(type: savedProfile)
         self.volume = settingsStorage.loadVolume()
         self.isEnabled = settingsStorage.loadEnabled()
+        self.mouseSoundEnabled = settingsStorage.loadMouseSoundEnabled()
+        
+        // 预加载鼠标声音文件
+        loadMouseSounds()
+    }
+    
+    private func loadMouseSounds() {
+        if let mouseDownURL = Bundle.main.url(forResource: "mouse_down_01", withExtension: "wav", subdirectory: "mouse"),
+           let mouseDownBuffer = loadAudioBuffer(from: mouseDownURL) {
+            self.mouseDownBuffer = mouseDownBuffer
+        }
+        
+        if let mouseUpURL = Bundle.main.url(forResource: "mouse_up_01", withExtension: "wav", subdirectory: "mouse"),
+           let mouseUpBuffer = loadAudioBuffer(from: mouseUpURL) {
+            self.mouseUpBuffer = mouseUpBuffer
+        }
+    }
+    
+    private func loadAudioBuffer(from url: URL) -> AVAudioPCMBuffer? {
+        guard let file = try? AVAudioFile(forReading: url) else { return nil }
+        guard let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: file.fileFormat.sampleRate, channels: file.fileFormat.channelCount, interleaved: false) else { return nil }
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(file.length)) else { return nil }
+        
+        do {
+            try file.read(into: buffer)
+            return buffer
+        } catch {
+            print("Failed to load audio buffer: \(error)")
+            return nil
+        }
     }
     
     func setProfile(_ type: SoundProfileType) {
@@ -35,6 +69,11 @@ class SoundEngine {
     func setEnabled(_ enabled: Bool) {
         isEnabled = enabled
         settingsStorage.saveEnabled(enabled)
+    }
+    
+    func setMouseSoundEnabled(_ enabled: Bool) {
+        mouseSoundEnabled = enabled
+        settingsStorage.saveMouseSoundEnabled(enabled)
     }
     
     func setVolume(_ volume: Float) {
@@ -106,5 +145,23 @@ class SoundEngine {
     
     func getVolume() -> Float {
         return volume
+    }
+    
+    func getMouseSoundEnabled() -> Bool {
+        return mouseSoundEnabled
+    }
+    
+    func playMouseSound(isDown: Bool) {
+        guard mouseSoundEnabled else { return }
+        
+        let buffer = isDown ? mouseDownBuffer : mouseUpBuffer
+        guard let audioBuffer = buffer else { return }
+        
+        playerPool.play(
+            buffer: audioBuffer,
+            volume: volume,
+            pitch: 1.0,
+            delay: 0.0
+        )
     }
 }
