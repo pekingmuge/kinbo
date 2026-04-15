@@ -43,17 +43,19 @@ class SoundEngine {
         let layers = currentProfile.getLayers(for: keyCode)
         
         if isKeyDown {
-            // keyDown 事件：播放 attack 层并存储信息
-            for layer in layers where layer.type == .attack {
+            // keyDown 事件：播放 attack、body 和 resonance 层
+            for layer in layers where layer.type == .attack || layer.type == .body || layer.type == .resonance {
                 if let sample = layer.getRandomSample() {
                     let randomVolume = layer.getRandomVolume() * volume
                     let randomPitch = layer.getRandomPitch()
                     let randomDelay = layer.getRandomDelay()
                     
-                    // 存储 attack 层信息
-                    keyAttackInfo[keyCode] = (sample, randomVolume, randomPitch, randomDelay)
+                    // 存储 attack 层信息（仅存储 attack 层的信息用于 release 层）
+                    if layer.type == .attack {
+                        keyAttackInfo[keyCode] = (sample, randomVolume, randomPitch, randomDelay)
+                    }
                     
-                    // 播放 attack 层
+                    // 播放层
                     playerPool.play(
                         buffer: sample,
                         volume: randomVolume,

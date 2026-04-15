@@ -54,10 +54,21 @@ class SoundProfile {
         case .keychron:
             // Keychron 风格：使用 mx-brown 作为替代
             self.layers = SoundLayer.createLayers(from: [
-                (attack: "profiles/back-down.wav", release: "profiles/back-up.wav"),
-                (attack: "profiles/back-down.wav", release: "profiles/back-up.wav")
+                (attack: "profiles/kmax-red/alpha_down_01.wav", release: "profiles/kmax-red/alpha_up_01.wav"),
+                (attack: "profiles/kmax-red/alpha_down_02.wav", release: "profiles/kmax-red/alpha_up_01.wav"),
+                (attack: "profiles/kmax-red/alpha_down_03.wav", release: "profiles/kmax-red/alpha_up_01.wav"),
             ])
-            self.specialSounds = [:]
+            self.specialSounds = [
+                SpecialKeyCode.space: SoundLayer.createLayers(from: [
+                    (attack: "profiles/kmax-red/space_down_01.wav", release: "profiles/kmax-red/space_up_01.wav")
+                ]),
+                SpecialKeyCode.backspace: SoundLayer.createLayers(from: [
+                    (attack: "profiles/kmax-red/backspace_down_01.wav", release: "profiles/kmax-red/backspace_up_01.wav")
+                ]),
+                SpecialKeyCode.enter: SoundLayer.createLayers(from: [
+                    (attack: "profiles/kmax-red/enter_down_01.wav", release: "profiles/kmax-red/enter_up_01.wav")
+                ])
+            ]
             
         case .typewriter:
             // Typewriter 风格：使用 typewriter 目录
@@ -70,33 +81,9 @@ class SoundProfile {
             let enterLayers = [
                 SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/enter.wav"])
             ]
-            let tabLayers = [
-                SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav"])
-            ]
-            let backspaceLayers = [
-                SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav"])
-            ]
-            let controlLayers = [
-                SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav"])
-            ]
-            let commandLayers = [
-                SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav"])
-            ]
-            let optionLayers = [
-                SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav"])
-            ]
-            let shiftLayers = [
-                SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav"])
-            ]
             
             self.specialSounds = [
                 SpecialKeyCode.enter: enterLayers,
-                SpecialKeyCode.tab: tabLayers,
-                SpecialKeyCode.backspace: backspaceLayers,
-                SpecialKeyCode.control: controlLayers,
-                SpecialKeyCode.command: commandLayers,
-                SpecialKeyCode.option: optionLayers,
-                SpecialKeyCode.shift: shiftLayers
             ]
             
         case .alpaca:
@@ -122,107 +109,270 @@ class SoundProfile {
             
         case .apexProTKLv2:
             self.layers = SoundLayer.createLayers(from: [
-                (attack: "profiles/apex-pro-tkl-v2/key1.wav", release: "profiles/apex-pro-tkl-v2/key1.wav"),
-                (attack: "profiles/apex-pro-tkl-v2/key3.wav", release: "profiles/apex-pro-tkl-v2/key1.wav")
+                (attack: "profiles/apex-pro-tkl-v2/key1_press.wav", release: "profiles/apex-pro-tkl-v2/key1_release.wav"),
+                (attack: "profiles/apex-pro-tkl-v2/key3_press.wav", release: "profiles/apex-pro-tkl-v2/key3_release.wav"),
+                (attack: "profiles/apex-pro-tkl-v2/key4_press.wav", release: "profiles/apex-pro-tkl-v2/key4_release.wav"),
             ])
-            self.specialSounds = [:]
+            self.specialSounds = [
+                SpecialKeyCode.space: SoundLayer.createLayers(from: [
+                    (attack: "profiles/apex-pro-tkl-v2/space_press.wav", release: "profiles/apex-pro-tkl-v2/space_release.wav")
+                ]),
+                SpecialKeyCode.backspace: SoundLayer.createLayers(from: [
+                    (attack: "profiles/apex-pro-tkl-v2/backspace_press.wav", release: "profiles/apex-pro-tkl-v2/backspace_release.wav")
+                ]),
+                SpecialKeyCode.enter: SoundLayer.createLayers(from: [
+                    (attack: "profiles/apex-pro-tkl-v2/enter_press.wav", release: "profiles/apex-pro-tkl-v2/enter_release.wav")
+                ])
+            ]
             
         case .bananaSplit:
             self.layers = SoundLayer.createLayers(from: [
-                (attack: "profiles/banana-split/banana-l-1.wav", release: "profiles/banana-split/banana-l-6.wav"),
-                (attack: "profiles/banana-split/banana-l-2.wav", release: "profiles/banana-split/banana-l-7.wav")
+                (attack: "profiles/banana-split/banana-l-1_press.wav", release: "profiles/banana-split/banana-l-1_release.wav"),
+                (attack: "profiles/banana-split/banana-l-2_press.wav", release: "profiles/banana-split/banana-l-2_release.wav"),
+                (attack: "profiles/banana-split/banana-l-3_press.wav", release: "profiles/banana-split/banana-l-3_release.wav"),
+                (attack: "profiles/banana-split/banana-l-4_press.wav", release: "profiles/banana-split/banana-l-4_release.wav"),
+                (attack: "profiles/banana-split/banana-l-5_press.wav", release: "profiles/banana-split/banana-l-5_release.wav"),
+                (attack: "profiles/banana-split/banana-l-6_press.wav", release: "profiles/banana-split/banana-l-6_release.wav"),
+                (attack: "profiles/banana-split/banana-l-7_press.wav", release: "profiles/banana-split/banana-l-7_release.wav"),
             ])
             self.specialSounds = [:]
             
         case .g502xWireless:
             self.layers = SoundLayer.createLayers(from: [
-                (attack: "profiles/g502x-wireless/primary_down.wav", release: "profiles/g502x-wireless/primary_up.wav")
+                (attack: "profiles/g502x-wireless/primary_down.wav",  release: "profiles/g502x-wireless/primary_up.wav"),
+                (attack: "profiles/g502x-wireless/secondary_down.wav",  release: "profiles/g502x-wireless/secondary_up.wav"),
             ])
             self.specialSounds = [:]
             
         case .gateronBlackInk:
             self.layers = SoundLayer.createLayers(from: [
                 (attack: "profiles/gateron-black-ink/press_key1.mp3", release: "profiles/gateron-black-ink/release_key.mp3"),
-                (attack: "profiles/gateron-black-ink/press_key2.mp3", release: "profiles/gateron-black-ink/release_key.mp3")
+                (attack: "profiles/gateron-black-ink/press_key2.mp3", release: "profiles/gateron-black-ink/release_key.mp3"),
+                (attack: "profiles/gateron-black-ink/press_key3.mp3", release: "profiles/gateron-black-ink/release_key.mp3"),
+                (attack: "profiles/gateron-black-ink/press_key4.mp3", release: "profiles/gateron-black-ink/release_key.mp3"),
+                (attack: "profiles/gateron-black-ink/press_key5.mp3", release: "profiles/gateron-black-ink/release_key.mp3"),
             ])
-            self.specialSounds = [:]
+            self.specialSounds = [
+                SpecialKeyCode.space: SoundLayer.createLayers(from: [
+                    (attack: "profiles/gateron-black-ink/press_space.mp3", release: "profiles/gateron-black-ink/release_space.mp3")
+                ]),
+                SpecialKeyCode.backspace: SoundLayer.createLayers(from: [
+                    (attack: "profiles/gateron-black-ink/press_back.mp3", release: "profiles/gateron-black-ink/release_back.mp3")
+                ]),
+                SpecialKeyCode.enter: SoundLayer.createLayers(from: [
+                    (attack: "profiles/gateron-black-ink/press_enter.mp3", release: "profiles/gateron-black-ink/release_enter.mp3")
+                ])
+            ]
             
         case .gateronRedInk:
             self.layers = SoundLayer.createLayers(from: [
                 (attack: "profiles/gateron-red-ink/press_key1.mp3", release: "profiles/gateron-red-ink/release_key.mp3"),
-                (attack: "profiles/gateron-red-ink/press_key2.mp3", release: "profiles/gateron-red-ink/release_key.mp3")
+                (attack: "profiles/gateron-red-ink/press_key2.mp3", release: "profiles/gateron-red-ink/release_key.mp3"),
+                (attack: "profiles/gateron-red-ink/press_key3.mp3", release: "profiles/gateron-red-ink/release_key.mp3"),
+                (attack: "profiles/gateron-red-ink/press_key4.mp3", release: "profiles/gateron-red-ink/release_key.mp3"),
+                (attack: "profiles/gateron-red-ink/press_key5.mp3", release: "profiles/gateron-red-ink/release_key.mp3")
             ])
-            self.specialSounds = [:]
+            self.specialSounds = [
+                SpecialKeyCode.space: SoundLayer.createLayers(from: [
+                    (attack: "profiles/gateron-red-ink/press_space.mp3", release: "profiles/gateron-red-ink/release_space.mp3")
+                ]),
+                SpecialKeyCode.backspace: SoundLayer.createLayers(from: [
+                    (attack: "profiles/gateron-red-ink/press_back.mp3", release: "profiles/gateron-red-ink/release_back.mp3")
+                ]),
+                SpecialKeyCode.enter: SoundLayer.createLayers(from: [
+                    (attack: "profiles/gateron-red-ink/press_enter.mp3", release: "profiles/gateron-red-ink/release_enter.mp3")
+                ])
+            ]
             
         case .holyPanda:
             self.layers = SoundLayer.createLayers(from: [
                 (attack: "profiles/holy-panda/press_key1.mp3", release: "profiles/holy-panda/release_key.mp3"),
-                (attack: "profiles/holy-panda/press_key2.mp3", release: "profiles/holy-panda/release_key.mp3")
+                (attack: "profiles/holy-panda/press_key2.mp3", release: "profiles/holy-panda/release_key.mp3"),
+                (attack: "profiles/holy-panda/press_key3.mp3", release: "profiles/holy-panda/release_key.mp3"),
+                (attack: "profiles/holy-panda/press_key4.mp3", release: "profiles/holy-panda/release_key.mp3"),
+                (attack: "profiles/holy-panda/press_key5.mp3", release: "profiles/holy-panda/release_key.mp3")
             ])
-            self.specialSounds = [:]
+            self.specialSounds = [
+                SpecialKeyCode.space: SoundLayer.createLayers(from: [
+                    (attack: "profiles/holy-panda/press_space.mp3", release: "profiles/holy-panda/release_space.mp3")
+                ]),
+                SpecialKeyCode.backspace: SoundLayer.createLayers(from: [
+                    (attack: "profiles/holy-panda/press_back.mp3", release: "profiles/holy-panda/release_back.mp3")
+                ]),
+                SpecialKeyCode.enter: SoundLayer.createLayers(from: [
+                    (attack: "profiles/holy-panda/press_enter.mp3", release: "profiles/holy-panda/release_enter.mp3")
+                ])
+            ]
             
         case .ios:
-            self.layers = SoundLayer.createLayers(from: [
-                (attack: "profiles/ios/key.mp3", release: "profiles/ios/key.mp3")
-            ])
-            self.specialSounds = [:]
+            self.layers = SoundLayer.createLayers(attackFiles: ["profiles/ios/key.mp3"])
+            self.specialSounds = [
+                SpecialKeyCode.space: SoundLayer.createLayers(attackFiles: ["profiles/ios/alt.mp3"]),
+                SpecialKeyCode.backspace: SoundLayer.createLayers(attackFiles: ["profiles/ios/back.mp3"]),
+                SpecialKeyCode.enter: SoundLayer.createLayers(attackFiles: ["profiles/ios/alt.mp3"])
+            ]
             
         case .logitechG915TKLBrown:
             self.layers = SoundLayer.createLayers(from: [
                 (attack: "profiles/logitech-g915-tkl-brown/key-press-1.wav", release: "profiles/logitech-g915-tkl-brown/key-release-1.wav"),
-                (attack: "profiles/logitech-g915-tkl-brown/key-press-2.wav", release: "profiles/logitech-g915-tkl-brown/key-release-2.wav")
+                (attack: "profiles/logitech-g915-tkl-brown/key-press-2.wav", release: "profiles/logitech-g915-tkl-brown/key-release-2.wav"),
+                (attack: "profiles/logitech-g915-tkl-brown/key-press-3.wav", release: "profiles/logitech-g915-tkl-brown/key-release-3.wav"),
+                (attack: "profiles/logitech-g915-tkl-brown/key-press-4.wav", release: "profiles/logitech-g915-tkl-brown/key-release-4.wav"),
+                (attack: "profiles/logitech-g915-tkl-brown/key-press-5.wav", release: "profiles/logitech-g915-tkl-brown/key-release-5.wav"),
             ])
-            self.specialSounds = [:]
+            self.specialSounds = [
+                SpecialKeyCode.space: SoundLayer.createLayers(from: [
+                    (attack: "profiles/logitech-g915-tkl-brown/space-press-1.wav", release: "profiles/logitech-g915-tkl-brown/space-release-1.wav"),
+                    (attack: "profiles/logitech-g915-tkl-brown/space-press-2.wav", release: "profiles/logitech-g915-tkl-brown/space-release-2.wav"),
+
+                ]),
+                SpecialKeyCode.enter: SoundLayer.createLayers(from: [
+                    (attack: "profiles/logitech-g915-tkl-brown/enter_press-1.wav", release: "profiles/logitech-g915-tkl-brown/enter_release-1.wav"),
+                    (attack: "profiles/logitech-g915-tkl-brown/enter_press-2.wav", release: "profiles/logitech-g915-tkl-brown/enter_release-2.wav"),
+                ])
+            ]
             
         case .mxBlack:
             self.layers = SoundLayer.createLayers(from: [
                 (attack: "profiles/mx-black/press_key1.mp3", release: "profiles/mx-black/release_key.mp3"),
-                (attack: "profiles/mx-black/press_key2.mp3", release: "profiles/mx-black/release_key.mp3")
+                (attack: "profiles/mx-black/press_key2.mp3", release: "profiles/mx-black/release_key.mp3"),
+                (attack: "profiles/mx-black/press_key3.mp3", release: "profiles/mx-black/release_key.mp3"),
+                (attack: "profiles/mx-black/press_key4.mp3", release: "profiles/mx-black/release_key.mp3"),
+                (attack: "profiles/mx-black/press_key5.mp3", release: "profiles/mx-black/release_key.mp3")
             ])
-            self.specialSounds = [:]
+            self.specialSounds = [
+                SpecialKeyCode.space: SoundLayer.createLayers(from: [
+                    (attack: "profiles/mx-black/press_space.mp3", release: "profiles/mx-black/release_space.mp3")
+                ]),
+                SpecialKeyCode.backspace: SoundLayer.createLayers(from: [
+                    (attack: "profiles/mx-black/press_back.mp3", release: "profiles/mx-black/release_back.mp3")
+                ]),
+                SpecialKeyCode.enter: SoundLayer.createLayers(from: [
+                    (attack: "profiles/mx-black/press_enter.mp3", release: "profiles/mx-black/release_enter.mp3")
+                ])
+            ]
             
         case .mxBlue:
             self.layers = SoundLayer.createLayers(from: [
                 (attack: "profiles/mx-blue/press_key1.mp3", release: "profiles/mx-blue/release.mp3"),
-                (attack: "profiles/mx-blue/press_key2.mp3", release: "profiles/mx-blue/release.mp3")
+                (attack: "profiles/mx-blue/press_key2.mp3", release: "profiles/mx-blue/release.mp3"),
+                (attack: "profiles/mx-blue/press_key3.mp3", release: "profiles/mx-blue/release.mp3"),
+                (attack: "profiles/mx-blue/press_key4.mp3", release: "profiles/mx-blue/release.mp3"),
+                (attack: "profiles/mx-blue/press_key5.mp3", release: "profiles/mx-blue/release.mp3")
             ])
             self.specialSounds = [:]
             
         case .mxBrown:
             self.layers = SoundLayer.createLayers(from: [
                 (attack: "profiles/mx-brown/press_key1.mp3", release: "profiles/mx-brown/release_key.mp3"),
-                (attack: "profiles/mx-brown/press_key2.mp3", release: "profiles/mx-brown/release_key.mp3")
+                (attack: "profiles/mx-brown/press_key2.mp3", release: "profiles/mx-brown/release_key.mp3"),
+                (attack: "profiles/mx-brown/press_key3.mp3", release: "profiles/mx-brown/release_key.mp3"),
+                (attack: "profiles/mx-brown/press_key4.mp3", release: "profiles/mx-brown/release_key.mp3"),
+                (attack: "profiles/mx-brown/press_key5.mp3", release: "profiles/mx-brown/release_key.mp3")
             ])
-            self.specialSounds = [:]
+            self.specialSounds = [
+                SpecialKeyCode.space: SoundLayer.createLayers(from: [
+                    (attack: "profiles/mx-brown/press_space.mp3", release: "profiles/mx-brown/release_space.mp3")
+                ]),
+                SpecialKeyCode.backspace: SoundLayer.createLayers(from: [
+                    (attack: "profiles/mx-brown/press_back.mp3", release: "profiles/mx-brown/release_back.mp3")
+                ]),
+                SpecialKeyCode.enter: SoundLayer.createLayers(from: [
+                    (attack: "profiles/mx-brown/press_enter.mp3", release: "profiles/mx-brown/release_enter.mp3")
+                ])
+            ]
             
         case .mxSpeedSilver:
             self.layers = SoundLayer.createLayers(from: [
-                (attack: "profiles/mx-speed-silver/mx-speed-silver-1.wav", release: "profiles/mx-speed-silver/mx-speed-silver-5.wav"),
-                (attack: "profiles/mx-speed-silver/mx-speed-silver-2.wav", release: "profiles/mx-speed-silver/mx-speed-silver-6.wav")
+                (attack: "profiles/mx-speed-silver/mx-speed-silver-1_press.wav", release: "profiles/mx-speed-silver/mx-speed-silver-1_release.wav"),
+                (attack: "profiles/mx-speed-silver/mx-speed-silver-2_press.wav", release: "profiles/mx-speed-silver/mx-speed-silver-2_release.wav"),
+                (attack: "profiles/mx-speed-silver/mx-speed-silver-3_press.wav", release: "profiles/mx-speed-silver/mx-speed-silver-3_release.wav"),
+                (attack: "profiles/mx-speed-silver/mx-speed-silver-4_press.wav", release: "profiles/mx-speed-silver/mx-speed-silver-4_release.wav"),
+                (attack: "profiles/mx-speed-silver/mx-speed-silver-5_press.wav", release: "profiles/mx-speed-silver/mx-speed-silver-5_release.wav"),
+                (attack: "profiles/mx-speed-silver/mx-speed-silver-6_press.wav", release: "profiles/mx-speed-silver/mx-speed-silver-6_release.wav"),
+                (attack: "profiles/mx-speed-silver/mx-speed-silver-7_press.wav", release: "profiles/mx-speed-silver/mx-speed-silver-7_release.wav"),
             ])
             self.specialSounds = [:]
             
         case .nkCream:
             self.layers = SoundLayer.createLayers(from: [
-                (attack: "profiles/nk-cream/a.wav", release: "profiles/nk-cream/f.wav"),
-                (attack: "profiles/nk-cream/b.wav", release: "profiles/nk-cream/f.wav")
+                (attack: "profiles/nk-cream/a_press.wav", release: "profiles/nk-cream/a_release.wav"),
+                (attack: "profiles/nk-cream/b_press.wav", release: "profiles/nk-cream/b_release.wav"),
+                (attack: "profiles/nk-cream/c_press.wav", release: "profiles/nk-cream/c_release.wav"),
+                (attack: "profiles/nk-cream/d_press.wav", release: "profiles/nk-cream/d_release.wav"),
+                (attack: "profiles/nk-cream/e_press.wav", release: "profiles/nk-cream/e_release.wav"),
+                (attack: "profiles/nk-cream/f_press.wav", release: "profiles/nk-cream/f_release.wav"),
             ])
-            self.specialSounds = [:]
+            self.specialSounds = [
+                SpecialKeyCode.space: SoundLayer.createLayers(from: [
+                    (attack: "profiles/nk-cream/space_press.wav", release: "profiles/nk-cream/space_release.wav")
+                ]),
+                SpecialKeyCode.backspace: SoundLayer.createLayers(from: [
+                    (attack: "profiles/nk-cream/backspace_press.wav", release: "profiles/nk-cream/backspace_release.wav")
+                ]),
+                SpecialKeyCode.enter: SoundLayer.createLayers(from: [
+                    (attack: "profiles/nk-cream/enter_press.wav", release: "profiles/nk-cream/enter_release.wav")
+                ]),
+                SpecialKeyCode.shift: SoundLayer.createLayers(from: [
+                    (attack: "profiles/nk-cream/shift_press.wav", release: "profiles/nk-cream/shift_release.wav")
+                ]),
+                SpecialKeyCode.tab: SoundLayer.createLayers(from: [
+                    (attack: "profiles/nk-cream/tab_press.wav", release: "profiles/nk-cream/tab_release.wav")
+                ]),
+            ]
             
         case .operaGX:
-            self.layers = SoundLayer.createLayers(from: [
-                (attack: "profiles/opera-gx/1real.wav", release: "profiles/opera-gx/7real.wav"),
-                (attack: "profiles/opera-gx/2real.wav", release: "profiles/opera-gx/8real.wav"),
-                (attack: "profiles/opera-gx/3real.wav", release: "profiles/opera-gx/7real.wav")
+            self.layers = SoundLayer.createLayers(attackFiles: [
+                "profiles/opera-gx/1real.wav",
+                "profiles/opera-gx/2real.wav",
+                "profiles/opera-gx/3real.wav",
+                "profiles/opera-gx/4real.wav",
+                "profiles/opera-gx/5real.wav",
+                "profiles/opera-gx/6real.wav",
+                "profiles/opera-gx/7real.wav",
+                "profiles/opera-gx/8real.wav",
+                "profiles/opera-gx/9real.wav",
+                "profiles/opera-gx/10real.wav",
+                "profiles/opera-gx/11real.wav",
+                "profiles/opera-gx/12real.wav",
             ])
-            self.specialSounds = [:]
+            self.specialSounds = [
+                SpecialKeyCode.space: SoundLayer.createLayers(attackFiles: ["profiles/opera-gx/space.wav"]),
+                SpecialKeyCode.backspace: SoundLayer.createLayers(attackFiles: ["profiles/opera-gx/backspace.wav"]),
+                SpecialKeyCode.enter: SoundLayer.createLayers(attackFiles: ["profiles/opera-gx/enter.wav"])
+            ]
             
         case .teliosV2:
             self.layers = SoundLayer.createLayers(from: [
-                (attack: "profiles/telios-v2/key1.wav", release: "profiles/telios-v2/key6.wav"),
-                (attack: "profiles/telios-v2/key2.wav", release: "profiles/telios-v2/key6.wav")
+                (attack: "profiles/telios-v2/key1_press.wav", release: "profiles/telios-v2/key1_release.wav"),
+                (attack: "profiles/telios-v2/key2_press.wav", release: "profiles/telios-v2/key2_release.wav"),
+                (attack: "profiles/telios-v2/key3_press.wav", release: "profiles/telios-v2/key3_release.wav"),
+                (attack: "profiles/telios-v2/key4_press.wav", release: "profiles/telios-v2/key4_release.wav"),
+                (attack: "profiles/telios-v2/key5_press.wav", release: "profiles/telios-v2/key5_release.wav"),
             ])
-            self.specialSounds = [:]
+            self.specialSounds = [
+                SpecialKeyCode.space: SoundLayer.createLayers(from: [
+                    (attack: "profiles/telios-v2/space_press.wav", release: "profiles/telios-v2/space_release.wav")
+                ]),
+                SpecialKeyCode.backspace: SoundLayer.createLayers(from: [
+                    (attack: "profiles/telios-v2/back_press.wav", release: "profiles/telios-v2/back_release.wav")
+                ]),
+                SpecialKeyCode.enter: SoundLayer.createLayers(from: [
+                    (attack: "profiles/telios-v2/ent_press.wav", release: "profiles/telios-v2/ent_release.wav")
+                ]),
+                SpecialKeyCode.shift: SoundLayer.createLayers(from: [
+                    (attack: "profiles/telios-v2/shift_press.wav", release: "profiles/telios-v2/shift_release.wav")
+                ]),
+                SpecialKeyCode.tab: SoundLayer.createLayers(from: [
+                    (attack: "profiles/telios-v2/tab_press.wav", release: "profiles/telios-v2/tab_release.wav")
+                ]),
+                SpecialKeyCode.option: SoundLayer.createLayers(from: [
+                    (attack: "profiles/telios-v2/ctrl_press.wav", release: "profiles/telios-v2/ctrl_release.wav")
+                ]),
+                SpecialKeyCode.command: SoundLayer.createLayers(from: [
+                    (attack: "profiles/telios-v2/ctrl_press.wav", release: "profiles/telios-v2/ctrl_release.wav")
+                ]),
+            ]
         }
     }
     

@@ -47,6 +47,33 @@ struct SoundLayer {
         return layers
     }
     
+    // 静态方法，根据完整的层配置创建所有类型的层
+    static func createLayers(attackFiles: [String], bodyFiles: [String] = [], resonanceFiles: [String] = [], releaseFiles: [String] = []) -> [SoundLayer] {
+        var layers: [SoundLayer] = []
+        
+        // 创建 attack 层
+        if !attackFiles.isEmpty {
+            layers.append(SoundLayer(type: .attack, sampleFiles: attackFiles))
+        }
+        
+        // 创建 body 层
+        if !bodyFiles.isEmpty {
+            layers.append(SoundLayer(type: .body, sampleFiles: bodyFiles))
+        }
+        
+        // 创建 resonance 层
+        if !resonanceFiles.isEmpty {
+            layers.append(SoundLayer(type: .resonance, sampleFiles: resonanceFiles))
+        }
+        
+        // 创建 release 层
+        if !releaseFiles.isEmpty {
+            layers.append(SoundLayer(type: .release, sampleFiles: releaseFiles))
+        }
+        
+        return layers
+    }
+    
     private static func loadSample(named fileName: String) -> AVAudioPCMBuffer? {
         // 尝试从 Bundle 加载文件，支持不同扩展名
         if let url = Bundle.main.url(forResource: fileName, withExtension: nil) {

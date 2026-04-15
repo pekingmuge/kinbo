@@ -48,15 +48,15 @@ struct SettingsView: View {
                     Text("Telios V2").tag(SoundProfileType.teliosV2)
                 }
                 .pickerStyle(MenuPickerStyle())
-                .onChange(of: selectedProfile) {
-                    soundEngine.setProfile($0)
+                .onChange(of: selectedProfile) { newValue in
+                    soundEngine.setProfile(newValue)
                 }
             }
             
             // 声音开关
             Toggle("启用声音", isOn: $isSoundEnabled)
-                .onChange(of: isSoundEnabled) {
-                    soundEngine.setEnabled($0)
+                .onChange(of: isSoundEnabled) { newValue in
+                    soundEngine.setEnabled(newValue)
                 }
             
             // 退出按钮
