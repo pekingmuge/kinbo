@@ -117,9 +117,6 @@ class SoundProfile {
                 SpecialKeyCode.space: SoundLayer.createLayers(from: [
                     (attack: "profiles/apex-pro-tkl-v2/space_press.wav", release: "profiles/apex-pro-tkl-v2/space_release.wav")
                 ]),
-                SpecialKeyCode.backspace: SoundLayer.createLayers(from: [
-                    (attack: "profiles/apex-pro-tkl-v2/backspace_press.wav", release: "profiles/apex-pro-tkl-v2/backspace_release.wav")
-                ]),
                 SpecialKeyCode.enter: SoundLayer.createLayers(from: [
                     (attack: "profiles/apex-pro-tkl-v2/enter_press.wav", release: "profiles/apex-pro-tkl-v2/enter_release.wav")
                 ])
@@ -227,8 +224,8 @@ class SoundProfile {
 
                 ]),
                 SpecialKeyCode.enter: SoundLayer.createLayers(from: [
-                    (attack: "profiles/logitech-g915-tkl-brown/enter_press-1.wav", release: "profiles/logitech-g915-tkl-brown/enter_release-1.wav"),
-                    (attack: "profiles/logitech-g915-tkl-brown/enter_press-2.wav", release: "profiles/logitech-g915-tkl-brown/enter_release-2.wav"),
+                    (attack: "profiles/logitech-g915-tkl-brown/enter-press-1.wav", release: "profiles/logitech-g915-tkl-brown/enter-release-1.wav"),
+                    (attack: "profiles/logitech-g915-tkl-brown/enter-press-2.wav", release: "profiles/logitech-g915-tkl-brown/enter-release-2.wav"),
                 ])
             ]
             
@@ -365,6 +362,9 @@ class SoundProfile {
                 ]),
                 SpecialKeyCode.tab: SoundLayer.createLayers(from: [
                     (attack: "profiles/telios-v2/tab_press.wav", release: "profiles/telios-v2/tab_release.wav")
+                ]),
+                SpecialKeyCode.control: SoundLayer.createLayers(from: [
+                    (attack: "profiles/telios-v2/ctrl_press.wav", release: "profiles/telios-v2/ctrl_release.wav")
                 ]),
                 SpecialKeyCode.option: SoundLayer.createLayers(from: [
                     (attack: "profiles/telios-v2/ctrl_press.wav", release: "profiles/telios-v2/ctrl_release.wav")
