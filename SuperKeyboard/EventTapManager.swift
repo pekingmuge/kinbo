@@ -107,18 +107,28 @@ class EventTapManager {
             let isOptionKey = currentFlags.contains(.maskAlternate) != manager.previousFlags.contains(.maskAlternate)
             let isControlKey = currentFlags.contains(.maskControl) != manager.previousFlags.contains(.maskControl)
             
-            let isControlKeyEvent = isCommandKey || isShiftKey || isOptionKey || isControlKey
-            
-            if isControlKeyEvent {
-                // 确定是按下还是释放
-                let isKeyDown = currentFlags.contains(.maskCommand) || 
-                               currentFlags.contains(.maskShift) || 
-                               currentFlags.contains(.maskAlternate) || 
-                               currentFlags.contains(.maskControl)
-                
+            // 处理常规控制键
+            // 对于每个控制键，单独判断其状态变化
+            if isCommandKey {
+                let isKeyDown = currentFlags.contains(.maskCommand)
                 manager.callback(CGKeyCode(keyCode), isKeyDown)
             }
             
+            if isShiftKey {
+                let isKeyDown = currentFlags.contains(.maskShift)
+                manager.callback(CGKeyCode(keyCode), isKeyDown)
+            }
+            
+            if isOptionKey {
+                let isKeyDown = currentFlags.contains(.maskAlternate)
+                manager.callback(CGKeyCode(keyCode), isKeyDown)
+            }
+            
+            if isControlKey {
+                let isKeyDown = currentFlags.contains(.maskControl)
+                manager.callback(CGKeyCode(keyCode), isKeyDown)
+            }
+                        
             // 更新之前的 flags 状态
             manager.previousFlags = currentFlags
         } else {

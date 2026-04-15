@@ -8,6 +8,17 @@
 import Foundation
 import Carbon
 
+// 特殊按键的 keycode 枚举
+enum SpecialKeyCode {
+    static let tab = CGKeyCode(48)         // Tab 键
+    static let backspace = CGKeyCode(51)    // Backspace 键
+    static let enter = CGKeyCode(36)        // Enter 键
+    static let control = CGKeyCode(59)      // Control 键
+    static let command = CGKeyCode(55)      // Command 键
+    static let option = CGKeyCode(58)       // Option 键
+    static let shift = CGKeyCode(56)        // Shift 键
+}
+
 enum SoundProfileType {
     case keychron
     case typewriter
@@ -53,15 +64,40 @@ class SoundProfile {
             // Typewriter 风格：使用 typewriter 目录
             self.layers = [
                 SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav", "profiles/typewriter/key2.wav"]),
-                SoundLayer(type: .release, sampleFiles: ["profiles/typewriter/key.wav"])
+//                SoundLayer(type: .release, sampleFiles: ["profiles/typewriter/key.wav"])
             ]
             
-            // Enter 键的特殊声音
+            // 特殊按键的声音
             let enterLayers = [
                 SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/enter.wav"])
             ]
+            let tabLayers = [
+                SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav"])
+            ]
+            let backspaceLayers = [
+                SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav"])
+            ]
+            let controlLayers = [
+                SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav"])
+            ]
+            let commandLayers = [
+                SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav"])
+            ]
+            let optionLayers = [
+                SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav"])
+            ]
+            let shiftLayers = [
+                SoundLayer(type: .attack, sampleFiles: ["profiles/typewriter/key.wav"])
+            ]
+            
             self.specialSounds = [
-                36: enterLayers // Enter 键的 keyCode
+                SpecialKeyCode.enter: enterLayers,
+                SpecialKeyCode.tab: tabLayers,
+                SpecialKeyCode.backspace: backspaceLayers,
+                SpecialKeyCode.control: controlLayers,
+                SpecialKeyCode.command: commandLayers,
+                SpecialKeyCode.option: optionLayers,
+                SpecialKeyCode.shift: shiftLayers
             ]
             
         case .alpaca:
