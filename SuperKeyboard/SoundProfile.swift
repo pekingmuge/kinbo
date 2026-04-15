@@ -17,6 +17,7 @@ enum SpecialKeyCode {
     static let command = CGKeyCode(55)      // Command 键
     static let option = CGKeyCode(58)       // Option 键
     static let shift = CGKeyCode(56)        // Shift 键
+    static let space = CGKeyCode(49)        // Space 键
 }
 
 enum SoundProfileType {
@@ -102,10 +103,24 @@ class SoundProfile {
             
         case .alpaca:
             self.layers = [
-                SoundLayer(type: .attack, sampleFiles: ["profiles/alpaca/press_key1.mp3", "profiles/alpaca/press_key2.mp3"]),
+                SoundLayer(type: .attack, sampleFiles: ["profiles/alpaca/press_key1.mp3", "profiles/alpaca/press_key2.mp3", "profiles/alpaca/press_key3.mp3", "profiles/alpaca/press_key4.mp3", "profiles/alpaca/press_key5.mp3"]),
                 SoundLayer(type: .release, sampleFiles: ["profiles/alpaca/release_key.mp3"])
             ]
-            self.specialSounds = [:]
+
+            self.specialSounds = [
+                SpecialKeyCode.space: [
+                    SoundLayer(type: .attack, sampleFiles: ["profiles/alpaca/press_space.mp3"]),
+                    SoundLayer(type: .release, sampleFiles: ["profiles/alpaca/release_space.mp3"])
+                ],
+                SpecialKeyCode.enter: [
+                    SoundLayer(type: .attack, sampleFiles: ["profiles/alpaca/press_enter.mp3"]),
+                    SoundLayer(type: .release, sampleFiles: ["profiles/alpaca/release_enter.mp3"])
+                ],
+                SpecialKeyCode.backspace: [
+                    SoundLayer(type: .attack, sampleFiles: ["profiles/alpaca/press_back.mp3"]),
+                    SoundLayer(type: .release, sampleFiles: ["profiles/alpaca/release_back.mp3"])
+                ]
+            ]
             
         case .apexProTKLv2:
             self.layers = [
