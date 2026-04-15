@@ -10,24 +10,24 @@ import Carbon
 
 class EventTapManager {
     
-    typealias KeyDownCallback = (CGKeyCode) -> Void
+    typealias KeyEventCallback = (CGKeyCode, Bool) -> Void // Bool 表示是否为 keyDown 事件
     
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
-    private let callback: KeyDownCallback
+    private let callback: KeyEventCallback
     
-    init(callback: @escaping KeyDownCallback) {
+    init(callback: @escaping KeyEventCallback) {
         self.callback = callback
     }
     
     func startListening() {
-        // 创建事件监听
+        // 创建事件监听，同时监听 keyDown 和 keyUp 事件
         let eventTap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
             options: .defaultTap,
             eventsOfInterest: CGEventMask(
-                1 << CGEventType.keyDown.rawValue
+                (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue)
             ),
             callback: EventTapManager.eventTapCallback,
             userInfo: Unmanaged.passUnretained(self).toOpaque()
@@ -76,7 +76,7 @@ class EventTapManager {
          event: CGEvent, 
          userInfo: UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>? in
         
-        guard type == .keyDown else {
+        guard type == .keyDown || type == .keyUp else {
             return Unmanaged.passRetained(event)
         }
         
@@ -85,7 +85,7 @@ class EventTapManager {
             .takeUnretainedValue()
         
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
-        manager.callback(CGKeyCode(keyCode))
+        manager.callback(CGKeyCode(keyCode), type == .keyDown)
         
         return Unmanaged.passRetained(event)
     }

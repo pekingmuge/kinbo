@@ -32,7 +32,7 @@ class SoundEngine {
         self.volume = max(0.0, min(1.0, volume))
     }
     
-    func playSound(for keyCode: CGKeyCode) {
+    func playSound(for keyCode: CGKeyCode, isKeyDown: Bool) {
         guard isEnabled else {
             return
         }
@@ -40,21 +40,36 @@ class SoundEngine {
         let layers = currentProfile.getLayers(for: keyCode)
         
         for layer in layers {
-            guard let sample = layer.getRandomSample() else {
-                continue
+            // 根据事件类型决定播放哪些层
+            if isKeyDown {
+                // keyDown 事件：只播放 attack 层
+                if layer.type == .attack {
+                    playLayer(layer)
+                }
+            } else {
+                // keyUp 事件：只播放 release 层
+                if layer.type == .release {
+                    playLayer(layer)
+                }
             }
-            
-            let randomVolume = layer.getRandomVolume() * volume
-            let randomPitch = layer.getRandomPitch()
-            let randomDelay = layer.getRandomDelay()
-            
-            playerPool.play(
-                buffer: sample,
-                volume: randomVolume,
-                pitch: randomPitch,
-                delay: randomDelay
-            )
         }
+    }
+    
+    private func playLayer(_ layer: SoundLayer) {
+        guard let sample = layer.getRandomSample() else {
+            return
+        }
+        
+        let randomVolume = layer.getRandomVolume() * volume
+        let randomPitch = layer.getRandomPitch()
+        let randomDelay = layer.getRandomDelay()
+        
+        playerPool.play(
+            buffer: sample,
+            volume: randomVolume,
+            pitch: randomPitch,
+            delay: randomDelay
+        )
     }
     
     func getCurrentProfileType() -> SoundProfileType {

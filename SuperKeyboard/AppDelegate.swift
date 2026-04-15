@@ -20,8 +20,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         
         // 初始化 EventTapManager
         eventTapManager = EventTapManager {
-            [weak self] keyCode in
-            self?.soundEngine?.playSound(for: keyCode)
+            [weak self] keyCode, isKeyDown in
+            self?.soundEngine?.playSound(for: keyCode, isKeyDown: isKeyDown)
         }
         
         // 初始化状态栏控制器
