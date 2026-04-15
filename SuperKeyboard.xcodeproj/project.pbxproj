@@ -28,6 +28,7 @@
 				5AFEC58C2F8F272300368EE7 /* Exceptions for "SuperKeyboard" folder in "SuperKeyboard" target */,
 			);
 			explicitFolders = (
+				Resources/mouse,
 				Resources/profiles,
 			);
 			path = SuperKeyboard;

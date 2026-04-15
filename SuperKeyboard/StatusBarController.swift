@@ -125,17 +125,15 @@ class StatusBarController: NSObject, NSMenuDelegate {
         menu.addItem(sliderMenuItem)
         
         // 启用/禁用键盘音
-        let enableItem = NSMenuItem(title: NSLocalizedString("menu_enable_sound", comment: "Enable sound menu"), action: #selector(toggleEnabled(_:)), keyEquivalent: "")
-        enableItem.target = self
-        enableItem.state = isEnabled ? .on : .off
-        // enableItem.image = NSImage(systemSymbolName: isEnabled ? "speaker.wave.2" : "speaker.slash", accessibilityDescription: nil)
-        menu.addItem(enableItem)
+        let keypressEnableItem = NSMenuItem(title: NSLocalizedString("menu_enable_sound", comment: "Enable sound menu"), action: #selector(toggleEnabled(_:)), keyEquivalent: "")
+        keypressEnableItem.target = self
+        keypressEnableItem.state = isEnabled ? .on : .off
+        menu.addItem(keypressEnableItem)
         
         // 启用/禁用鼠标音
         let mouseEnableItem = NSMenuItem(title: NSLocalizedString("menu_enable_mouse_sound", comment: "Enable mouse sound menu"), action: #selector(toggleMouseSoundEnabled(_:)), keyEquivalent: "")
         mouseEnableItem.target = self
         mouseEnableItem.state = mouseSoundEnabled ? .on : .off
-        mouseEnableItem.image = NSImage(systemSymbolName: mouseSoundEnabled ? "computer.mouse" : "computer.mouse.fill", accessibilityDescription: nil)
         menu.addItem(mouseEnableItem)
         menu.addItem(NSMenuItem.separator())
         
@@ -166,7 +164,6 @@ class StatusBarController: NSObject, NSMenuDelegate {
         isEnabled = !isEnabled
         settingsStorage.saveEnabled(isEnabled)
         sender.state = isEnabled ? .on : .off
-        sender.image = NSImage(systemSymbolName: isEnabled ? "speaker.wave.2" : "speaker.slash", accessibilityDescription: nil)
     }
     
     func isSoundEnabled() -> Bool {
