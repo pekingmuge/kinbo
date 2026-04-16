@@ -206,7 +206,11 @@ class SoundProfile {
             self.specialSounds = [
                 SpecialKeyCode.space: SoundLayer.createLayers(attackFiles: ["profiles/ios/alt.mp3"]),
                 SpecialKeyCode.backspace: SoundLayer.createLayers(attackFiles: ["profiles/ios/back.mp3"]),
-                SpecialKeyCode.enter: SoundLayer.createLayers(attackFiles: ["profiles/ios/alt.mp3"])
+                SpecialKeyCode.enter: SoundLayer.createLayers(attackFiles: ["profiles/ios/alt.mp3"]),
+                SpecialKeyCode.command: SoundLayer.createLayers(attackFiles: ["profiles/ios/alt.mp3"]),
+                SpecialKeyCode.option: SoundLayer.createLayers(attackFiles: ["profiles/ios/alt.mp3"]),
+                SpecialKeyCode.control: SoundLayer.createLayers(attackFiles: ["profiles/ios/alt.mp3"]),
+                SpecialKeyCode.shift: SoundLayer.createLayers(attackFiles: ["profiles/ios/alt.mp3"]),
             ]
             
         case .logitechG915TKLBrown:
