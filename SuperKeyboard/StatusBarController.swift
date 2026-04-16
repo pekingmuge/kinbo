@@ -82,12 +82,6 @@ class StatusBarController: NSObject, NSMenuDelegate {
         menu.addItem(profileMenuItem)
         menu.addItem(NSMenuItem.separator())
         
-        // 音量调节滑块
-        // self.volumeMenuItem = NSMenuItem()
-        // self.volumeMenuItem.title = NSLocalizedString("menu_volume", comment: "Volume menu")
-        // updateVolumeIcon()
-        // menu.addItem(self.volumeMenuItem)
-        
         // 键盘声音分组标题
         let keyboardSoundTitle = NSLocalizedString("menu_keyboard_sound", comment: "Keyboard sound group title")
         let keyboardSoundTitleItem = NSMenuItem(title: keyboardSoundTitle, action: nil, keyEquivalent: "")
@@ -133,7 +127,6 @@ class StatusBarController: NSObject, NSMenuDelegate {
         // 创建包含滑块的自定义菜单项
         let sliderMenuItem = NSMenuItem()
         sliderMenuItem.view = containerView
-
 
         menu.addItem(sliderMenuItem)
         
@@ -229,6 +222,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
     }
     
     @objc private func volumeSliderChanged(_ sender: NSSlider) {
+        soundEngine.isAdjustingSlider = true
         let volumeValue = Float(sender.doubleValue)
         if volumeValue > 0 {
             isMuted = false
@@ -244,9 +238,11 @@ class StatusBarController: NSObject, NSMenuDelegate {
         }
         // 播放键盘音以预览当前音量
         soundEngine.playKeySound(for: 0, isKeyDown: true)
+        soundEngine.isAdjustingSlider = false
     }
     
     @objc private func mouseSoundVolumeChanged(_ sender: NSSlider) {
+        soundEngine.isAdjustingSlider = true
         let volumeValue = Float(sender.doubleValue)
         soundEngine.setMouseSoundVolume(volumeValue)
         // 更新之前的音量值
@@ -261,6 +257,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
                 }
             }
         }
+        soundEngine.isAdjustingSlider = false
     }
     
     private func updateVolumeIcon() {
@@ -364,6 +361,9 @@ class StatusBarController: NSObject, NSMenuDelegate {
     private var previewTimer: Timer?
     private var currentPreviewProfile: SoundProfileType?
     private var lastPreviewTime: TimeInterval = 0
+    
+    // 标志，用于指示是否正在调节滑块
+    var isAdjustingSlider = false
     
     // 处理菜单项高亮事件
     func menu(_ menu: NSMenu, willHighlight item: NSMenuItem?) {

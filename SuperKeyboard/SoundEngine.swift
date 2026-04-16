@@ -22,6 +22,9 @@ class SoundEngine {
     // 存储每个按键的 attack 层信息，用于实现 attack 与 release 一一对应
     private var keyAttackInfo: [CGKeyCode: (sample: AVAudioPCMBuffer, volume: Float, pitch: Float, delay: TimeInterval)] = [:]
     
+    // 标志，用于指示是否正在调节滑块
+    var isAdjustingSlider = false
+    
     init() {
         // 加载保存的设置
         let savedProfile = settingsStorage.loadProfile()
@@ -142,7 +145,7 @@ class SoundEngine {
 
     
     func playMouseSound(isDown: Bool) {
-        guard mouseVolume > 0 else { return }
+        guard mouseVolume > 0, !isAdjustingSlider else { return }
         let buffer = isDown ? mouseDownBuffer : mouseUpBuffer
         guard let audioBuffer = buffer else { return }
         

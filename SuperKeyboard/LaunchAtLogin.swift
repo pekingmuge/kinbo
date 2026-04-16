@@ -11,12 +11,7 @@ class LaunchAtLogin {
     
     func isEnabled() -> Bool {
         if #available(macOS 13.0, *) {
-            do {
-                return try SMAppService.mainApp.status == .enabled
-            } catch {
-                print("Failed to get launch at login status: \(error)")
-                return false
-            }
+            return SMAppService.mainApp.status == .enabled
         } else {
             return SMLoginItemSetEnabled(bundleIdentifier as CFString, false)
         }
