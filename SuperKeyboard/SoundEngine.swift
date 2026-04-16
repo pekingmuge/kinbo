@@ -103,15 +103,12 @@ class SoundEngine {
                         keyAttackInfo[keyCode] = (sample, randomVolume, randomPitch, randomDelay)
                     }
                     
-                    print("volume", randomVolume)
-                    
                     // 播放层
                     keyPlayerPool.play(
                         buffer: sample,
                         volume: randomVolume,
                         pitch: randomPitch,
                         delay: randomDelay
-//                        delay: 0
                     )
                 }
             }
@@ -150,7 +147,6 @@ class SoundEngine {
         guard mouseVolume > 0, !isAdjustingSlider else { return }
         let buffer = isDown ? mouseDownBuffer : mouseUpBuffer
         guard let audioBuffer = buffer else { return }
-        print("volume", mouseVolume)
 
         mousePlayerPool.play(
             buffer: audioBuffer,
