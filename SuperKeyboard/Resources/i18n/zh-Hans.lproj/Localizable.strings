@@ -9,6 +9,7 @@
 "menu_volume" = "音量";
 "menu_enable_sound" = "开启按键声音";
 "menu_enable_mouse_sound" = "开启鼠标点击声音";
+"menu_launch_at_login" = "开机启动";
 "menu_quit" = "退出";
 
 /* 音量级别 */

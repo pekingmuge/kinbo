@@ -14,7 +14,7 @@ class AudioPlayerPool {
     private var inUsePlayers: Set<AVAudioPlayerNode> = []
     private let maxPlayers = 10
     private let queue = DispatchQueue(label: "com.superkeyboard.audiopool")
-    private var standardFormat: AVAudioFormat!
+    private var standardFormat: AVAudioFormat?
     
     init() {
         setupEngine()
@@ -44,7 +44,7 @@ class AudioPlayerPool {
         queue.sync {
             if !availablePlayers.isEmpty {
                 player = availablePlayers.removeFirst()
-            } else if inUsePlayers.count < maxPlayers {
+            } else if inUsePlayers.count < maxPlayers, let standardFormat = standardFormat {
                 let newPlayer = AVAudioPlayerNode()
                 engine.attach(newPlayer)
                 
@@ -84,9 +84,9 @@ class AudioPlayerPool {
             
             // 如果音频格式不匹配，转换为标准格式
             let bufferToPlay: AVAudioPCMBuffer
-            if buffer.format != self.standardFormat {
+            if let standardFormat = self.standardFormat, buffer.format != standardFormat {
                 do {
-                    bufferToPlay = try self.convertBuffer(buffer, to: self.standardFormat)
+                    bufferToPlay = try self.convertBuffer(buffer, to: standardFormat)
                 } catch {
                     print("Failed to convert audio format: \(error)")
                     self.returnPlayer(player)

@@ -135,6 +135,12 @@ class StatusBarController: NSObject, NSMenuDelegate {
         mouseEnableItem.target = self
         mouseEnableItem.state = mouseSoundEnabled ? .on : .off
         menu.addItem(mouseEnableItem)
+        
+        // 开机启动
+        let launchAtLoginItem = NSMenuItem(title: NSLocalizedString("menu_launch_at_login", comment: "Launch at login menu"), action: #selector(toggleLaunchAtLogin(_:)), keyEquivalent: "")
+        launchAtLoginItem.target = self
+        launchAtLoginItem.state = LaunchAtLogin.shared.isEnabled() ? .on : .off
+        menu.addItem(launchAtLoginItem)
         menu.addItem(NSMenuItem.separator())
         
         // 退出按钮
@@ -180,6 +186,13 @@ class StatusBarController: NSObject, NSMenuDelegate {
     
     func isMouseSoundEnabled() -> Bool {
         return mouseSoundEnabled
+    }
+    
+    @objc private func toggleLaunchAtLogin(_ sender: NSMenuItem) {
+        let isEnabled = !LaunchAtLogin.shared.isEnabled()
+        LaunchAtLogin.shared.setEnabled(isEnabled)
+        settingsStorage.saveLaunchAtLogin(isEnabled)
+        sender.state = isEnabled ? .on : .off
     }
     
     @objc private func volumeSliderChanged(_ sender: NSSlider) {

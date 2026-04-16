@@ -81,8 +81,10 @@ struct SoundLayer {
                 let audioFile = try AVAudioFile(forReading: url)
                 let format = audioFile.processingFormat
                 let frameCount = UInt32(audioFile.length)
-                let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount)
-                try audioFile.read(into: buffer!)
+                guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else {
+                    return nil
+                }
+                try audioFile.read(into: buffer)
                 return buffer
             } catch {
                 print("Failed to load sample: \(error)")
@@ -104,8 +106,10 @@ struct SoundLayer {
                         let audioFile = try AVAudioFile(forReading: url)
                         let format = audioFile.processingFormat
                         let frameCount = UInt32(audioFile.length)
-                        let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount)
-                        try audioFile.read(into: buffer!)
+                        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else {
+                            continue
+                        }
+                        try audioFile.read(into: buffer)
                         return buffer
                     } catch {
                         continue
@@ -128,8 +132,10 @@ struct SoundLayer {
                     let audioFile = try AVAudioFile(forReading: url)
                     let format = audioFile.processingFormat
                     let frameCount = UInt32(audioFile.length)
-                    let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount)
-                    try audioFile.read(into: buffer!)
+                    guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else {
+                        continue
+                    }
+                    try audioFile.read(into: buffer)
                     return buffer
                 } catch {
                     continue

@@ -16,6 +16,7 @@ class SettingsStorage {
     private let volumeKey = "volume"
     private let enabledKey = "isEnabled"
     private let mouseSoundEnabledKey = "mouseSoundEnabled"
+    private let launchAtLoginKey = "launchAtLogin"
     
     // 保存设置
     func saveProfile(_ profile: SoundProfileType) {
@@ -32,6 +33,10 @@ class SettingsStorage {
     
     func saveMouseSoundEnabled(_ enabled: Bool) {
         defaults.set(enabled, forKey: mouseSoundEnabledKey)
+    }
+    
+    func saveLaunchAtLogin(_ enabled: Bool) {
+        defaults.set(enabled, forKey: launchAtLoginKey)
     }
     
     // 加载设置
@@ -61,5 +66,10 @@ class SettingsStorage {
             return true
         }
         return defaults.bool(forKey: mouseSoundEnabledKey)
+    }
+    
+    func loadLaunchAtLogin() -> Bool {
+        // 只有当明确存储了 true 时才返回 true，否则返回 false（默认值）
+        return defaults.bool(forKey: launchAtLoginKey)
     }
 }
