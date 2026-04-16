@@ -12,9 +12,8 @@ class SoundEngine {
     
     private let playerPool = AudioPlayerPool()
     private var currentProfile: SoundProfile
-    private var isEnabled = true
-    private var mouseSoundEnabled = true
-    private var volume: Float = 1.0
+    private var keyVolume: Float = 1.0
+    private var mouseVolume: Float = 1.0
     private let settingsStorage = SettingsStorage()
     
     private var mouseDownBuffer: AVAudioPCMBuffer?
@@ -27,9 +26,8 @@ class SoundEngine {
         // 加载保存的设置
         let savedProfile = settingsStorage.loadProfile()
         self.currentProfile = SoundProfile(type: savedProfile)
-        self.volume = settingsStorage.loadVolume()
-        self.isEnabled = settingsStorage.loadEnabled()
-        self.mouseSoundEnabled = settingsStorage.loadMouseSoundEnabled()
+        self.keyVolume = settingsStorage.loadVolume()
+        self.mouseVolume = settingsStorage.loadMouseSoundVolume()
         
         // 预加载鼠标声音文件
         loadMouseSounds()
@@ -66,33 +64,35 @@ class SoundEngine {
         settingsStorage.saveProfile(type)
     }
     
-    func setEnabled(_ enabled: Bool) {
-        isEnabled = enabled
-        settingsStorage.saveEnabled(enabled)
-    }
-    
-    func setMouseSoundEnabled(_ enabled: Bool) {
-        mouseSoundEnabled = enabled
-        settingsStorage.saveMouseSoundEnabled(enabled)
-    }
+
     
     func setVolume(_ volume: Float) {
-        self.volume = max(0.0, min(1.0, volume))
-        settingsStorage.saveVolume(self.volume)
+        self.keyVolume = max(0.0, min(1.0, volume))
+        settingsStorage.saveVolume(self.keyVolume)
     }
     
-    func playSound(for keyCode: CGKeyCode, isKeyDown: Bool) {
-        guard isEnabled else {
-            return
-        }
-        
+    func getVolume() -> Float {
+        return keyVolume
+    }
+    
+    func setMouseSoundVolume(_ volume: Float) {
+        self.mouseVolume = max(0.0, min(1.0, volume))
+        settingsStorage.saveMouseSoundVolume(self.mouseVolume)
+    }
+    
+    func getMouseSoundVolume() -> Float {
+        return mouseVolume
+    }
+    
+    func playKeySound(for keyCode: CGKeyCode, isKeyDown: Bool) {
+        guard keyVolume > 0 else { return }
         let layers = currentProfile.getLayers(for: keyCode)
         
         if isKeyDown {
             // keyDown 事件：播放 attack、body 和 resonance 层
             for layer in layers where layer.type == .attack || layer.type == .body || layer.type == .resonance {
                 if let sample = layer.getRandomSample() {
-                    let randomVolume = layer.getRandomVolume() * volume
+                    let randomVolume = layer.getRandomVolume() * keyVolume
                     let randomPitch = layer.getRandomPitch()
                     let randomDelay = layer.getRandomDelay()
                     
@@ -116,7 +116,7 @@ class SoundEngine {
                 if let sample = layer.getRandomSample() {
                     // 获取对应的 attack 层信息，如果没有则使用默认值
                     let attackInfo = keyAttackInfo[keyCode]
-                    let volume = attackInfo?.volume ?? (layer.getRandomVolume() * self.volume)
+                    let volume = attackInfo?.volume ?? (layer.getRandomVolume() * self.keyVolume)
                     let pitch = attackInfo?.pitch ?? layer.getRandomPitch()
                     let delay = attackInfo?.delay ?? layer.getRandomDelay()
                     
@@ -139,27 +139,16 @@ class SoundEngine {
         return currentProfile.type
     }
     
-    func getIsEnabled() -> Bool {
-        return isEnabled
-    }
-    
-    func getVolume() -> Float {
-        return volume
-    }
-    
-    func getMouseSoundEnabled() -> Bool {
-        return mouseSoundEnabled
-    }
+
     
     func playMouseSound(isDown: Bool) {
-        guard mouseSoundEnabled else { return }
-        
+        guard mouseVolume > 0 else { return }
         let buffer = isDown ? mouseDownBuffer : mouseUpBuffer
         guard let audioBuffer = buffer else { return }
         
         playerPool.play(
             buffer: audioBuffer,
-            volume: volume,
+            volume: mouseVolume,
             pitch: 1.0,
             delay: 0.0
         )

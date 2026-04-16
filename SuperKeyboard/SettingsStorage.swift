@@ -14,8 +14,7 @@ class SettingsStorage {
     // 键名
     private let profileKey = "soundProfile"
     private let volumeKey = "volume"
-    private let enabledKey = "isEnabled"
-    private let mouseSoundEnabledKey = "mouseSoundEnabled"
+    private let mouseSoundVolumeKey = "mouseSoundVolume"
     private let launchAtLoginKey = "launchAtLogin"
     
     // 保存设置
@@ -27,12 +26,8 @@ class SettingsStorage {
         defaults.set(volume, forKey: volumeKey)
     }
     
-    func saveEnabled(_ enabled: Bool) {
-        defaults.set(enabled, forKey: enabledKey)
-    }
-    
-    func saveMouseSoundEnabled(_ enabled: Bool) {
-        defaults.set(enabled, forKey: mouseSoundEnabledKey)
+    func saveMouseSoundVolume(_ volume: Float) {
+        defaults.set(volume, forKey: mouseSoundVolumeKey)
     }
     
     func saveLaunchAtLogin(_ enabled: Bool) {
@@ -52,20 +47,9 @@ class SettingsStorage {
         return volume > 0 ? volume : 1.0 // 如果音量为 0，返回默认值 1.0
     }
     
-    func loadEnabled() -> Bool {
-        // 只有当明确存储了 false 时才返回 false，否则返回 true（默认值）
-        if defaults.object(forKey: enabledKey) == nil {
-            return true
-        }
-        return defaults.bool(forKey: enabledKey)
-    }
-    
-    func loadMouseSoundEnabled() -> Bool {
-        // 只有当明确存储了 false 时才返回 false，否则返回 true（默认值）
-        if defaults.object(forKey: mouseSoundEnabledKey) == nil {
-            return true
-        }
-        return defaults.bool(forKey: mouseSoundEnabledKey)
+    func loadMouseSoundVolume() -> Float {
+        let volume = defaults.float(forKey: mouseSoundVolumeKey)
+        return volume > 0 ? volume : 1.0 // 如果音量为 0，返回默认值 1.0
     }
     
     func loadLaunchAtLogin() -> Bool {

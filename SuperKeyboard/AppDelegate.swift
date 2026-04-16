@@ -21,14 +21,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // 初始化 EventTapManager
         eventTapManager = EventTapManager(
             keyCallback: { [weak self] keyCode, isKeyDown in
-                if self?.statusBarController?.isSoundEnabled() == true {
-                    self?.soundEngine?.playSound(for: keyCode, isKeyDown: isKeyDown)
-                }
+                self?.soundEngine?.playKeySound(for: keyCode, isKeyDown: isKeyDown)
             },
             mouseCallback: { [weak self] button, isDown in
-                if self?.statusBarController?.isMouseSoundEnabled() == true {
-                    self?.soundEngine?.playMouseSound(isDown: isDown)
-                }
+                self?.soundEngine?.playMouseSound(isDown: isDown)
             }
         )
         

@@ -10,6 +10,8 @@
 "menu_enable_sound" = "Enable Key Press Sound";
 "menu_enable_mouse_sound" = "Enable Mouse Click Sound";
 "menu_launch_at_login" = "Launch at Login";
+"menu_keyboard_sound" = "Keyboard Sound";
+"menu_mouse_sound" = "Mouse Sound";
 "menu_quit" = "Quit";
 
 /* Volume Levels */
