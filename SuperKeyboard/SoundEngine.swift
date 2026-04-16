@@ -10,7 +10,8 @@ import Carbon
 
 class SoundEngine {
     
-    private let playerPool = AudioPlayerPool()
+    private let keyPlayerPool = AudioPlayerPool()
+    private let mousePlayerPool = AudioPlayerPool()
     private var currentProfile: SoundProfile
     private var keyVolume: Float = 1.0
     private var mouseVolume: Float = 1.0
@@ -66,9 +67,7 @@ class SoundEngine {
         currentProfile = SoundProfile(type: type)
         settingsStorage.saveProfile(type)
     }
-    
 
-    
     func setVolume(_ volume: Float) {
         self.keyVolume = max(0.0, min(1.0, volume))
         settingsStorage.saveVolume(self.keyVolume)
@@ -104,12 +103,15 @@ class SoundEngine {
                         keyAttackInfo[keyCode] = (sample, randomVolume, randomPitch, randomDelay)
                     }
                     
+                    print("volume", randomVolume)
+                    
                     // 播放层
-                    playerPool.play(
+                    keyPlayerPool.play(
                         buffer: sample,
                         volume: randomVolume,
                         pitch: randomPitch,
                         delay: randomDelay
+//                        delay: 0
                     )
                 }
             }
@@ -124,7 +126,7 @@ class SoundEngine {
                     let delay = attackInfo?.delay ?? layer.getRandomDelay()
                     
                     // 播放 release 层
-                    playerPool.play(
+                    keyPlayerPool.play(
                         buffer: sample,
                         volume: volume,
                         pitch: pitch,
@@ -148,8 +150,9 @@ class SoundEngine {
         guard mouseVolume > 0, !isAdjustingSlider else { return }
         let buffer = isDown ? mouseDownBuffer : mouseUpBuffer
         guard let audioBuffer = buffer else { return }
-        
-        playerPool.play(
+        print("volume", mouseVolume)
+
+        mousePlayerPool.play(
             buffer: audioBuffer,
             volume: mouseVolume,
             pitch: 1.0,
