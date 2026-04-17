@@ -1,6 +1,6 @@
 /* Permission Alert */
 "permission_title" = "アクセシビリティの権限が必要です";
-"permission_message" = "SuperKeyboard はキーボード入力をリッスンするためにアクセシビリティの権限が必要です。システム設定で有効にしてください。";
+"permission_message" = "Kinbo はキーボード入力をリッスンするためにアクセシビリティの権限が必要です。システム設定で有効にしてください。";
 "permission_button_settings" = "設定に移動";
 "permission_button_cancel" = "キャンセル";
 
@@ -12,7 +12,7 @@
 "menu_launch_at_login" = "ログイン時に起動";
 "menu_keyboard_sound" = "キーボード音";
 "menu_mouse_sound" = "マウス音";
-"menu_quit" = "終了";
+"menu_quit" = "Kinbo を終了";
 
 /* Volume Levels */
 "volume_mute" = "ミュート";
@@ -42,4 +42,4 @@
 "profile_telios_v2" = "Telios V2";
 
 /* Accessibility */
-"accessibility_keyboard" = "SuperKeyboard";
+"accessibility_keyboard" = "Kinbo";

@@ -1,6 +1,6 @@
 /* Permission Alert */
 "permission_title" = "접근성 권한이 필요합니다";
-"permission_message" = "SuperKeyboard가 키보드 입력을 듣기 위해 접근성 권한이 필요합니다. 시스템 설정에서 활성화해 주세요.";
+"permission_message" = "Kinbo가 키보드 입력을 듣기 위해 접근성 권한이 필요합니다. 시스템 설정에서 활성화해 주세요.";
 "permission_button_settings" = "설정으로 이동";
 "permission_button_cancel" = "취소";
 
@@ -12,7 +12,7 @@
 "menu_launch_at_login" = "로그인 시 실행";
 "menu_keyboard_sound" = "키보드 소리";
 "menu_mouse_sound" = "마우스 소리";
-"menu_quit" = "종료";
+"menu_quit" = "Kinbo 종료";
 
 /* Volume Levels */
 "volume_mute" = "음소거";
@@ -42,4 +42,4 @@
 "profile_telios_v2" = "Telios V2";
 
 /* Accessibility */
-"accessibility_keyboard" = "SuperKeyboard";
+"accessibility_keyboard" = "Kinbo";

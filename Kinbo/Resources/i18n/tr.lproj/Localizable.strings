@@ -1,6 +1,6 @@
 /* Permission Alert */
 "permission_title" = "Erişilebilirlik İzni Gerekiyor";
-"permission_message" = "SuperKeyboard, klavye girişini dinlemek için erişilebilirlik izni gerektirir. Lütfen Sistem Ayarları'nda etkinleştirin.";
+"permission_message" = "Kinbo, klavye girişini dinlemek için erişilebilirlik izni gerektirir. Lütfen Sistem Ayarları'nda etkinleştirin.";
 "permission_button_settings" = "Ayarlara Git";
 "permission_button_cancel" = "İptal";
 
@@ -12,7 +12,7 @@
 "menu_launch_at_login" = "Girişte Başlat";
 "menu_keyboard_sound" = "Klavye Ses";
 "menu_mouse_sound" = "Fare Ses";
-"menu_quit" = "Çık";
+"menu_quit" = "Kinbo'dan Çık";
 
 /* Volume Levels */
 "volume_mute" = "Sessiz";
@@ -42,4 +42,4 @@
 "profile_telios_v2" = "Telios V2";
 
 /* Accessibility */
-"accessibility_keyboard" = "SuperKeyboard";
+"accessibility_keyboard" = "Kinbo";

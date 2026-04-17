@@ -12,7 +12,7 @@
 "menu_launch_at_login" = "开机启动";
 "menu_keyboard_sound" = "键盘音量";
 "menu_mouse_sound" = "鼠标音量";
-"menu_quit" = "退出";
+"menu_quit" = "退出 Kinbo";
 
 /* 音量级别 */
 "volume_mute" = "静音";
@@ -42,4 +42,4 @@
 "profile_telios_v2" = "Telios V2";
 
 /* 无障碍 */
-"accessibility_keyboard" = "SuperKeyboard";
+"accessibility_keyboard" = "Kinbo";

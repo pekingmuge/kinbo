@@ -1,6 +1,6 @@
 /* Permission Alert */
 "permission_title" = "Требуется разрешение на доступ";
-"permission_message" = "SuperKeyboard нуждается в разрешении на доступ для прослушивания ввода с клавиатуры. Пожалуйста, включите его в Настройках системы.";
+"permission_message" = "Kinbo нуждается в разрешении на доступ для прослушивания ввода с клавиатуры. Пожалуйста, включите его в Настройках системы.";
 "permission_button_settings" = "Перейти в настройки";
 "permission_button_cancel" = "Отмена";
 
@@ -12,7 +12,7 @@
 "menu_launch_at_login" = "Запуск при входе";
 "menu_keyboard_sound" = "Звук клавиатуры";
 "menu_mouse_sound" = "Звук мыши";
-"menu_quit" = "Выход";
+"menu_quit" = "Выйти из Kinbo";
 
 /* Volume Levels */
 "volume_mute" = "Тихий";
@@ -42,4 +42,4 @@
 "profile_telios_v2" = "Telios V2";
 
 /* Accessibility */
-"accessibility_keyboard" = "SuperKeyboard";
+"accessibility_keyboard" = "Kinbo";

@@ -1,6 +1,6 @@
 /* Permission Alert */
 "permission_title" = "Permiso de accesibilidad requerido";
-"permission_message" = "SuperKeyboard necesita permiso de accesibilidad para escuchar la entrada del teclado. Por favor, actívalo en Configuración del Sistema.";
+"permission_message" = "Kinbo necesita permiso de accesibilidad para escuchar la entrada del teclado. Por favor, actívalo en Configuración del Sistema.";
 "permission_button_settings" = "Ir a Configuración";
 "permission_button_cancel" = "Cancelar";
 
@@ -12,7 +12,7 @@
 "menu_launch_at_login" = "Iniciar al iniciar sesión";
 "menu_keyboard_sound" = "Sonido del teclado";
 "menu_mouse_sound" = "Sonido del mouse";
-"menu_quit" = "Salir";
+"menu_quit" = "Salir de Kinbo";
 
 /* Volume Levels */
 "volume_mute" = "Silenciar";
@@ -42,4 +42,4 @@
 "profile_telios_v2" = "Telios V2";
 
 /* Accessibility */
-"accessibility_keyboard" = "SuperKeyboard";
+"accessibility_keyboard" = "Kinbo";

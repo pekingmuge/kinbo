@@ -1,6 +1,6 @@
 /* Permission Alert */
 "permission_title" = "إذن إمكانية الوصول مطلوب";
-"permission_message" = "تحتاج SuperKeyboard إلى إذن إمكانية الوصول للاستماع إلى إدخال لوحة المفاتيح. يرجى تمكينه في إعدادات النظام.";
+"permission_message" = "تحتاج Kinbo إلى إذن إمكانية الوصول للاستماع إلى إدخال لوحة المفاتيح. يرجى تمكينه في إعدادات النظام.";
 "permission_button_settings" = "اذهب إلى الإعدادات";
 "permission_button_cancel" = "إلغاء";
 
@@ -12,7 +12,7 @@
 "menu_launch_at_login" = "البدء عند تسجيل الدخول";
 "menu_keyboard_sound" = "صوت لوحة المفاتيح";
 "menu_mouse_sound" = "صوت الماوس";
-"menu_quit" = "خروج";
+"menu_quit" = "خروج من Kinbo";
 
 /* Volume Levels */
 "volume_mute" = "كتم الصوت";
@@ -42,4 +42,4 @@
 "profile_telios_v2" = "Telios V2";
 
 /* Accessibility */
-"accessibility_keyboard" = "SuperKeyboard";
+"accessibility_keyboard" = "Kinbo";

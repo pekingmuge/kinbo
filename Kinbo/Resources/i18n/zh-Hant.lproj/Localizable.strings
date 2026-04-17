@@ -1,6 +1,6 @@
 /* Permission Alert */
 "permission_title" = "需要辅助功能权限";
-"permission_message" = "SuperKeyboard 需要辅助功能权限才能监听键盘输入。请在系统设置中启用它。";
+"permission_message" = "Kinbo 需要辅助功能权限才能监听键盘输入。请在系统设置中启用它。";
 "permission_button_settings" = "前往设置";
 "permission_button_cancel" = "取消";
 
@@ -12,7 +12,7 @@
 "menu_launch_at_login" = "開機啟動";
 "menu_keyboard_sound" = "鍵盤聲音";
 "menu_mouse_sound" = "滑鼠聲音";
-"menu_quit" = "退出";
+"menu_quit" = "退出 Kinbo";
 
 /* Volume Levels */
 "volume_mute" = "靜音";
@@ -42,4 +42,4 @@
 "profile_telios_v2" = "Telios V2";
 
 /* Accessibility */
-"accessibility_keyboard" = "SuperKeyboard";
+"accessibility_keyboard" = "Kinbo";

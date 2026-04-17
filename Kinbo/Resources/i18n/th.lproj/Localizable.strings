@@ -1,6 +1,6 @@
 /* Permission Alert */
 "permission_title" = "ต้องการสิทธิ์การเข้าถึง";
-"permission_message" = "SuperKeyboard ต้องการสิทธิ์การเข้าถึงเพื่อฟังการป้อนข้อมูลจากแป้นพิมพ์ โปรดเปิดใช้งานในการตั้งค่าระบบ";
+"permission_message" = "Kinbo ต้องการสิทธิ์การเข้าถึงเพื่อฟังการป้อนข้อมูลจากแป้นพิมพ์ โปรดเปิดใช้งานในการตั้งค่าระบบ";
 "permission_button_settings" = "ไปที่การตั้งค่า";
 "permission_button_cancel" = "ยกเลิก";
 
@@ -12,7 +12,7 @@
 "menu_launch_at_login" = "เปิดทำงานเมื่อเข้าสู่ระบบ";
 "menu_keyboard_sound" = "เสียงแป้นพิมพ์";
 "menu_mouse_sound" = "เสียงเมาส์";
-"menu_quit" = "ออก";
+"menu_quit" = "ออกจาก Kinbo";
 
 /* Volume Levels */
 "volume_mute" = "ปิดเสียง";
@@ -42,4 +42,4 @@
 "profile_telios_v2" = "Telios V2";
 
 /* Accessibility */
-"accessibility_keyboard" = "SuperKeyboard";
+"accessibility_keyboard" = "Kinbo";
