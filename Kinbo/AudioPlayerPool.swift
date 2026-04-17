@@ -13,7 +13,7 @@ class AudioPlayerPool {
     private var availablePlayers: [AVAudioPlayerNode] = []
     private var inUsePlayers: Set<AVAudioPlayerNode> = []
     private let maxPlayers = 10
-    private let queue = DispatchQueue(label: "com.Kinbo.audiopool")
+    private let queue = DispatchQueue(label: "com.kinbo.audiopool")
     private var standardFormat: AVAudioFormat?
     
     init() {
