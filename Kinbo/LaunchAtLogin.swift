@@ -5,7 +5,7 @@ class LaunchAtLogin {
     
     static let shared = LaunchAtLogin()
     
-    private let bundleIdentifier = Bundle.main.bundleIdentifier ?? "com.mugesoft.SuperKeyboard"
+    private let bundleIdentifier = Bundle.main.bundleIdentifier ?? "com.mugesoft.kinbo"
     
     private init() {}
     

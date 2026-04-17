@@ -7,31 +7,31 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		5AFEC2282F8F1ED800368EE7 /* SuperKeyboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SuperKeyboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5AFEC2282F8F1ED800368EE7 /* Kinbo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kinbo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		5AFEC58C2F8F272300368EE7 /* Exceptions for "SuperKeyboard" folder in "SuperKeyboard" target */ = {
+		5AFEC58C2F8F272300368EE7 /* Exceptions for "Kinbo" folder in "Kinbo" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Assets.xcassets,
 				Resources/README.md,
 			);
-			target = 5AFEC2272F8F1ED800368EE7 /* SuperKeyboard */;
+			target = 5AFEC2272F8F1ED800368EE7 /* Kinbo */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		5AFEC22A2F8F1ED800368EE7 /* SuperKeyboard */ = {
+		5AFEC22A2F8F1ED800368EE7 /* Kinbo */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				5AFEC58C2F8F272300368EE7 /* Exceptions for "SuperKeyboard" folder in "SuperKeyboard" target */,
+				5AFEC58C2F8F272300368EE7 /* Exceptions for "Kinbo" folder in "Kinbo" target */,
 			);
 			explicitFolders = (
 				Resources/mouse,
 				Resources/profiles,
 			);
-			path = SuperKeyboard;
+			path = Kinbo;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -50,7 +50,7 @@
 		5AFEC21F2F8F1ED800368EE7 = {
 			isa = PBXGroup;
 			children = (
-				5AFEC22A2F8F1ED800368EE7 /* SuperKeyboard */,
+				5AFEC22A2F8F1ED800368EE7 /* Kinbo */,
 				5AFEC2292F8F1ED800368EE7 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -58,7 +58,7 @@
 		5AFEC2292F8F1ED800368EE7 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5AFEC2282F8F1ED800368EE7 /* SuperKeyboard.app */,
+				5AFEC2282F8F1ED800368EE7 /* Kinbo.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -66,9 +66,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		5AFEC2272F8F1ED800368EE7 /* SuperKeyboard */ = {
+		5AFEC2272F8F1ED800368EE7 /* Kinbo */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5AFEC2332F8F1ED900368EE7 /* Build configuration list for PBXNativeTarget "SuperKeyboard" */;
+			buildConfigurationList = 5AFEC2332F8F1ED900368EE7 /* Build configuration list for PBXNativeTarget "Kinbo" */;
 			buildPhases = (
 				5AFEC2242F8F1ED800368EE7 /* Sources */,
 				5AFEC2252F8F1ED800368EE7 /* Frameworks */,
@@ -79,13 +79,13 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				5AFEC22A2F8F1ED800368EE7 /* SuperKeyboard */,
+				5AFEC22A2F8F1ED800368EE7 /* Kinbo */,
 			);
-			name = SuperKeyboard;
+			name = Kinbo;
 			packageProductDependencies = (
 			);
 			productName = SuperKeyboard;
-			productReference = 5AFEC2282F8F1ED800368EE7 /* SuperKeyboard.app */;
+			productReference = 5AFEC2282F8F1ED800368EE7 /* Kinbo.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -103,7 +103,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 5AFEC2232F8F1ED800368EE7 /* Build configuration list for PBXProject "SuperKeyboard" */;
+			buildConfigurationList = 5AFEC2232F8F1ED800368EE7 /* Build configuration list for PBXProject "Kinbo" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -130,7 +130,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				5AFEC2272F8F1ED800368EE7 /* SuperKeyboard */,
+				5AFEC2272F8F1ED800368EE7 /* Kinbo */,
 			);
 		};
 /* End PBXProject section */
@@ -292,7 +292,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = SuperKeyboard;
+				INFOPLIST_KEY_CFBundleDisplayName = Kinbo;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -301,7 +301,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 12.4;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mugesoft.SuperKeyboard;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mugesoft.kinbo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -329,7 +329,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = SuperKeyboard;
+				INFOPLIST_KEY_CFBundleDisplayName = Kinbo;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -338,7 +338,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 12.4;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mugesoft.SuperKeyboard;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mugesoft.kinbo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -353,7 +353,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		5AFEC2232F8F1ED800368EE7 /* Build configuration list for PBXProject "SuperKeyboard" */ = {
+		5AFEC2232F8F1ED800368EE7 /* Build configuration list for PBXProject "Kinbo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5AFEC2312F8F1ED900368EE7 /* Debug */,
@@ -362,7 +362,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5AFEC2332F8F1ED900368EE7 /* Build configuration list for PBXNativeTarget "SuperKeyboard" */ = {
+		5AFEC2332F8F1ED900368EE7 /* Build configuration list for PBXNativeTarget "Kinbo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5AFEC2342F8F1ED900368EE7 /* Debug */,
