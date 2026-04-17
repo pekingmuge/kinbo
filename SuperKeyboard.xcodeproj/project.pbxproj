@@ -110,6 +110,18 @@
 				en,
 				Base,
 				"zh-Hans",
+				"zh-Hant",
+				de,
+				es,
+				fr,
+				ja,
+				ko,
+				ar,
+				pt,
+				tr,
+				ru,
+				it,
+				th,
 			);
 			mainGroup = 5AFEC21F2F8F1ED800368EE7;
 			minimizedProjectReferenceProxies = 1;
