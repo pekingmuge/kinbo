@@ -1,6 +1,6 @@
 //
-//  SuperKeyboardApp.swift
-//  SuperKeyboard
+//  KinboApp.swift
+//  Kinbo
 //
 //  Created by muge on 2026/4/15.
 //
@@ -9,7 +9,7 @@ import SwiftUI
 import Cocoa
 
 @main
-struct SuperKeyboardApp {
+struct KinboApp {
     static func main() {
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)

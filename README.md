@@ -1,4 +1,4 @@
-# SuperKeyboard
+# Kinbo
 
 一款 macOS 菜单栏应用，为键盘敲击提供音效反馈。
 
@@ -51,7 +51,7 @@
 ### 模块设计
 
 ```
-SuperKeyboard/
+Kinbo/
 ├── AppDelegate.swift          # 应用入口，权限检查
 ├── EventTapManager.swift     # 全局键盘/鼠标事件监听
 ├── SoundEngine.swift          # 核心音频引擎
@@ -61,7 +61,7 @@ SuperKeyboard/
 ├── StatusBarController.swift  # 菜单栏控制器
 ├── SettingsStorage.swift      # 设置持久化
 ├── LaunchAtLogin.swift        # 开机启动管理
-├── SuperKeyboardApp.swift     # SwiftUI 应用入口
+├── KinboApp.swift     # SwiftUI 应用入口
 └── ContentView.swift          # SwiftUI 设置界面
 ```
 
@@ -88,7 +88,7 @@ SuperKeyboard/
 
 首次启动时，应用需要请求辅助功能权限以监听全局键盘事件。权限路径：
 
-**系统设置 → 隐私与安全性 → 辅助功能 → SuperKeyboard**
+**系统设置 → 隐私与安全性 → 辅助功能 → Kinbo**
 
 ## 使用方式
 
@@ -105,8 +105,8 @@ SuperKeyboard/
 ## 构建项目
 
 ```bash
-cd SuperKeyboard
-xcodebuild -project SuperKeyboard.xcodeproj -scheme SuperKeyboard -configuration Debug build
+cd Kinbo
+xcodebuild -project Kinbo.xcodeproj -scheme Kinbo -configuration Debug build
 ```
 
 ## 许可证

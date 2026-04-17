@@ -1,6 +1,6 @@
 //
 //  StatusBarController.swift
-//  SuperKeyboard
+//  Kinbo
 //
 //  Created by muge on 2026/4/15.
 //
@@ -34,7 +34,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
     
     private func setupStatusBar() {
         if let button = statusItem.button {
-            button.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: NSLocalizedString("accessibility_keyboard", comment: "SuperKeyboard"))
+            button.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: NSLocalizedString("accessibility_keyboard", comment: "Kinbo"))
         }
     }
 

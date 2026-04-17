@@ -1,6 +1,6 @@
 //
 //  AudioPlayerPool.swift
-//  SuperKeyboard
+//  Kinbo
 //
 //  Created by muge on 2026/4/15.
 //
@@ -13,7 +13,7 @@ class AudioPlayerPool {
     private var availablePlayers: [AVAudioPlayerNode] = []
     private var inUsePlayers: Set<AVAudioPlayerNode> = []
     private let maxPlayers = 10
-    private let queue = DispatchQueue(label: "com.superkeyboard.audiopool")
+    private let queue = DispatchQueue(label: "com.Kinbo.audiopool")
     private var standardFormat: AVAudioFormat?
     
     init() {

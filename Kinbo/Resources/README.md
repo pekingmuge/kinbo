@@ -31,7 +31,7 @@
 
 ## 如何添加音频文件
 1. 在 Xcode 中选择项目
-2. 右键点击 "SuperKeyboard" 目录
-3. 选择 "Add Files to SuperKeyboard..."
+2. 右键点击 "Kinbo" 目录
+3. 选择 "Add Files to Kinbo..."
 4. 选择音频文件并添加
-5. 确保在 "Add to targets" 中勾选 "SuperKeyboard"
+5. 确保在 "Add to targets" 中勾选 "Kinbo"
