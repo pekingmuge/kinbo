@@ -14,6 +14,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var soundEngine: SoundEngine?
     private var statusBarController: StatusBarController?
     private var permissionCheckTimer: Timer?
+    private var hasPromptedForPermission = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         LaunchAtLogin.shared.enableIfNeeded()
@@ -45,15 +46,50 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             eventTapManager?.startListening()
             stopPermissionCheckTimer()
         } else {
+            if !hasPromptedForPermission {
+                hasPromptedForPermission = true
+                requestAccessibilityPermission()
+            }
             eventTapManager?.startListening()
             startPermissionCheckTimer()
+        }
+    }
+
+    private func requestAccessibilityPermission() {
+        // 首先尝试使用系统提示请求权限
+        let systemPromptOptions: [String: Any] = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
+        let isTrustedAfterSystemPrompt = AXIsProcessTrustedWithOptions(systemPromptOptions as CFDictionary)
+
+        if !isTrustedAfterSystemPrompt {
+            // 如果系统提示被取消，说明应用已在列表中但未勾选，弹出自定义提示
+            showEnableAccessibilityAlert()
+        }
+    }
+
+    private func showEnableAccessibilityAlert() {
+        let alert = NSAlert()
+        alert.messageText = NSLocalizedString("permission_title", comment: "")
+        alert.informativeText = NSLocalizedString("permission_message", comment: "")
+        alert.alertStyle = .warning
+        alert.addButton(withTitle: NSLocalizedString("permission_button_settings", comment: ""))
+        alert.addButton(withTitle: NSLocalizedString("permission_button_cancel", comment: ""))
+
+        let response = alert.runModal()
+        if response == .alertFirstButtonReturn {
+            openAccessibilitySettings()
+        }
+    }
+
+    private func openAccessibilitySettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+            NSWorkspace.shared.open(url)
         }
     }
 
     private func startPermissionCheckTimer() {
         stopPermissionCheckTimer()
         permissionCheckTimer = Timer.scheduledTimer(
-            withTimeInterval: 0.5,
+            withTimeInterval: 1.0,
             repeats: true
         ) { [weak self] _ in
             let options: [String: Any] = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
