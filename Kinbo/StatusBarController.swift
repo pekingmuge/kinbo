@@ -99,12 +99,12 @@ class StatusBarController: NSObject, NSMenuDelegate {
         keyVolumeSlider.maxValue = 1.0
         keyVolumeSlider.doubleValue = Double(soundEngine.getVolume())
         keyVolumeSlider.target = self
-        keyVolumeSlider.action = #selector(volumeSliderChanged(_:))
+        keyVolumeSlider.action = #selector(keyVolumeSliderChanged(_:))
         keyVolumeSlider.controlSize = .small
         
         // 监听鼠标释放事件
         keyVolumeSlider.target = self
-        keyVolumeSlider.action = #selector(volumeSliderChanged(_:))
+        keyVolumeSlider.action = #selector(keyVolumeSliderChanged(_:))
         keyVolumeSlider.sendAction(on: [.leftMouseUp])
         
         // 创建容器视图，包含音量图标和滑块
@@ -115,7 +115,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
         volumeIconButton.bezelStyle = .inline
         volumeIconButton.isBordered = false
         volumeIconButton.target = self
-        volumeIconButton.action = #selector(toggleVolumeMute(_:))
+        volumeIconButton.action = #selector(toggleKeyVolumeMute(_:))
         updateVolumeButtonIcon(volumeIconButton)
         
         // 滑块位置调整，给图标留空间
@@ -221,7 +221,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
         sender.state = isEnabled ? .on : .off
     }
     
-    @objc private func volumeSliderChanged(_ sender: NSSlider) {
+    @objc private func keyVolumeSliderChanged(_ sender: NSSlider) {
         let volumeValue = Float(sender.doubleValue)
         if volumeValue > 0 {
             isMuted = false
@@ -303,7 +303,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
         button.image = NSImage(systemSymbolName: symbolName, accessibilityDescription: nil)
     }
     
-    @objc private func toggleVolumeMute(_ sender: NSButton) {
+    @objc private func toggleKeyVolumeMute(_ sender: NSButton) {
         if isMuted {
             isMuted = false
             soundEngine.setVolume(previousVolume)
@@ -369,6 +369,11 @@ class StatusBarController: NSObject, NSMenuDelegate {
         }
     }
     
+    // 处理菜单跟踪结束事件（鼠标移出菜单）
+    func menuDidEndTracking(_ menu: NSMenu) {
+        stopPreview()
+    }
+    
     // 开始连续预览
     private func startPreview() {
         guard let profileType = currentPreviewProfile else { return }
@@ -419,5 +424,10 @@ class StatusBarController: NSObject, NSMenuDelegate {
         soundEngine.playKeySound(for: randomKeyCode, isKeyDown: true)
         // 恢复原来的配置
         soundEngine.setProfile(currentProfile)
+    }
+    
+    // 处理菜单关闭事件
+    func menuDidClose(_ menu: NSMenu) {
+        stopPreview()
     }
 }
