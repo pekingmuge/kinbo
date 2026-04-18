@@ -78,6 +78,11 @@ class EventTapManager {
         runLoopSource = nil
     }
     
+    func restartListening() {
+        stopListening()
+        startListening()
+    }
+    
     private static let eventTapCallback: CGEventTapCallBack = { 
         (proxy: CGEventTapProxy, 
          type: CGEventType, 
