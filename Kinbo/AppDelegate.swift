@@ -16,6 +16,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var permissionCheckTimer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        LaunchAtLogin.shared.enableIfNeeded()
+
         soundEngine = SoundEngine()
 
         eventTapManager = EventTapManager(
@@ -43,9 +45,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             eventTapManager?.startListening()
             stopPermissionCheckTimer()
         } else {
-            // 先尝试创建EventTap，让系统弹出权限提示
             eventTapManager?.startListening()
-            // 启动定时器检查权限
             startPermissionCheckTimer()
         }
     }
