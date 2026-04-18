@@ -21,9 +21,9 @@ enum SpecialKeyCode {
 }
 
 enum SoundProfileType: String, CaseIterable {
+    case alpaca
     case keychron
     case typewriter
-    case alpaca
     case apexProTKLv2
     case bananaSplit
     case g502xWireless
