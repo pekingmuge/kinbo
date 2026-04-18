@@ -222,13 +222,11 @@ class StatusBarController: NSObject, NSMenuDelegate {
     }
     
     @objc private func volumeSliderChanged(_ sender: NSSlider) {
-        soundEngine.isAdjustingSlider = true
         let volumeValue = Float(sender.doubleValue)
         if volumeValue > 0 {
             isMuted = false
         }
         soundEngine.setVolume(volumeValue)
-        // updateVolumeIcon()
         if let containerView = sender.superview {
             for subview in containerView.subviews where subview is NSButton {
                 if let button = subview as? NSButton {
@@ -236,20 +234,15 @@ class StatusBarController: NSObject, NSMenuDelegate {
                 }
             }
         }
-        // 播放键盘音以预览当前音量
         soundEngine.playKeySound(for: 0, isKeyDown: true)
-        soundEngine.isAdjustingSlider = false
     }
     
     @objc private func mouseSoundVolumeChanged(_ sender: NSSlider) {
-        soundEngine.isAdjustingSlider = true
         let volumeValue = Float(sender.doubleValue)
         soundEngine.setMouseSoundVolume(volumeValue)
-        // 更新之前的音量值
         previousMouseVolume = volumeValue
-        // 播放鼠标音以预览当前音量
         soundEngine.playMouseSound(isDown: true)
-        // 更新音量图标
+        soundEngine.isAdjustingSlider = false
         if let containerView = sender.superview {
             for subview in containerView.subviews where subview is NSButton {
                 if let button = subview as? NSButton {
@@ -257,7 +250,6 @@ class StatusBarController: NSObject, NSMenuDelegate {
                 }
             }
         }
-        soundEngine.isAdjustingSlider = false
     }
     
     private func updateVolumeIcon() {
