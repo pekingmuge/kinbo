@@ -87,12 +87,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
         }
     }
 
-    private func setupMenu() {
-        let menu = NSMenu()
-        
-        // 设置菜单代理
-        menu.delegate = self
-        
+    fileprivate func createProfileMenu(_ menu: NSMenu) {
         // 音效风格子菜单
         let profileMenu = NSMenu(title: NSLocalizedString("menu_sound_profiles", comment: "Keyboards"))
         let profileItems = [
@@ -133,7 +128,9 @@ class StatusBarController: NSObject, NSMenuDelegate {
         profileMenuItem.submenu = profileMenu
         menu.addItem(profileMenuItem)
         menu.addItem(NSMenuItem.separator())
-        
+    }
+    
+    fileprivate func createKeyVolumeMenu(_ menu: NSMenu) {
         // 键盘声音分组标题
         let keyboardSoundTitle = NSLocalizedString("menu_keyboard_sound", comment: "Keyboard sound group title")
         let keyboardSoundTitleItem = NSMenuItem(title: keyboardSoundTitle, action: nil, keyEquivalent: "")
@@ -180,9 +177,11 @@ class StatusBarController: NSObject, NSMenuDelegate {
         // 创建包含滑块的自定义菜单项
         let sliderMenuItem = NSMenuItem()
         sliderMenuItem.view = containerView
-
-        menu.addItem(sliderMenuItem)
         
+        menu.addItem(sliderMenuItem)
+    }
+    
+    fileprivate func createMouseVolumeMenu(_ menu: NSMenu) {
         // 鼠标声音分组标题
         let mouseSoundTitle = NSLocalizedString("menu_mouse_sound", comment: "Mouse sound group title")
         let mouseSoundTitleItem = NSMenuItem(title: mouseSoundTitle, action: nil, keyEquivalent: "")
@@ -231,9 +230,43 @@ class StatusBarController: NSObject, NSMenuDelegate {
         mouseSliderMenuItem.view = mouseContainerView
         menu.addItem(mouseSliderMenuItem)
         
-
+        
         // 分割线
         menu.addItem(NSMenuItem.separator())
+    }
+    
+    fileprivate func createLaunchAtLoginMenu(_ menu: NSMenu) {
+        // 开机启动
+        let launchAtLoginItem = NSMenuItem(title: NSLocalizedString("menu_launch_at_login", comment: "Launch at login menu"), action: #selector(toggleLaunchAtLogin(_:)), keyEquivalent: "")
+        launchAtLoginItem.target = self
+        launchAtLoginItem.state = LaunchAtLogin.shared.isEnabled() ? .on : .off
+        launchAtLoginItem.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
+        menu.addItem(launchAtLoginItem)
+        menu.addItem(NSMenuItem.separator())
+    }
+    
+    fileprivate func createQuitMenu(_ menu: NSMenu) {
+        // 退出按钮
+        let quitItem = NSMenuItem(title: NSLocalizedString("menu_quit", comment: "Quit menu item"), action: #selector(quitApp), keyEquivalent: "")
+        quitItem.target = self
+        quitItem.image = NSImage(systemSymbolName: "x.circle", accessibilityDescription: nil)
+        menu.addItem(quitItem)
+    }
+    
+    private func setupMenu() {
+        let menu = NSMenu()
+        
+        // 设置菜单代理
+        menu.delegate = self
+        
+        // 音效风格子菜单
+        createProfileMenu(menu)
+        
+        // 键盘音量子菜单
+        createKeyVolumeMenu(menu)
+        
+        // 鼠标音量子菜单
+        createMouseVolumeMenu(menu)
         
         // 动态音量平衡
         let dynamicVolumeBalancingItem = createDynamicVolumeBalancingMenuItem()
@@ -243,18 +276,10 @@ class StatusBarController: NSObject, NSMenuDelegate {
         menu.addItem(NSMenuItem.separator())
         
         // 开机启动
-        let launchAtLoginItem = NSMenuItem(title: NSLocalizedString("menu_launch_at_login", comment: "Launch at login menu"), action: #selector(toggleLaunchAtLogin(_:)), keyEquivalent: "")
-        launchAtLoginItem.target = self
-        launchAtLoginItem.state = LaunchAtLogin.shared.isEnabled() ? .on : .off
-        launchAtLoginItem.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
-        menu.addItem(launchAtLoginItem)
-        menu.addItem(NSMenuItem.separator())
+        createLaunchAtLoginMenu(menu)
         
         // 退出按钮
-        let quitItem = NSMenuItem(title: NSLocalizedString("menu_quit", comment: "Quit menu item"), action: #selector(quitApp), keyEquivalent: "")
-        quitItem.target = self
-        quitItem.image = NSImage(systemSymbolName: "x.circle", accessibilityDescription: nil)
-        menu.addItem(quitItem)
+        createQuitMenu(menu)
         
         statusItem.menu = menu
     }
