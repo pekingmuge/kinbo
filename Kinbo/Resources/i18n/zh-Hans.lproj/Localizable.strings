@@ -12,7 +12,13 @@
 "menu_launch_at_login" = "开机启动";
 "menu_keyboard_sound" = "键盘音量";
 "menu_mouse_sound" = "鼠标音量";
+"menu_dynamic_volume_balancing" = "动态音量平衡";
 "menu_quit" = "退出 Kinbo";
+
+/* 帮助 */
+"help_dynamic_volume_balancing_title" = "动态音量平衡";
+"help_dynamic_volume_balancing_desc" = "当系统音量变化时，自动调节键盘和鼠标音量，以保持一致的听觉音量。";
+"help_ok" = "好";
 
 /* 音量级别 */
 "volume_mute" = "静音";

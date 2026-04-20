@@ -16,6 +16,7 @@ class SettingsStorage {
     private let volumeKey = "volume"
     private let mouseSoundVolumeKey = "mouseSoundVolume"
     private let launchAtLoginKey = "launchAtLogin"
+    private let dynamicVolumeBalancingKey = "dynamicVolumeBalancing"
     
     // 保存设置
     func saveProfile(_ profile: SoundProfileType) {
@@ -32,6 +33,10 @@ class SettingsStorage {
     
     func saveLaunchAtLogin(_ enabled: Bool) {
         defaults.set(enabled, forKey: launchAtLoginKey)
+    }
+    
+    func saveDynamicVolumeBalancing(_ enabled: Bool) {
+        defaults.set(enabled, forKey: dynamicVolumeBalancingKey)
     }
     
     // 加载设置
@@ -55,5 +60,13 @@ class SettingsStorage {
     func loadLaunchAtLogin() -> Bool {
         // 只有当明确存储了 true 时才返回 true，否则返回 false（默认值）
         return defaults.bool(forKey: launchAtLoginKey)
+    }
+    
+    func loadDynamicVolumeBalancing() -> Bool {
+        // 默认开启
+        if let value = defaults.object(forKey: dynamicVolumeBalancingKey) as? Bool {
+            return value
+        }
+        return true
     }
 }

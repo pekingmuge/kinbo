@@ -10,6 +10,8 @@
 "menu_enable_sound" = "Включить звук нажатия клавиш";
 "menu_enable_mouse_sound" = "Включить звук клика мыши";
 "menu_launch_at_login" = "Запуск при входе";
+"menu_dynamic_volume_balancing" = "Динамическое сбалансирование громкости";
+"help_dynamic_volume_balancing_desc" = "Регулирует громкость клавиатуры и мыши при изменении системной громкости для поддержания постоянного ощущения громкости.";
 "menu_keyboard_sound" = "Звук клавиатуры";
 "menu_mouse_sound" = "Звук мыши";
 "menu_quit" = "Выйти из Kinbo";

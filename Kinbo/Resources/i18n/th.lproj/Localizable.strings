@@ -10,6 +10,8 @@
 "menu_enable_sound" = "เปิดเสียงการกดแป้น";
 "menu_enable_mouse_sound" = "เปิดเสียงคลิกเมาส์";
 "menu_launch_at_login" = "เปิดทำงานเมื่อเข้าสู่ระบบ";
+"menu_dynamic_volume_balancing" = "สมดุลระดับเสียงแบบไดนามิก";
+"help_dynamic_volume_balancing_desc" = "ปรับระดับเสียงแป้นพิมพ์และเมาส์เมื่อระดับเสียงระบบเปลี่ยนเพื่อรักษาระดับเสียงที่สอดคล้องกัน";
 "menu_keyboard_sound" = "เสียงแป้นพิมพ์";
 "menu_mouse_sound" = "เสียงเมาส์";
 "menu_quit" = "ออกจาก Kinbo";

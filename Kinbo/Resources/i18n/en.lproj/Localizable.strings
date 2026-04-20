@@ -12,7 +12,13 @@
 "menu_launch_at_login" = "Launch at Login";
 "menu_keyboard_sound" = "Keyboard Sound";
 "menu_mouse_sound" = "Mouse Sound";
+"menu_dynamic_volume_balancing" = "Dynamic Volume Balancing";
 "menu_quit" = "Quit Kinbo";
+
+/* Help */
+"help_dynamic_volume_balancing_title" = "Dynamic Volume Balancing";
+"help_dynamic_volume_balancing_desc" = "Adjusts keyboard and mouse volume when system volume changes to maintain consistent perceived loudness.";
+"help_ok" = "OK";
 
 /* Volume Levels */
 "volume_mute" = "Mute";

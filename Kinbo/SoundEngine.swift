@@ -16,6 +16,7 @@ class SoundEngine {
     private var keyVolume: Float = 1.0
     private var mouseVolume: Float = 1.0
     private let settingsStorage = SettingsStorage()
+    private let volumeManager = VolumeManager.shared
     
     private var mouseDownBuffer: AVAudioPCMBuffer?
     private var mouseUpBuffer: AVAudioPCMBuffer?
@@ -35,6 +36,35 @@ class SoundEngine {
         
         // 预加载鼠标声音文件
         loadMouseSounds()
+        
+        // 开始监听系统音量变化
+        volumeManager.startMonitoring(
+            initialKeyVolume: keyVolume,
+            initialMouseVolume: mouseVolume,
+            callback: { [weak self] newKeyVolume, newMouseVolume in
+                self?.keyVolume = newKeyVolume
+                self?.mouseVolume = newMouseVolume
+                self?.settingsStorage.saveVolume(newKeyVolume)
+                self?.settingsStorage.saveMouseSoundVolume(newMouseVolume)
+            }
+        )
+        
+        // 设置动态音量平衡的开关状态
+        let isEnabled = settingsStorage.loadDynamicVolumeBalancing()
+        volumeManager.setEnabled(isEnabled)
+    }
+    
+    deinit {
+        volumeManager.stopMonitoring()
+    }
+    
+    func setDynamicVolumeBalancing(_ enabled: Bool) {
+        volumeManager.setEnabled(enabled)
+        settingsStorage.saveDynamicVolumeBalancing(enabled)
+    }
+    
+    func getDynamicVolumeBalancing() -> Bool {
+        return settingsStorage.loadDynamicVolumeBalancing()
     }
     
     private func loadMouseSounds() {
@@ -71,6 +101,7 @@ class SoundEngine {
     func setVolume(_ volume: Float) {
         self.keyVolume = max(0.0, min(1.0, volume))
         settingsStorage.saveVolume(self.keyVolume)
+        volumeManager.updateBaseVolumes(keyVolume: self.keyVolume, mouseVolume: self.mouseVolume)
     }
     
     func getVolume() -> Float {
@@ -80,6 +111,7 @@ class SoundEngine {
     func setMouseSoundVolume(_ volume: Float) {
         self.mouseVolume = max(0.0, min(1.0, volume))
         settingsStorage.saveMouseSoundVolume(self.mouseVolume)
+        volumeManager.updateBaseVolumes(keyVolume: self.keyVolume, mouseVolume: self.mouseVolume)
     }
     
     func getMouseSoundVolume() -> Float {

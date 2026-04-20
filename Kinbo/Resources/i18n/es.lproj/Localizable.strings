@@ -10,6 +10,8 @@
 "menu_enable_sound" = "Activar sonido de teclas";
 "menu_enable_mouse_sound" = "Activar sonido de clic del mouse";
 "menu_launch_at_login" = "Iniciar al iniciar sesión";
+"menu_dynamic_volume_balancing" = "Balance de volumen dinámico";
+"help_dynamic_volume_balancing_desc" = "Ajusta el volumen del teclado y el ratón cuando cambie el volumen del sistema para mantener una sensación de volumen consistente.";
 "menu_keyboard_sound" = "Sonido del teclado";
 "menu_mouse_sound" = "Sonido del mouse";
 "menu_quit" = "Salir de Kinbo";

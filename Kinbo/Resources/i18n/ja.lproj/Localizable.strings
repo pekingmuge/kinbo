@@ -10,6 +10,8 @@
 "menu_enable_sound" = "キー押下音を有効にする";
 "menu_enable_mouse_sound" = "マウスクリック音を有効にする";
 "menu_launch_at_login" = "ログイン時に起動";
+"menu_dynamic_volume_balancing" = "動的音量バランス";
+"help_dynamic_volume_balancing_desc" = "システム音量が変更されたとき、キーボードとマウスの音量を調整して一貫した音量感を維持します。";
 "menu_keyboard_sound" = "キーボード音";
 "menu_mouse_sound" = "マウス音";
 "menu_quit" = "Kinbo を終了";

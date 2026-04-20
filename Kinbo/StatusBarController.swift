@@ -13,10 +13,14 @@ class StatusBarController: NSObject, NSMenuDelegate {
     private let soundEngine: SoundEngine
     private let eventTapManager: EventTapManager
     private let settingsStorage = SettingsStorage()
+    private let volumeManager = VolumeManager.shared
     private var volumeMenuItem: NSMenuItem!
+    private var keyVolumeSlider: NSSlider?
+    private var mouseVolumeSlider: NSSlider?
     private var isMuted = false
     private var previousVolume: Float = 1.0
     private var previousMouseVolume: Float = 1.0
+    private var volumeObserver: NSObjectProtocol?
     
     init(soundEngine: SoundEngine, eventTapManager: EventTapManager) {
         self.soundEngine = soundEngine
@@ -28,8 +32,53 @@ class StatusBarController: NSObject, NSMenuDelegate {
         self.previousVolume = soundEngine.getVolume()
         self.previousMouseVolume = soundEngine.getMouseSoundVolume()
         
+        // 监听音量变化通知
+        volumeObserver = NotificationCenter.default.addObserver(
+            forName: VolumeManager.volumeChangedNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            guard let self = self,
+                  let keyVolume = notification.userInfo?["keyVolume"] as? Float,
+                  let mouseVolume = notification.userInfo?["mouseVolume"] as? Float else {
+                return
+            }
+            self.updateSliders(keyVolume: keyVolume, mouseVolume: mouseVolume)
+        }
+        
         setupStatusBar()
         setupMenu()
+    }
+    
+    deinit {
+        if let observer = volumeObserver {
+            NotificationCenter.default.removeObserver(observer)
+        }
+    }
+    
+    private func updateSliders(keyVolume: Float, mouseVolume: Float) {
+        keyVolumeSlider?.doubleValue = Double(keyVolume)
+        mouseVolumeSlider?.doubleValue = Double(mouseVolume)
+    }
+    
+    private func createDynamicVolumeBalancingMenuItem() -> NSMenuItem {
+        let menuItem = NSMenuItem(
+            title: NSLocalizedString("menu_dynamic_volume_balancing", comment: "Dynamic Volume Balancing"),
+            action: #selector(toggleDynamicVolumeBalancing(_:)),
+            keyEquivalent: ""
+        )
+        menuItem.target = self
+        menuItem.state = soundEngine.getDynamicVolumeBalancing() ? .on : .off
+        menuItem.toolTip = NSLocalizedString("help_dynamic_volume_balancing_desc", comment: "Adjust keyboard and mouse volume when system volume changes to maintain consistent perceived loudness.")
+        menuItem.image = NSImage(systemSymbolName: "ear.badge.checkmark", accessibilityDescription: nil)
+        
+        return menuItem
+    }
+    
+    @objc private func toggleDynamicVolumeBalancing(_ sender: NSMenuItem) {
+        let isEnabled = !soundEngine.getDynamicVolumeBalancing()
+        soundEngine.setDynamicVolumeBalancing(isEnabled)
+        sender.state = isEnabled ? .on : .off
     }
     
     private func setupStatusBar() {
@@ -40,6 +89,9 @@ class StatusBarController: NSObject, NSMenuDelegate {
 
     private func setupMenu() {
         let menu = NSMenu()
+        
+        // 设置菜单代理
+        menu.delegate = self
         
         // 音效风格子菜单
         let profileMenu = NSMenu(title: NSLocalizedString("menu_sound_profiles", comment: "Keyboards"))
@@ -101,6 +153,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
         keyVolumeSlider.target = self
         keyVolumeSlider.action = #selector(keyVolumeSliderChanged(_:))
         keyVolumeSlider.controlSize = .small
+        self.keyVolumeSlider = keyVolumeSlider
         
         // 监听鼠标释放事件
         keyVolumeSlider.target = self
@@ -149,6 +202,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
         mouseVolumeSlider.target = self
         mouseVolumeSlider.action = #selector(mouseSoundVolumeChanged(_:))
         mouseVolumeSlider.controlSize = .small
+        self.mouseVolumeSlider = mouseVolumeSlider
         
         // 监听鼠标释放事件
         mouseVolumeSlider.target = self
@@ -178,6 +232,13 @@ class StatusBarController: NSObject, NSMenuDelegate {
         menu.addItem(mouseSliderMenuItem)
         
 
+        // 分割线
+        menu.addItem(NSMenuItem.separator())
+        
+        // 动态音量平衡
+        let dynamicVolumeBalancingItem = createDynamicVolumeBalancingMenuItem()
+        menu.addItem(dynamicVolumeBalancingItem)
+        
         // 分割线
         menu.addItem(NSMenuItem.separator())
         
