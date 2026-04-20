@@ -31,8 +31,8 @@ class SoundEngine {
         // 加载保存的设置
         let savedProfile = settingsStorage.loadProfile()
         self.currentProfile = SoundProfile(type: savedProfile)
-        self.keyVolume = settingsStorage.loadVolume()
-        self.mouseVolume = settingsStorage.loadMouseSoundVolume()
+        self.keyVolume = settingsStorage.loadKeyVolume()
+        self.mouseVolume = settingsStorage.loadMouseVolume()
         
         // 预加载鼠标声音文件
         loadMouseSounds()
@@ -44,8 +44,8 @@ class SoundEngine {
             callback: { [weak self] newKeyVolume, newMouseVolume in
                 self?.keyVolume = newKeyVolume
                 self?.mouseVolume = newMouseVolume
-                self?.settingsStorage.saveVolume(newKeyVolume)
-                self?.settingsStorage.saveMouseSoundVolume(newMouseVolume)
+                self?.settingsStorage.saveKeyVolume(newKeyVolume)
+                self?.settingsStorage.saveMouseVolume(newMouseVolume)
             }
         )
         
@@ -100,7 +100,7 @@ class SoundEngine {
 
     func setVolume(_ volume: Float) {
         self.keyVolume = max(0.0, min(1.0, volume))
-        settingsStorage.saveVolume(self.keyVolume)
+        settingsStorage.saveKeyVolume(self.keyVolume)
         volumeManager.updateBaseVolumes(keyVolume: self.keyVolume, mouseVolume: self.mouseVolume)
     }
     
@@ -110,7 +110,7 @@ class SoundEngine {
     
     func setMouseSoundVolume(_ volume: Float) {
         self.mouseVolume = max(0.0, min(1.0, volume))
-        settingsStorage.saveMouseSoundVolume(self.mouseVolume)
+        settingsStorage.saveMouseVolume(self.mouseVolume)
         volumeManager.updateBaseVolumes(keyVolume: self.keyVolume, mouseVolume: self.mouseVolume)
     }
     

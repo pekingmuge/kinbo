@@ -13,22 +13,26 @@ class SettingsStorage {
     
     // 键名
     private let profileKey = "soundProfile"
-    private let volumeKey = "volume"
-    private let mouseSoundVolumeKey = "mouseSoundVolume"
+    private let keyVolumeKey = "keyVolume"
+    private let mouseVolumeKey = "mouseSoundVolume"
     private let launchAtLoginKey = "launchAtLogin"
     private let dynamicVolumeBalancingKey = "dynamicVolumeBalancing"
+    
+    private let baseSystemVolume = "baseSystemVolume"
+    private let baseVolumeKey = "baseVolume"
+    private let baseMouseSoundVolumeKey = "baseMouseSoundVolume"
     
     // 保存设置
     func saveProfile(_ profile: SoundProfileType) {
         defaults.set(profile.rawValue, forKey: profileKey)
     }
     
-    func saveVolume(_ volume: Float) {
-        defaults.set(volume, forKey: volumeKey)
+    func saveKeyVolume(_ volume: Float) {
+        defaults.set(volume, forKey: keyVolumeKey)
     }
     
-    func saveMouseSoundVolume(_ volume: Float) {
-        defaults.set(volume, forKey: mouseSoundVolumeKey)
+    func saveMouseVolume(_ volume: Float) {
+        defaults.set(volume, forKey: mouseVolumeKey)
     }
     
     func saveLaunchAtLogin(_ enabled: Bool) {
@@ -47,13 +51,13 @@ class SettingsStorage {
         return .keychron // 默认值
     }
     
-    func loadVolume() -> Float {
-        let volume = defaults.float(forKey: volumeKey)
+    func loadKeyVolume() -> Float {
+        let volume = defaults.float(forKey: keyVolumeKey)
         return volume > 0 ? volume : 1.0 // 如果音量为 0，返回默认值 1.0
     }
     
-    func loadMouseSoundVolume() -> Float {
-        let volume = defaults.float(forKey: mouseSoundVolumeKey)
+    func loadMouseVolume() -> Float {
+        let volume = defaults.float(forKey: mouseVolumeKey)
         return volume > 0 ? volume : 1.0 // 如果音量为 0，返回默认值 1.0
     }
     
