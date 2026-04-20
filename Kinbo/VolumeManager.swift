@@ -19,7 +19,7 @@ class VolumeManager {
     private var baseMouseVolume: Float = 0.0
     private var isMonitoring = false
     private var isEnabled = true
-    private var checkTimer: Timer?
+    private var audioDeviceId: AudioDeviceID = 0
     
     typealias VolumeChangeCallback = (_ keyVolume: Float, _ mouseVolume: Float) -> Void
     private var volumeChangeCallback: VolumeChangeCallback?
@@ -35,18 +35,75 @@ class VolumeManager {
         volumeChangeCallback = callback
         isMonitoring = true
         
-        // 使用定时器定期检查系统音量变化
-        let timer = Timer(timeInterval: 0.2, repeats: true) { [weak self] _ in
-            self?.checkVolumeChange()
-        }
-        checkTimer = timer
-        RunLoop.main.add(timer, forMode: .common)
+        // 注册 Core Audio 属性监听器
+        registerAudioPropertyListener()
     }
     
     func stopMonitoring() {
         isMonitoring = false
-        checkTimer?.invalidate()
-        checkTimer = nil
+        // 移除 Core Audio 属性监听器
+        unregisterAudioPropertyListener()
+    }
+    
+    private func registerAudioPropertyListener() {
+        // 获取默认输出设备
+        var propertySize = UInt32(MemoryLayout<AudioDeviceID>.size)
+        var propertyAddress = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwarePropertyDefaultOutputDevice,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        
+        let status = AudioObjectGetPropertyData(
+            AudioObjectID(kAudioObjectSystemObject),
+            &propertyAddress,
+            0,
+            nil,
+            &propertySize,
+            &audioDeviceId
+        )
+        
+        guard status == noErr else { return }
+        
+        // 监听音量变化
+        propertyAddress.mSelector = kAudioDevicePropertyVolumeScalar
+        propertyAddress.mScope = kAudioDevicePropertyScopeOutput
+        propertyAddress.mElement = kAudioObjectPropertyElementMain
+        
+        AudioObjectAddPropertyListener(
+            audioDeviceId,
+            &propertyAddress,
+            audioPropertyListenerCallback,
+            UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque())
+        )
+    }
+    
+    private func unregisterAudioPropertyListener() {
+        guard audioDeviceId != 0 else { return }
+        
+        var propertyAddress = AudioObjectPropertyAddress(
+            mSelector: kAudioDevicePropertyVolumeScalar,
+            mScope: kAudioDevicePropertyScopeOutput,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        
+        AudioObjectRemovePropertyListener(
+            audioDeviceId,
+            &propertyAddress,
+            audioPropertyListenerCallback,
+            UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque())
+        )
+        
+        audioDeviceId = 0
+    }
+    
+    private let audioPropertyListenerCallback: AudioObjectPropertyListenerProc = { (inObjectID, inNumberAddresses, inAddresses, inClientData) -> OSStatus in
+        guard let clientData = inClientData else { return noErr }
+        
+        let volumeManager = Unmanaged<VolumeManager>.fromOpaque(clientData).takeUnretainedValue()
+        volumeManager.checkVolumeChange()
+        
+        return noErr
     }
     
     func updateBaseVolumes(keyVolume: Float, mouseVolume: Float) {
