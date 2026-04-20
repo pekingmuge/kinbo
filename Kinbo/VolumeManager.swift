@@ -21,6 +21,8 @@ class VolumeManager {
     private var isEnabled = true
     private var audioDeviceId: AudioDeviceID = 0
     private var checkTimer: Timer?
+    private var volumeListenerBlock: AudioObjectPropertyListenerBlock?
+    private var deviceListenerBlock: AudioObjectPropertyListenerBlock?
     
     typealias VolumeChangeCallback = (_ keyVolume: Float, _ mouseVolume: Float) -> Void
     private var volumeChangeCallback: VolumeChangeCallback?
@@ -37,10 +39,11 @@ class VolumeManager {
         isMonitoring = true
         
         // 注册 Core Audio 属性监听器
-        registerAudioPropertyListener()
+        registerAudioPropertyListeners()
         
         // 同时使用定时器轮询作为备份，确保在所有 macOS 版本上都能可靠地监听到系统音量变化
-        let timer = Timer(timeInterval: 0.2, repeats: true) { [weak self] _ in
+        // 将间隔调整为 1.0s，减少系统资源消耗
+        let timer = Timer(timeInterval: 1.0, repeats: true) { [weak self] _ in
             self?.checkVolumeChange()
         }
         checkTimer = timer
@@ -50,13 +53,71 @@ class VolumeManager {
     func stopMonitoring() {
         isMonitoring = false
         // 移除 Core Audio 属性监听器
-        unregisterAudioPropertyListener()
+        unregisterAudioPropertyListeners()
         // 停止定时器
         checkTimer?.invalidate()
         checkTimer = nil
     }
     
-    private func registerAudioPropertyListener() {
+    private func registerAudioPropertyListeners() {
+        // 注册默认输出设备变化监听
+        registerDefaultOutputDeviceListener()
+        // 注册音量变化监听
+        registerVolumeListener()
+    }
+    
+    private func unregisterAudioPropertyListeners() {
+        // 移除音量变化监听
+        unregisterVolumeListener()
+        // 移除默认输出设备变化监听
+        unregisterDefaultOutputDeviceListener()
+        audioDeviceId = 0
+    }
+    
+    private func registerDefaultOutputDeviceListener() {
+        // 监听默认输出设备变化
+        var propertyAddress = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwarePropertyDefaultOutputDevice,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        
+        // 使用 AudioObjectAddPropertyListenerBlock 替代 AudioObjectAddPropertyListener
+        // 这种方式更可靠，且避免了 closure 不匹配的问题
+        deviceListenerBlock = { [weak self] (inObjectID: AudioObjectID, inAddresses: UnsafePointer<AudioObjectPropertyAddress>) in
+            // 当默认输出设备变化时，重新注册音量监听
+            self?.unregisterVolumeListener()
+            self?.registerVolumeListener()
+        }
+        
+        AudioObjectAddPropertyListenerBlock(
+            AudioObjectID(kAudioObjectSystemObject),
+            &propertyAddress,
+            DispatchQueue.main,
+            deviceListenerBlock!
+        )
+    }
+    
+    private func unregisterDefaultOutputDeviceListener() {
+        guard let deviceListenerBlock = deviceListenerBlock else { return }
+        
+        var propertyAddress = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwarePropertyDefaultOutputDevice,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        
+        AudioObjectRemovePropertyListenerBlock(
+            AudioObjectID(kAudioObjectSystemObject),
+            &propertyAddress,
+            DispatchQueue.main,
+            deviceListenerBlock
+        )
+        
+        self.deviceListenerBlock = nil
+    }
+    
+    private func registerVolumeListener() {
         // 获取默认输出设备
         var propertySize = UInt32(MemoryLayout<AudioDeviceID>.size)
         var propertyAddress = AudioObjectPropertyAddress(
@@ -74,30 +135,30 @@ class VolumeManager {
             &audioDeviceId
         )
         
-        guard status == noErr else { return }
+        guard status == noErr && audioDeviceId != 0 else { return }
         
         // 监听音量变化
+        // 使用 kAudioDevicePropertyVolumeScalar 作为监听 Selector
+        // 虽然在某些 macOS 版本上可能不够可靠，但结合定时器轮询作为备份，确保系统音量变化能够被捕获
         propertyAddress.mSelector = kAudioDevicePropertyVolumeScalar
         propertyAddress.mScope = kAudioDevicePropertyScopeOutput
         propertyAddress.mElement = kAudioObjectPropertyElementMain
         
-        _ = AudioObjectAddPropertyListener(
+        // 使用 AudioObjectAddPropertyListenerBlock 替代 AudioObjectAddPropertyListener
+        volumeListenerBlock = { [weak self] (inObjectID: AudioObjectID, inAddresses: UnsafePointer<AudioObjectPropertyAddress>) in
+            self?.checkVolumeChange()
+        }
+        
+        AudioObjectAddPropertyListenerBlock(
             audioDeviceId,
             &propertyAddress,
-            { (inObjectID, inNumberAddresses, inAddresses, inClientData) -> OSStatus in
-                guard let clientData = inClientData else { return noErr }
-                
-                let volumeManager = Unmanaged<VolumeManager>.fromOpaque(clientData).takeUnretainedValue()
-                volumeManager.checkVolumeChange()
-                
-                return noErr
-            },
-            UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque())
+            DispatchQueue.main,
+            volumeListenerBlock!
         )
     }
     
-    private func unregisterAudioPropertyListener() {
-        guard audioDeviceId != 0 else { return }
+    private func unregisterVolumeListener() {
+        guard audioDeviceId != 0, let volumeListenerBlock = volumeListenerBlock else { return }
         
         var propertyAddress = AudioObjectPropertyAddress(
             mSelector: kAudioDevicePropertyVolumeScalar,
@@ -105,21 +166,14 @@ class VolumeManager {
             mElement: kAudioObjectPropertyElementMain
         )
         
-        AudioObjectRemovePropertyListener(
+        AudioObjectRemovePropertyListenerBlock(
             audioDeviceId,
             &propertyAddress,
-            { (inObjectID, inNumberAddresses, inAddresses, inClientData) -> OSStatus in
-                guard let clientData = inClientData else { return noErr }
-                
-                let volumeManager = Unmanaged<VolumeManager>.fromOpaque(clientData).takeUnretainedValue()
-                volumeManager.checkVolumeChange()
-                
-                return noErr
-            },
-            UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque())
+            DispatchQueue.main,
+            volumeListenerBlock
         )
         
-        audioDeviceId = 0
+        self.volumeListenerBlock = nil
     }
     
     func updateBaseVolumes(keyVolume: Float, mouseVolume: Float) {
