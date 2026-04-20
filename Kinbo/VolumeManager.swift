@@ -81,7 +81,7 @@ class VolumeManager {
         propertyAddress.mScope = kAudioDevicePropertyScopeOutput
         propertyAddress.mElement = kAudioObjectPropertyElementMain
         
-        let listenerStatus = AudioObjectAddPropertyListener(
+        _ = AudioObjectAddPropertyListener(
             audioDeviceId,
             &propertyAddress,
             { (inObjectID, inNumberAddresses, inAddresses, inClientData) -> OSStatus in
