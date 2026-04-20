@@ -380,7 +380,15 @@ class SoundProfile {
     }
     
     func getLayers(for keyCode: CGKeyCode) -> [SoundLayer] {
-        if let specialLayers = specialSounds[keyCode] {
+        // 统一左右 Shift 键（左 Shift=56，右 Shift=60）
+        let lookupKeyCode: CGKeyCode
+        if keyCode == 60 {
+            lookupKeyCode = 56  // 右 Shift 映射到左 Shift
+        } else {
+            lookupKeyCode = keyCode
+        }
+        
+        if let specialLayers = specialSounds[lookupKeyCode] {
             return specialLayers
         }
         return layers

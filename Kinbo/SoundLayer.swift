@@ -147,6 +147,12 @@ struct SoundLayer {
         return nil
     }
     
+    func getSample(forKeyCode keyCode: CGKeyCode) -> AVAudioPCMBuffer? {
+        guard !samples.isEmpty else { return nil }
+        let index = Int(keyCode) % samples.count
+        return samples[index]
+    }
+    
     func getRandomSample() -> AVAudioPCMBuffer? {
         guard !samples.isEmpty else { return nil }
         let index = Int.random(in: 0..<samples.count)

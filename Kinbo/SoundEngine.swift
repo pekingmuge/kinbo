@@ -125,7 +125,7 @@ class SoundEngine {
         if isKeyDown {
             // keyDown 事件：播放 attack、body 和 resonance 层
             for layer in layers where layer.type == .attack || layer.type == .body || layer.type == .resonance {
-                if let sample = layer.getRandomSample() {
+                if let sample = layer.getSample(forKeyCode: keyCode) {
                     let randomVolume = layer.getRandomVolume() * keyVolume
                     let randomPitch = layer.getRandomPitch()
                     let randomDelay = layer.getRandomDelay()
@@ -147,7 +147,7 @@ class SoundEngine {
         } else {
             // keyUp 事件：播放 release 层，使用与 attack 层对应的信息
             for layer in layers where layer.type == .release {
-                if let sample = layer.getRandomSample() {
+                if let sample = layer.getSample(forKeyCode: keyCode) {
                     // 获取对应的 attack 层信息，如果没有则使用默认值
                     let attackInfo = keyAttackInfo[keyCode]
                     let volume = attackInfo?.volume ?? (layer.getRandomVolume() * self.keyVolume)
