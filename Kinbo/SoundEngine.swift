@@ -18,8 +18,12 @@ class SoundEngine {
     private let settingsStorage = SettingsStorage()
     private let volumeManager = VolumeManager.shared
     
-    private var mouseDownBuffer: AVAudioPCMBuffer?
-    private var mouseUpBuffer: AVAudioPCMBuffer?
+    private var mouseBuffers: [CGMouseButton: (down: AVAudioPCMBuffer?, up: AVAudioPCMBuffer?)] = [
+        .left: (nil, nil),
+        .center: (nil, nil),
+        .right: (nil, nil)
+    ]
+    private var currentMouseProfile: String = "g502x"
     
     // 存储每个按键的 attack 层信息，用于实现 attack 与 release 一一对应
     private var keyAttackInfo: [CGKeyCode: (sample: AVAudioPCMBuffer, volume: Float, pitch: Float, delay: TimeInterval)] = [:]
@@ -33,6 +37,7 @@ class SoundEngine {
         self.currentProfile = SoundProfile(type: savedProfile)
         self.keyVolume = settingsStorage.loadKeyVolume()
         self.mouseVolume = settingsStorage.loadMouseVolume()
+        self.currentMouseProfile = settingsStorage.loadMouseProfile()
         
         // 预加载鼠标声音文件
         loadMouseSounds()
@@ -68,14 +73,58 @@ class SoundEngine {
     }
     
     private func loadMouseSounds() {
-        if let mouseDownURL = Bundle.main.url(forResource: "mouse_down_01", withExtension: "wav", subdirectory: "mouse"),
-           let mouseDownBuffer = loadAudioBuffer(from: mouseDownURL) {
-            self.mouseDownBuffer = mouseDownBuffer
+        var subdirectory: String
+        
+        switch currentMouseProfile {
+        case "g502x":
+            subdirectory = "mouse/g502x"
+        default:
+            subdirectory = "mouse/normal"
         }
         
-        if let mouseUpURL = Bundle.main.url(forResource: "mouse_up_01", withExtension: "wav", subdirectory: "mouse"),
-           let mouseUpBuffer = loadAudioBuffer(from: mouseUpURL) {
-            self.mouseUpBuffer = mouseUpBuffer
+        // 左键
+        if let leftDownURL = Bundle.main.url(forResource: "primary_down", withExtension: "wav", subdirectory: subdirectory),
+           let leftDownBuffer = loadAudioBuffer(from: leftDownURL) {
+            mouseBuffers[.left]?.down = leftDownBuffer
+        }
+        
+        if let leftUpURL = Bundle.main.url(forResource: "primary_up", withExtension: "wav", subdirectory: subdirectory),
+           let leftUpBuffer = loadAudioBuffer(from: leftUpURL) {
+            mouseBuffers[.left]?.up = leftUpBuffer
+        }
+        
+        // 右键
+        if let rightDownURL = Bundle.main.url(forResource: "secondary_down", withExtension: "wav", subdirectory: subdirectory),
+           let rightDownBuffer = loadAudioBuffer(from: rightDownURL) {
+            mouseBuffers[.right]?.down = rightDownBuffer
+        } else if let leftDownBuffer = mouseBuffers[.left]?.down {
+            // 如果没有右键特定声音，使用左键声音
+            mouseBuffers[.right]?.down = leftDownBuffer
+        }
+        
+        if let rightUpURL = Bundle.main.url(forResource: "secondary_up", withExtension: "wav", subdirectory: subdirectory),
+           let rightUpBuffer = loadAudioBuffer(from: rightUpURL) {
+            mouseBuffers[.right]?.up = rightUpBuffer
+        } else if let leftUpBuffer = mouseBuffers[.left]?.up {
+            // 如果没有右键特定声音，使用左键声音
+            mouseBuffers[.right]?.up = leftUpBuffer
+        }
+        
+        // 中键
+        if let centerDownURL = Bundle.main.url(forResource: "middle_down", withExtension: "wav", subdirectory: subdirectory),
+           let centerDownBuffer = loadAudioBuffer(from: centerDownURL) {
+            mouseBuffers[.center]?.down = centerDownBuffer
+        } else if let leftDownBuffer = mouseBuffers[.left]?.down {
+            // 如果没有中键特定声音，使用左键声音
+            mouseBuffers[.center]?.down = leftDownBuffer
+        }
+        
+        if let centerUpURL = Bundle.main.url(forResource: "middle_up", withExtension: "wav", subdirectory: subdirectory),
+           let centerUpBuffer = loadAudioBuffer(from: centerUpURL) {
+            mouseBuffers[.center]?.up = centerUpBuffer
+        } else if let leftUpBuffer = mouseBuffers[.left]?.up {
+            // 如果没有中键特定声音，使用左键声音
+            mouseBuffers[.center]?.up = leftUpBuffer
         }
     }
     
@@ -173,18 +222,28 @@ class SoundEngine {
         return currentProfile.type
     }
     
+    func setMouseProfile(_ profile: String) {
+        currentMouseProfile = profile
+        settingsStorage.saveMouseProfile(profile)
+        loadMouseSounds()
+    }
+    
+    func getCurrentMouseProfile() -> String {
+        return currentMouseProfile
+    }
+    
 
     
-    func playMouseSound(isDown: Bool) {
+    func playMouseSound(button: CGMouseButton, isDown: Bool) {
         guard mouseVolume > 0, !isAdjustingSlider else { return }
-        let buffer = isDown ? mouseDownBuffer : mouseUpBuffer
-        guard let audioBuffer = buffer else { return }
-
+        let buffer = isDown ? mouseBuffers[button]?.down : mouseBuffers[button]?.up
+        guard let buffer = buffer else { return }
+        
         mousePlayerPool.play(
-            buffer: audioBuffer,
+            buffer: buffer,
             volume: mouseVolume,
             pitch: 1.0,
-            delay: 0.0
+            delay: 0
         )
     }
 }

@@ -26,7 +26,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 self?.soundEngine?.playKeySound(for: keyCode, isKeyDown: isKeyDown)
             },
             mouseCallback: { [weak self] button, isDown in
-                self?.soundEngine?.playMouseSound(isDown: isDown)
+                self?.soundEngine?.playMouseSound(button: button, isDown: isDown)
             }
         )
 

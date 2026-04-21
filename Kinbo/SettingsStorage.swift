@@ -15,6 +15,7 @@ class SettingsStorage {
     private let profileKey = "soundProfile"
     private let keyVolumeKey = "keyVolume"
     private let mouseVolumeKey = "mouseSoundVolume"
+    private let mouseProfileKey = "mouseProfile"
     private let launchAtLoginKey = "launchAtLogin"
     private let dynamicVolumeBalancingKey = "dynamicVolumeBalancing"
     
@@ -44,6 +45,10 @@ class SettingsStorage {
         defaults.set(enabled, forKey: dynamicVolumeBalancingKey)
     }
     
+    func saveMouseProfile(_ profile: String) {
+        defaults.set(profile, forKey: mouseProfileKey)
+    }
+    
     // 保存基准音量
     func saveBaseSystemVolume(_ volume: Float) {
         defaults.set(volume, forKey: baseSystemVolumeKey)
@@ -62,7 +67,7 @@ class SettingsStorage {
         if let rawValue = defaults.string(forKey: profileKey), let profile = SoundProfileType(rawValue: rawValue) {
             return profile
         }
-        return .keychron // 默认值
+        return .alpaca // 默认值
     }
     
     func loadKeyVolume() -> Float {
@@ -86,6 +91,13 @@ class SettingsStorage {
             return value
         }
         return true
+    }
+    
+    func loadMouseProfile() -> String {
+        if let profile = defaults.string(forKey: mouseProfileKey) {
+            return profile
+        }
+        return "g502x" // 默认值
     }
     
     // 加载基准音量

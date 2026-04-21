@@ -88,13 +88,12 @@ class StatusBarController: NSObject, NSMenuDelegate {
     }
 
     fileprivate func createProfileMenu(_ menu: NSMenu) {
-        // 音效风格子菜单
-        let profileMenu = NSMenu(title: NSLocalizedString("menu_sound_profiles", comment: "Keyboards"))
+        // 键盘音效子菜单
+        let keyboardMenu = NSMenu(title: "Keyboards")
         let profileItems = [
             (title: NSLocalizedString("profile_alpaca", comment: "Alpaca profile"), type: SoundProfileType.alpaca),
             (title: NSLocalizedString("profile_apex_pro_tkl_v2", comment: "Apex Pro TKL v2 profile"), type: SoundProfileType.apexProTKLv2),
             (title: NSLocalizedString("profile_banana_split", comment: "Banana Split profile"), type: SoundProfileType.bananaSplit),
-            (title: NSLocalizedString("profile_g502x_wireless", comment: "G502x Wireless profile"), type: SoundProfileType.g502xWireless),
             (title: NSLocalizedString("profile_gateron_black_ink", comment: "Gateron Black Ink profile"), type: SoundProfileType.gateronBlackInk),
             (title: NSLocalizedString("profile_gateron_red_ink", comment: "Gateron Red Ink profile"), type: SoundProfileType.gateronRedInk),
             (title: NSLocalizedString("profile_holy_panda", comment: "Holy Panda profile"), type: SoundProfileType.holyPanda),
@@ -117,16 +116,41 @@ class StatusBarController: NSObject, NSMenuDelegate {
             menuItem.target = self
             menuItem.state = item.type == currentProfile ? .on : .off
             menuItem.representedObject = item.type
-            profileMenu.addItem(menuItem)
+            keyboardMenu.addItem(menuItem)
         }
         
         // 设置菜单代理
-        profileMenu.delegate = self
+        keyboardMenu.delegate = self
         
-        let profileMenuItem = NSMenuItem(title: NSLocalizedString("menu_sound_profiles", comment: "Sound profiles menu"), action: nil, keyEquivalent: "")
-        profileMenuItem.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: nil)
-        profileMenuItem.submenu = profileMenu
-        menu.addItem(profileMenuItem)
+        let keyboardMenuItem = NSMenuItem(title: "Keyboards", action: nil, keyEquivalent: "")
+        keyboardMenuItem.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: nil)
+        keyboardMenuItem.submenu = keyboardMenu
+        menu.addItem(keyboardMenuItem)
+        
+        // 鼠标音效子菜单
+        let mouseMenu = NSMenu(title: "Mouse")
+        let mouseItems = [
+            (title: "G502x Wireless", type: "g502x"),
+            (title: "Mono", type: "normal"),
+        ]
+        
+        let currentMouseProfile = soundEngine.getCurrentMouseProfile()
+        for item in mouseItems {
+            let menuItem = NSMenuItem(title: item.title, action: #selector(changeMouseProfile(_:)), keyEquivalent: "")
+            menuItem.target = self
+            menuItem.state = item.type == currentMouseProfile ? .on : .off
+            menuItem.representedObject = item.type
+            mouseMenu.addItem(menuItem)
+        }
+        
+        // 设置菜单代理
+        mouseMenu.delegate = self
+        
+        let mouseMenuItem = NSMenuItem(title: "Mouse", action: nil, keyEquivalent: "")
+        mouseMenuItem.image = NSImage(systemSymbolName: "computermouse", accessibilityDescription: nil)
+        mouseMenuItem.submenu = mouseMenu
+        menu.addItem(mouseMenuItem)
+        
         menu.addItem(NSMenuItem.separator())
     }
     
@@ -298,6 +322,20 @@ class StatusBarController: NSObject, NSMenuDelegate {
         }
     }
     
+    @objc private func changeMouseProfile(_ sender: NSMenuItem) {
+        if let mouseType = sender.representedObject as? String {
+            soundEngine.setMouseProfile(mouseType)
+            // 更新菜单状态
+            if let submenu = sender.menu {
+                for item in submenu.items {
+                    if let itemType = item.representedObject as? String {
+                        item.state = itemType == mouseType ? .on : .off
+                    }
+                }
+            }
+        }
+    }
+    
 
     
     @objc private func toggleLaunchAtLogin(_ sender: NSMenuItem) {
@@ -327,7 +365,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
         let volumeValue = Float(sender.doubleValue)
         soundEngine.setMouseSoundVolume(volumeValue)
         previousMouseVolume = volumeValue
-        soundEngine.playMouseSound(isDown: true)
+        soundEngine.playMouseSound(button: .left, isDown: true)
         soundEngine.isAdjustingSlider = false
         if let containerView = sender.superview {
             for subview in containerView.subviews where subview is NSButton {
@@ -415,7 +453,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
             // 恢复音量
             soundEngine.setMouseSoundVolume(previousMouseVolume)
             // 播放鼠标音以预览当前音量
-            soundEngine.playMouseSound(isDown: true)
+            soundEngine.playMouseSound(button: .left, isDown: true)
         } else {
             // 保存当前音量
             previousMouseVolume = currentVolume
