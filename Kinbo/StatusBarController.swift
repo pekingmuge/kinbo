@@ -544,10 +544,16 @@ class StatusBarController: NSObject, NSMenuDelegate {
         soundEngine.setProfile(profileType)
         // 随机选择一个 keyCode 来模拟整个键盘
         let randomKeyCode = UInt16(Int.random(in: 0...127))
-        // 播放按键声音
+        // 播放按键声音 (keydown)
         soundEngine.playKeySound(for: randomKeyCode, isKeyDown: true)
-        // 恢复原来的配置
-        soundEngine.setProfile(currentProfile)
+        // 播放释放声音 (keyup)，然后恢复配置
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+            guard let self = self else { return }
+            // 确保仍然使用预览配置播放 keyup
+            soundEngine.playKeySound(for: randomKeyCode, isKeyDown: false)
+            // 恢复原来的配置
+            soundEngine.setProfile(currentProfile)
+        }
     }
     
     // 处理菜单关闭事件
