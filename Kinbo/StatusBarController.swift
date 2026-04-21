@@ -476,6 +476,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
     
     private var previewTimer: Timer?
     private var currentPreviewProfile: SoundProfileType?
+    private var currentPreviewMouseProfile: String?
     private var lastPreviewTime: TimeInterval = 0
     
     // 标志，用于指示是否正在调节滑块
@@ -488,6 +489,12 @@ class StatusBarController: NSObject, NSMenuDelegate {
         
         if let item = item, let profileType = item.representedObject as? SoundProfileType {
             currentPreviewProfile = profileType
+            currentPreviewMouseProfile = nil
+            // 开始连续预览
+            startPreview()
+        } else if let item = item, let mouseProfile = item.representedObject as? String {
+            currentPreviewMouseProfile = mouseProfile
+            currentPreviewProfile = nil
             // 开始连续预览
             startPreview()
         }
@@ -500,15 +507,23 @@ class StatusBarController: NSObject, NSMenuDelegate {
     
     // 开始连续预览
     private func startPreview() {
-        guard let profileType = currentPreviewProfile else { return }
-        
-        // 立即播放一次
-        playPreviewSound(for: profileType)
-        lastPreviewTime = Date.timeIntervalSinceReferenceDate
-        
-        // 使用 RunLoop 模式确保定时器在菜单打开时也能工作
-        previewTimer = Timer.scheduledTimer(timeInterval: 0.5, target: self, selector: #selector(previewTimerFired), userInfo: profileType, repeats: false)
-        RunLoop.current.add(previewTimer!, forMode: .common)
+        if let profileType = currentPreviewProfile {
+            // 立即播放一次
+            playPreviewSound(for: profileType)
+            lastPreviewTime = Date.timeIntervalSinceReferenceDate
+            
+            // 使用 RunLoop 模式确保定时器在菜单打开时也能工作
+            previewTimer = Timer.scheduledTimer(timeInterval: 0.5, target: self, selector: #selector(previewTimerFired), userInfo: profileType, repeats: false)
+            RunLoop.current.add(previewTimer!, forMode: .common)
+        } else if let mouseProfile = currentPreviewMouseProfile {
+            // 立即播放一次
+            playPreviewMouseSound(for: mouseProfile)
+            lastPreviewTime = Date.timeIntervalSinceReferenceDate
+            
+            // 使用 RunLoop 模式确保定时器在菜单打开时也能工作
+            previewTimer = Timer.scheduledTimer(timeInterval: 1, target: self, selector: #selector(previewMouseTimerFired), userInfo: mouseProfile, repeats: false)
+            RunLoop.current.add(previewTimer!, forMode: .common)
+        }
     }
     
     // 定时器触发方法
@@ -529,11 +544,30 @@ class StatusBarController: NSObject, NSMenuDelegate {
         }
     }
     
+    // 鼠标预览定时器触发方法
+    @objc private func previewMouseTimerFired(_ timer: Timer) {
+        if let mouseProfile = timer.userInfo as? String {
+            playPreviewMouseSound(for: mouseProfile)
+            
+            // 停止当前定时器
+            timer.invalidate()
+            
+            // 使用随机间隔创建新的定时器
+            if currentPreviewMouseProfile == mouseProfile {
+                // 生成0.3-1秒之间的随机延迟
+                let randomDelay = 0.3 + Double.random(in: 0...0.8)
+                previewTimer = Timer.scheduledTimer(timeInterval: randomDelay, target: self, selector: #selector(previewMouseTimerFired), userInfo: mouseProfile, repeats: false)
+                RunLoop.current.add(previewTimer!, forMode: .common)
+            }
+        }
+    }
+    
     // 停止预览
     private func stopPreview() {
         previewTimer?.invalidate()
         previewTimer = nil
         currentPreviewProfile = nil
+        currentPreviewMouseProfile = nil
     }
     
     // 播放预览声音
@@ -553,6 +587,27 @@ class StatusBarController: NSObject, NSMenuDelegate {
             soundEngine.playKeySound(for: randomKeyCode, isKeyDown: false)
             // 恢复原来的配置
             soundEngine.setProfile(currentProfile)
+        }
+    }
+    
+    // 播放预览鼠标声音
+    private func playPreviewMouseSound(for mouseProfile: String) {
+        // 临时保存当前配置
+        let currentMouseProfile = soundEngine.getCurrentMouseProfile()
+        // 切换到预览的配置
+        soundEngine.setMouseProfile(mouseProfile)
+        // 随机选择一个鼠标按键
+        let mouseButtons: [CGMouseButton] = [.left, .right, .center]
+        let randomButton = mouseButtons.randomElement() ?? .left
+        // 播放鼠标按下声音
+        soundEngine.playMouseSound(button: randomButton, isDown: true)
+        // 播放鼠标释放声音，然后恢复配置
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+            guard let self = self else { return }
+            // 确保仍然使用预览配置播放释放声音
+            soundEngine.playMouseSound(button: randomButton, isDown: false)
+            // 恢复原来的配置
+            soundEngine.setMouseProfile(currentMouseProfile)
         }
     }
     
