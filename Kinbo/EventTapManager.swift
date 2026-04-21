@@ -18,6 +18,7 @@ class EventTapManager {
     private let keyCallback: KeyEventCallback
     private let mouseCallback: MouseEventCallback
     private var previousFlags: CGEventFlags = [] // 用于跟踪之前的 flags 状态
+    private var isListening = false
     
     init(keyCallback: @escaping KeyEventCallback, mouseCallback: @escaping MouseEventCallback) {
         self.keyCallback = keyCallback
@@ -61,7 +62,7 @@ class EventTapManager {
         }
         
         CGEvent.tapEnable(tap: eventTap, enable: true)
-        print("Event tap started successfully")
+        isListening = true
     }
     
     func stopListening() {
@@ -70,7 +71,6 @@ class EventTapManager {
         if let eventTap = eventTap {
             CGEvent.tapEnable(tap: eventTap, enable: false)
             CFMachPortInvalidate(eventTap)
-            print("Event tap invalidated")
         }
         
         if let runLoopSource = runLoopSource {
@@ -79,12 +79,11 @@ class EventTapManager {
                 runLoopSource,
                 .commonModes
             )
-            print("Run loop source removed")
         }
         
         eventTap = nil
         runLoopSource = nil
-        print("Event tap stopped completely")
+        isListening = false
     }
     
     func restartListening() {

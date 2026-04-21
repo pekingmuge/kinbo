@@ -15,6 +15,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusBarController: StatusBarController?
     private var permissionCheckTimer: Timer?
     private var hasPromptedForPermission = false
+    private var permissionWasGranted = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         LaunchAtLogin.shared.enableIfNeeded()
@@ -42,17 +43,23 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let options: [String: Any] = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
         let isTrusted = AXIsProcessTrustedWithOptions(options as CFDictionary)
 
+        permissionWasGranted = isTrusted
+
         if isTrusted {
             eventTapManager?.startListening()
         } else {
+            // 先尝试创建eventTap，这样系统会将应用添加到辅助功能设置列表中
+            eventTapManager?.startListening()
+            
             if !hasPromptedForPermission {
                 hasPromptedForPermission = true
                 requestAccessibilityPermission()
             }
-            eventTapManager?.stopListening()
         }
-        // 始终启动定时器以监控权限变化
-        startPermissionCheckTimer()
+        // 延迟启动定时器，给用户一些时间来响应权限请求
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
+            self?.startPermissionCheckTimer()
+        }
     }
 
     private func requestAccessibilityPermission() {
@@ -90,14 +97,23 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             withTimeInterval: 1.0,
             repeats: true
         ) { [weak self] _ in
+            guard let self = self else { return }
             let options: [String: Any] = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
             let isTrusted = AXIsProcessTrustedWithOptions(options as CFDictionary)
-            print("isTrusted: \(isTrusted)")
-            if isTrusted {
-                self?.eventTapManager?.startListening()
-            } else {
-                self?.eventTapManager?.stopListening()
+            
+            // 只在权限状态发生变化时才调用start/stop
+            if isTrusted != self.permissionWasGranted {
+                self.permissionWasGranted = isTrusted
+                if isTrusted {
+                    // 权限授予时，先停止再重新开始，确保eventTap能正确创建
+                    self.eventTapManager?.restartListening()
+                } else {
+                    self.eventTapManager?.stopListening()
+                }
             }
+        }
+        if let timer = permissionCheckTimer {
+            RunLoop.main.add(timer, forMode: .common)
         }
     }
 
