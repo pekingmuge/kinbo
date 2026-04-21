@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_sound_profiles" = "แป้นพิมพ์";
+"menu_mouse_profiles" = "เมาส์";
 "menu_volume" = "ระดับเสียง";
 "menu_enable_sound" = "เปิดเสียงการกดแป้น";
 "menu_enable_mouse_sound" = "เปิดเสียงคลิกเมาส์";

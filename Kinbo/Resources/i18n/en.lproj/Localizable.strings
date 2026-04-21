@@ -5,7 +5,8 @@
 "permission_button_cancel" = "Cancel";
 
 /* Status Bar Menu */
-"menu_sound_profiles" = "Keyboards";
+"menu_sound_profiles" = "Keyboard";
+"menu_mouse_profiles" = "Mouse";
 "menu_volume" = "Volume";
 "menu_enable_sound" = "Enable Key Press Sound";
 "menu_enable_mouse_sound" = "Enable Mouse Click Sound";

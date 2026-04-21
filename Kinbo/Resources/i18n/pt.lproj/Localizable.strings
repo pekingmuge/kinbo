@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_sound_profiles" = "Teclados";
+"menu_mouse_profiles" = "Mouse";
 "menu_volume" = "Volume";
 "menu_enable_sound" = "Ativar som de tecla";
 "menu_enable_mouse_sound" = "Ativar som de clique do mouse";

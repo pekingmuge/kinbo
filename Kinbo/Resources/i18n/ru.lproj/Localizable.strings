@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_sound_profiles" = "Клавиатуры";
+"menu_mouse_profiles" = "Мышь";
 "menu_volume" = "Громкость";
 "menu_enable_sound" = "Включить звук нажатия клавиш";
 "menu_enable_mouse_sound" = "Включить звук клика мыши";

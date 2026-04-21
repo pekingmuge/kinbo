@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_sound_profiles" = "Tastaturen";
+"menu_mouse_profiles" = "Maus";
 "menu_volume" = "Lautstärke";
 "menu_enable_sound" = "Tastaturgeräusche aktivieren";
 "menu_enable_mouse_sound" = "Mausklickgeräusche aktivieren";

@@ -6,6 +6,7 @@
 
 /* 状态栏菜单 */
 "menu_sound_profiles" = "键盘";
+"menu_mouse_profiles" = "鼠标";
 "menu_volume" = "音量";
 "menu_enable_sound" = "开启按键声音";
 "menu_enable_mouse_sound" = "开启鼠标点击声音";

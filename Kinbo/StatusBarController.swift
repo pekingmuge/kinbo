@@ -122,13 +122,13 @@ class StatusBarController: NSObject, NSMenuDelegate {
         // 设置菜单代理
         keyboardMenu.delegate = self
         
-        let keyboardMenuItem = NSMenuItem(title: "Keyboards", action: nil, keyEquivalent: "")
+        let keyboardMenuItem = NSMenuItem(title: NSLocalizedString("menu_sound_profiles", comment: "Keyboards"), action: nil, keyEquivalent: "")
         keyboardMenuItem.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: nil)
         keyboardMenuItem.submenu = keyboardMenu
         menu.addItem(keyboardMenuItem)
         
         // 鼠标音效子菜单
-        let mouseMenu = NSMenu(title: "Mouse")
+        let mouseMenu = NSMenu(title: NSLocalizedString("menu_mouse_profiles", comment: "Mouses"))
         let mouseItems = [
             (title: "G502x Wireless", type: "g502x"),
             (title: "Mono", type: "normal"),
@@ -146,7 +146,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
         // 设置菜单代理
         mouseMenu.delegate = self
         
-        let mouseMenuItem = NSMenuItem(title: "Mouse", action: nil, keyEquivalent: "")
+        let mouseMenuItem = NSMenuItem(title: NSLocalizedString("menu_mouse_profiles", comment: "Mouse menu"), action: nil, keyEquivalent: "")
         mouseMenuItem.image = NSImage(systemSymbolName: "computermouse", accessibilityDescription: nil)
         mouseMenuItem.submenu = mouseMenu
         menu.addItem(mouseMenuItem)

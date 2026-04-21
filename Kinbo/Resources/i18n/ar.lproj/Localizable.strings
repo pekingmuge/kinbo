@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_sound_profiles" = "لوحات المفاتيح";
+"menu_mouse_profiles" = "الماوس";
 "menu_volume" = "الصوت";
 "menu_enable_sound" = "تمكين صوت الضغط على المفاتيح";
 "menu_enable_mouse_sound" = "تمكين صوت نقر الماوس";

@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_sound_profiles" = "Claviers";
+"menu_mouse_profiles" = "Souris";
 "menu_volume" = "Volume";
 "menu_enable_sound" = "Activer le son des touches";
 "menu_enable_mouse_sound" = "Activer le son du clic de souris";

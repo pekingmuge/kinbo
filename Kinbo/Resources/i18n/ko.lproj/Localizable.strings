@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_sound_profiles" = "키보드";
+"menu_mouse_profiles" = "마우스";
 "menu_volume" = "볼륨";
 "menu_enable_sound" = "키 눌림 소리 활성화";
 "menu_enable_mouse_sound" = "마우스 클릭 소리 활성화";

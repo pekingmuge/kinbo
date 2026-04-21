@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_sound_profiles" = "キーボード";
+"menu_mouse_profiles" = "マウス";
 "menu_volume" = "音量";
 "menu_enable_sound" = "キー押下音を有効にする";
 "menu_enable_mouse_sound" = "マウスクリック音を有効にする";

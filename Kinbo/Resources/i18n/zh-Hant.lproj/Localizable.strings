@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_sound_profiles" = "鍵盤";
+"menu_mouse_profiles" = "滑鼠";
 "menu_volume" = "音量";
 "menu_enable_sound" = "啟用按鍵聲音";
 "menu_enable_mouse_sound" = "啟用滑鼠點擊聲音";

@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_sound_profiles" = "Klavyeler";
+"menu_mouse_profiles" = "Fare";
 "menu_volume" = "Ses";
 "menu_enable_sound" = "Tuş Sesini Etkinleştir";
 "menu_enable_mouse_sound" = "Fare Tıklama Sesini Etkinleştir";
