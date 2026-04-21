@@ -44,24 +44,22 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         if isTrusted {
             eventTapManager?.startListening()
-            stopPermissionCheckTimer()
         } else {
             if !hasPromptedForPermission {
                 hasPromptedForPermission = true
                 requestAccessibilityPermission()
             }
-            eventTapManager?.startListening()
-            startPermissionCheckTimer()
+            eventTapManager?.stopListening()
         }
+        // 始终启动定时器以监控权限变化
+        startPermissionCheckTimer()
     }
 
     private func requestAccessibilityPermission() {
-        // 首先尝试使用系统提示请求权限
         let systemPromptOptions: [String: Any] = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
         let isTrustedAfterSystemPrompt = AXIsProcessTrustedWithOptions(systemPromptOptions as CFDictionary)
 
         if !isTrustedAfterSystemPrompt {
-            // 如果系统提示被取消，说明应用已在列表中但未勾选，弹出自定义提示
             showEnableAccessibilityAlert()
         }
     }
@@ -94,9 +92,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         ) { [weak self] _ in
             let options: [String: Any] = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
             let isTrusted = AXIsProcessTrustedWithOptions(options as CFDictionary)
+            print("isTrusted: \(isTrusted)")
             if isTrusted {
-                self?.eventTapManager?.restartListening()
-                self?.stopPermissionCheckTimer()
+                self?.eventTapManager?.startListening()
+            } else {
+                self?.eventTapManager?.stopListening()
             }
         }
     }

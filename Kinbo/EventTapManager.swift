@@ -25,6 +25,9 @@ class EventTapManager {
     }
     
     func startListening() {
+        // 先停止现有的监听
+        stopListening()
+        
         // 创建事件监听，同时监听键盘和鼠标事件
         let keyboardEvents: CGEventMask = (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue) | (1 << CGEventType.flagsChanged.rawValue)
         let mouseEvents: CGEventMask = (1 << CGEventType.leftMouseDown.rawValue) | (1 << CGEventType.leftMouseUp.rawValue) |
@@ -58,12 +61,16 @@ class EventTapManager {
         }
         
         CGEvent.tapEnable(tap: eventTap, enable: true)
+        print("Event tap started successfully")
     }
     
     func stopListening() {
+        print("Stopping event tap")
+        
         if let eventTap = eventTap {
             CGEvent.tapEnable(tap: eventTap, enable: false)
             CFMachPortInvalidate(eventTap)
+            print("Event tap invalidated")
         }
         
         if let runLoopSource = runLoopSource {
@@ -72,10 +79,12 @@ class EventTapManager {
                 runLoopSource,
                 .commonModes
             )
+            print("Run loop source removed")
         }
         
         eventTap = nil
         runLoopSource = nil
+        print("Event tap stopped completely")
     }
     
     func restartListening() {
