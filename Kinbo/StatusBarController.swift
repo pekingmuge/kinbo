@@ -131,7 +131,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
         let mouseMenu = NSMenu(title: NSLocalizedString("menu_mouse_profiles", comment: "Mouses"))
         let mouseItems = [
             (title: "G502x Wireless", type: "g502x"),
-            (title: "Mono", type: "normal"),
+            (title: "Click", type: "normal"),
         ]
         
         let currentMouseProfile = soundEngine.getCurrentMouseProfile()
