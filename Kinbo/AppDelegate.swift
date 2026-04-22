@@ -19,8 +19,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private let settingsStorage = SettingsStorage()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        LaunchAtLogin.shared.enableIfNeeded()
-
         soundEngine = SoundEngine()
 
         eventTapManager = EventTapManager(
@@ -79,7 +77,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func checkEventTapPermission() -> Bool {
         // 使用CGPreflightListenEventAccess()来检查权限，这是更准确的方法
-        let isGranted = CGPreflightListenEventAccess()
+        _ = CGPreflightListenEventAccess()
         
         // 同时尝试使用CGEvent.tapCreate()来检查权限
         let keyboardEvents: CGEventMask = (1 << CGEventType.keyDown.rawValue)

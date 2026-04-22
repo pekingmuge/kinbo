@@ -35,11 +35,4 @@ class LaunchAtLogin {
             SMLoginItemSetEnabled(bundleIdentifier as CFString, enabled)
         }
     }
-    
-    func enableIfNeeded() {
-        if UserDefaults.standard.object(forKey: launchAtLoginKey) == nil {
-            UserDefaults.standard.set(true, forKey: launchAtLoginKey)
-            setEnabled(true)
-        }
-    }
 }

@@ -14,7 +14,7 @@
 2. 使用 Quartz Event Tap（CGEventTapCreate）监听全局键盘
 3. 使用 AVAudioEngine 实现低延迟音频播放
 4. App 以 Menu Bar 形式运行（NSStatusBar），无 Dock 图标
-5. 请求并处理 macOS 辅助功能权限（Accessibility）
+5. 请求并处理 macOS 输入监控权限（Input Monitoring）
 
 【三、声音系统设计（重点）】
 实现一个 SoundEngine，支持以下结构：
@@ -72,7 +72,7 @@
 
 【七、权限处理】
 
-1. 检测辅助功能权限（AXIsProcessTrustedWithOptions）
+1. 检测输入监控权限（CGPreflightListenEventAccess）
 2. 如果未授权，引导用户前往系统设置开启
 3. 提供清晰提示 UI
 
