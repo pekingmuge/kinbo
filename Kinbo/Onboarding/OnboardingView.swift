@@ -15,14 +15,21 @@ struct OnboardingView: View {
     
     private let totalPages = 3
     
+    @State private var hasInputMonitoringPermission = false
+    
     private var buttonText: String {
         if currentPage == totalPages - 1 {
             return "Finish"
         } else if currentPage == 1 {
-            return "Open System Settings"
+            return hasInputMonitoringPermission ? "Continue" : "Open System Settings"
         } else {
             return "Next"
         }
+    }
+    
+    private func checkInputMonitoringPermission() {
+        let options: [String: Any] = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
+        hasInputMonitoringPermission = AXIsProcessTrustedWithOptions(options as CFDictionary)
     }
     
     private func openSystemSettings() {
@@ -30,6 +37,8 @@ struct OnboardingView: View {
             NSWorkspace.shared.open(url)
         }
     }
+    
+    @State private var permissionCheckTimer: Timer? = nil
     
     var body: some View {
         VStack(spacing: 0) {
@@ -91,7 +100,16 @@ struct OnboardingView: View {
                             appDelegate.checkInputMonitoringPermission()
                         }
                     } else if currentPage == 1 {
-                        openSystemSettings()
+                        if hasInputMonitoringPermission {
+                            // 已授权，继续到下一页
+                            isGoingBack = false
+                            withAnimation(.easeInOut(duration: 0.3)) {
+                                currentPage += 1
+                            }
+                        } else {
+                            // 未授权，打开系统设置
+                            openSystemSettings()
+                        }
                     } else {
                         // 先设置方向，再执行动画
                         isGoingBack = false
@@ -110,6 +128,18 @@ struct OnboardingView: View {
             .padding(.bottom, 20)
         }
         .frame(width: 480, height: 600)
+        .onChange(of: currentPage) {
+            if $0 == 1 {
+                // 在 page2 时开始检查权限
+                checkInputMonitoringPermission()
+                permissionCheckTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
+                    checkInputMonitoringPermission()
+                }
+            } else {
+                // 离开 page2 时停止检查
+                permissionCheckTimer?.invalidate()
+            }
+        }
     }
 }
 
