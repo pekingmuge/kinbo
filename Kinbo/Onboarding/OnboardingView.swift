@@ -32,12 +32,12 @@ struct OnboardingView: View {
     }
     
     private func checkInputMonitoringPermission() {
-        let options: [String: Any] = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
-        hasInputMonitoringPermission = AXIsProcessTrustedWithOptions(options as CFDictionary)
+        hasInputMonitoringPermission = CGPreflightListenEventAccess()
     }
     
     private func openSystemSettings() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+        // 直接打开系统设置的隐私与安全页面
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
             NSWorkspace.shared.open(url)
         }
     }
@@ -88,8 +88,6 @@ struct OnboardingView: View {
                     }
                     .foregroundStyle(.secondary)
                     .buttonStyle(PlainButtonStyle())
-//                    .buttonStyle(.bordered)
-//                    .cornerRadius(8)
                 }
                 
                 Spacer()

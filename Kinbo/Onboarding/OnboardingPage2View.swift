@@ -29,8 +29,7 @@ struct OnboardingPage2View: View {
     }
     
     private func checkInputMonitoringPermission() {
-        let options: [String: Any] = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
-        hasInputMonitoringPermission = AXIsProcessTrustedWithOptions(options as CFDictionary)
+        hasInputMonitoringPermission = CGPreflightListenEventAccess()
     }
     
     var body: some View {
