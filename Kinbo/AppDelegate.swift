@@ -12,11 +12,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     private var eventTapManager: EventTapManager?
     private var soundEngine: SoundEngine?
-    private var statusBarController: StatusBarController?
+    public var statusBarController: StatusBarController?
     private var permissionCheckTimer: Timer?
-    private var hasPromptedForPermission = false
     private var permissionWasGranted = false
     private var onboardingWindowController: OnboardingWindowController?
+    private let settingsStorage = SettingsStorage()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         LaunchAtLogin.shared.enableIfNeeded()
@@ -41,7 +41,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     private func checkOnboardingStatus() {
-        let hasCompletedOnboarding = UserDefaults.standard.bool(forKey: "hasCompletedOnboarding")
+        let hasCompletedOnboarding = settingsStorage.loadHasCompletedOnboarding()
         
         if !hasCompletedOnboarding {
             // Show onboarding
@@ -61,12 +61,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             _ = eventTapManager?.startListening()
         } else {
             // 尝试启动监听，这会触发系统的权限请求对话框
-            let started = eventTapManager?.startListening() ?? false
-            
-            if !started && !hasPromptedForPermission {
-                hasPromptedForPermission = true
-                requestInputMonitoringPermission()
-            }
+            _ = eventTapManager?.startListening()
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             [weak self] in
@@ -90,55 +85,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             return true
         }
         return false
-    }
-
-    private func requestInputMonitoringPermission() {
-        let isGranted = checkEventTapPermission()
-
-        if !isGranted {
-            showEnableInputMonitoringAlert()
-        }
-    }
-
-    private func showEnableInputMonitoringAlert() {
-        let alert = NSAlert()
-        alert.messageText = NSLocalizedString("permission_title", comment: "")
-        alert.informativeText = NSLocalizedString("permission_message", comment: "")
-        alert.alertStyle = .warning
-        alert.addButton(withTitle: NSLocalizedString("permission_button_settings", comment: ""))
-        alert.addButton(withTitle: NSLocalizedString("permission_button_cancel", comment: ""))
-
-        let response = alert.runModal()
-        if response == .alertFirstButtonReturn {
-            openInputMonitoringSettings()
-        }
-    }
-
-    private func openInputMonitoringSettings() {
-        // 使用 AppleScript 打开输入监控设置
-        let appleScript = """
-        tell application "System Preferences"
-            set current pane to pane "com.apple.preference.security"
-            delay 0.5
-            tell window "Security & Privacy"
-                click button "Privacy" of toolbar 1
-                delay 0.5
-                select row 9 of table 1 of scroll area 1 of group 1
-            end tell
-            activate
-        end tell
-        """
-        
-        let script = NSAppleScript(source: appleScript)
-        var error: NSDictionary?
-        script?.executeAndReturnError(&error)
-        
-        if error != nil {
-            // 如果 AppleScript 失败，使用备用 URL 方法
-            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security") {
-                NSWorkspace.shared.open(url)
-            }
-        }
     }
 
     private func startPermissionCheckTimer() {

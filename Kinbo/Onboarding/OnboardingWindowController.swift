@@ -21,7 +21,16 @@ class OnboardingWindowController: NSWindowController, NSWindowDelegate {
     }
     
     private func setupWindow() {
-        let onboardingView = OnboardingView()
+        let onboardingView = OnboardingView {
+            // 关闭窗口
+            self.window?.close()
+            
+            // 展开状态栏菜单
+            if let appDelegate = NSApplication.shared.delegate as? AppDelegate,
+               let statusBarController = appDelegate.statusBarController {
+                statusBarController.popUpMenu()
+            }
+        }
         let hostingController = NSHostingController(rootView: onboardingView)
         
         let window = NSWindow(

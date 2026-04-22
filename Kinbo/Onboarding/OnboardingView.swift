@@ -13,6 +13,10 @@ struct OnboardingView: View {
     @State private var isPresented = true
     @State private var isGoingBack = false
     
+    var onComplete: (() -> Void)? = nil
+    
+    private let settingsStorage = SettingsStorage()
+    
     private let totalPages = 3
     
     @State private var hasInputMonitoringPermission = false
@@ -94,11 +98,14 @@ struct OnboardingView: View {
                     if currentPage == totalPages - 1 {
                         // Finish
                         isPresented = false
-                        UserDefaults.standard.set(true, forKey: "hasCompletedOnboarding")
+                        settingsStorage.saveHasCompletedOnboarding(true)
                         
                         if let appDelegate = NSApplication.shared.delegate as? AppDelegate {
                             appDelegate.checkInputMonitoringPermission()
                         }
+                        
+                        // 调用完成回调
+                        onComplete?()
                     } else if currentPage == 1 {
                         if hasInputMonitoringPermission {
                             // 已授权，继续到下一页

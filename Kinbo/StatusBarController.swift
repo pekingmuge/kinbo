@@ -474,6 +474,13 @@ class StatusBarController: NSObject, NSMenuDelegate {
         NSApplication.shared.terminate(nil)
     }
     
+    // 展开状态栏菜单
+    func popUpMenu() {
+        if let button = statusItem.button {
+            button.performClick(nil)
+        }
+    }
+    
     private var previewTimer: Timer?
     private var currentPreviewProfile: SoundProfileType?
     private var currentPreviewMouseProfile: String?

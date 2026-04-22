@@ -18,6 +18,7 @@ class SettingsStorage {
     private let mouseProfileKey = "mouseProfile"
     private let launchAtLoginKey = "launchAtLogin"
     private let dynamicVolumeBalancingKey = "dynamicVolumeBalancing"
+    private let hasCompletedOnboardingKey = "hasCompletedOnboarding"
     
     // 基准音量键名
     private let baseSystemVolumeKey = "baseSystemVolume"
@@ -47,6 +48,14 @@ class SettingsStorage {
     
     func saveMouseProfile(_ profile: String) {
         defaults.set(profile, forKey: mouseProfileKey)
+    }
+    
+    func saveHasCompletedOnboarding(_ completed: Bool) {
+        defaults.set(completed, forKey: hasCompletedOnboardingKey)
+    }
+    
+    func loadHasCompletedOnboarding() -> Bool {
+        return defaults.bool(forKey: hasCompletedOnboardingKey)
     }
     
     // 保存基准音量
