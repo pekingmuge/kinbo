@@ -1,6 +1,6 @@
 /* Permission Alert */
-"permission_title" = "Permissão de acessibilidade necessária";
-"permission_message" = "O Kinbo precisa de permissão de acessibilidade para ouvir a entrada do teclado. Por favor, ative-a nas Configurações do Sistema.";
+"permission_title" = "Permissão de monitoramento de entrada necessária";
+"permission_message" = "O Kinbo precisa de permissão de monitoramento de entrada para ouvir a entrada do teclado e do mouse. Por favor, ative-a nas Configurações do Sistema.";
 "permission_button_settings" = "Ir para Configurações";
 "permission_button_cancel" = "Cancelar";
 

@@ -1,6 +1,6 @@
 /* Permission Alert */
-"permission_title" = "Erişilebilirlik İzni Gerekiyor";
-"permission_message" = "Kinbo, klavye girişini dinlemek için erişilebilirlik izni gerektirir. Lütfen Sistem Ayarları'nda etkinleştirin.";
+"permission_title" = "Giriş İzleme İzni Gerekiyor";
+"permission_message" = "Kinbo, klavye ve fare girişini dinlemek için giriş izleme izni gerektirir. Lütfen Sistem Ayarları'nda etkinleştirin.";
 "permission_button_settings" = "Ayarlara Git";
 "permission_button_cancel" = "İptal";
 

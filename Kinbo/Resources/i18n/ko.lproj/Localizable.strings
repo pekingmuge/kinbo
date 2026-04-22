@@ -1,6 +1,6 @@
 /* Permission Alert */
-"permission_title" = "접근성 권한이 필요합니다";
-"permission_message" = "Kinbo가 키보드 입력을 듣기 위해 접근성 권한이 필요합니다. 시스템 설정에서 활성화해 주세요.";
+"permission_title" = "입력 모니터링 권한이 필요합니다";
+"permission_message" = "Kinbo가 키보드와 마우스 입력을 모니터링하기 위해 입력 모니터링 권한이 필요합니다. 시스템 설정에서 활성화해 주세요.";
 "permission_button_settings" = "설정으로 이동";
 "permission_button_cancel" = "취소";
 

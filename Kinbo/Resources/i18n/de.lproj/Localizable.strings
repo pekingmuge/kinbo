@@ -1,6 +1,6 @@
 /* Permission Alert */
-"permission_title" = "Zugriffsrechte erforderlich";
-"permission_message" = "Kinbo benötigt Zugriffsrechte, um Tastatureingaben zu überwachen. Bitte aktivieren Sie diese in den Systemeinstellungen.";
+"permission_title" = "Eingabeüberwachungsberechtigung erforderlich";
+"permission_message" = "Kinbo benötigt Eingabeüberwachungsberechtigung, um Tastatur- und Mauseingaben zu überwachen. Bitte aktivieren Sie diese in den Systemeinstellungen.";
 "permission_button_settings" = "Zu den Einstellungen gehen";
 "permission_button_cancel" = "Abbrechen";
 

@@ -10,14 +10,14 @@ import Carbon
 
 class EventTapManager {
     
-    typealias KeyEventCallback = (CGKeyCode, Bool) -> Void // Bool 表示是否为 keyDown 事件
-    typealias MouseEventCallback = (CGMouseButton, Bool) -> Void // Bool 表示是否为 mouseDown 事件
+    typealias KeyEventCallback = (CGKeyCode, Bool) -> Void
+    typealias MouseEventCallback = (CGMouseButton, Bool) -> Void
     
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
     private let keyCallback: KeyEventCallback
     private let mouseCallback: MouseEventCallback
-    private var previousFlags: CGEventFlags = [] // 用于跟踪之前的 flags 状态
+    private var previousFlags: CGEventFlags = []
     private var isListening = false
     
     init(keyCallback: @escaping KeyEventCallback, mouseCallback: @escaping MouseEventCallback) {
@@ -25,11 +25,11 @@ class EventTapManager {
         self.mouseCallback = mouseCallback
     }
     
-    func startListening() {
-        // 先停止现有的监听
-        stopListening()
+    func startListening() -> Bool {
+        guard !isListening else {
+            return true
+        }
         
-        // 创建事件监听，同时监听键盘和鼠标事件
         let keyboardEvents: CGEventMask = (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue) | (1 << CGEventType.flagsChanged.rawValue)
         let mouseEvents: CGEventMask = (1 << CGEventType.leftMouseDown.rawValue) | (1 << CGEventType.leftMouseUp.rawValue) |
                                         (1 << CGEventType.rightMouseDown.rawValue) | (1 << CGEventType.rightMouseUp.rawValue) |
@@ -46,8 +46,7 @@ class EventTapManager {
         )
         
         guard let eventTap = eventTap else {
-            print("Failed to create event tap")
-            return
+            return false
         }
         
         self.eventTap = eventTap
@@ -63,10 +62,13 @@ class EventTapManager {
         
         CGEvent.tapEnable(tap: eventTap, enable: true)
         isListening = true
+        return true
     }
     
     func stopListening() {
-        print("Stopping event tap")
+        guard isListening else {
+            return
+        }
         
         if let eventTap = eventTap {
             CGEvent.tapEnable(tap: eventTap, enable: false)
@@ -86,9 +88,9 @@ class EventTapManager {
         isListening = false
     }
     
-    func restartListening() {
+    func restartListening() -> Bool {
         stopListening()
-        startListening()
+        return startListening()
     }
     
     private static let eventTapCallback: CGEventTapCallBack = { 
@@ -101,7 +103,6 @@ class EventTapManager {
             .fromOpaque(userInfo!)
             .takeUnretainedValue()
         
-        // 处理鼠标事件
         if type == .leftMouseDown || type == .leftMouseUp || 
            type == .rightMouseDown || type == .rightMouseUp ||
            type == .otherMouseDown || type == .otherMouseUp {
@@ -123,35 +124,27 @@ class EventTapManager {
             return Unmanaged.passRetained(event)
         }
         
-        // 处理键盘事件
         guard type == .keyDown || type == .keyUp || type == .flagsChanged else {
             return Unmanaged.passRetained(event)
         }
         
-        // 检查是否是按键重复事件
         if type == .keyDown {
             let isRepeat = event.getIntegerValueField(.keyboardEventAutorepeat) != 0
             if isRepeat {
-                // 按键重复，不触发声音
                 return Unmanaged.passRetained(event)
             }
         }
         
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
         
-        // 对于 flagsChanged 事件，需要判断是按下还是释放
-        // 通过比较当前和之前的 flags 状态来确定
         if type == .flagsChanged {
             let currentFlags = event.flags
             
-            // 检查是否是控制键（cmd、shift、option、control）
             let isCommandKey = currentFlags.contains(.maskCommand) != manager.previousFlags.contains(.maskCommand)
             let isShiftKey = currentFlags.contains(.maskShift) != manager.previousFlags.contains(.maskShift)
             let isOptionKey = currentFlags.contains(.maskAlternate) != manager.previousFlags.contains(.maskAlternate)
             let isControlKey = currentFlags.contains(.maskControl) != manager.previousFlags.contains(.maskControl)
             
-            // 处理常规控制键
-            // 对于每个控制键，单独判断其状态变化
             if isCommandKey {
                 let isKeyDown = currentFlags.contains(.maskCommand)
                 manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
@@ -172,10 +165,8 @@ class EventTapManager {
                 manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
             }
                         
-            // 更新之前的 flags 状态
             manager.previousFlags = currentFlags
         } else {
-            // 对于 keyDown 和 keyUp 事件，直接传递
             manager.keyCallback(CGKeyCode(keyCode), type == .keyDown)
         }
         

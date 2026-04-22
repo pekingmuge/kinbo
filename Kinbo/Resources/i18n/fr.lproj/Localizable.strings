@@ -1,6 +1,6 @@
 /* Permission Alert */
-"permission_title" = "Permission d'accessibilité requise";
-"permission_message" = "Kinbo a besoin de permission d'accessibilité pour écouter les entrées du clavier. Veuillez l'activer dans les Préférences Système.";
+"permission_title" = "Permission de surveillance des entrées requise";
+"permission_message" = "Kinbo a besoin de permission de surveillance des entrées pour écouter les entrées du clavier et de la souris. Veuillez l'activer dans les Préférences Système.";
 "permission_button_settings" = "Aller aux paramètres";
 "permission_button_cancel" = "Annuler";
 

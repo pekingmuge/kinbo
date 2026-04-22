@@ -1,6 +1,6 @@
 /* Permission Alert */
-"permission_title" = "Permesso di accessibilità richiesto";
-"permission_message" = "Kinbo ha bisogno del permesso di accessibilità per ascoltare l'input della tastiera. Si prega di attivarlo nelle Impostazioni di Sistema.";
+"permission_title" = "Permesso di monitoraggio input richiesto";
+"permission_message" = "Kinbo ha bisogno del permesso di monitoraggio input per ascoltare l'input della tastiera e del mouse. Si prega di attivarlo nelle Impostazioni di Sistema.";
 "permission_button_settings" = "Vai alle impostazioni";
 "permission_button_cancel" = "Annulla";
 

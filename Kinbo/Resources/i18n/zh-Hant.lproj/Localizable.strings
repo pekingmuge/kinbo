@@ -1,6 +1,6 @@
 /* Permission Alert */
-"permission_title" = "需要辅助功能权限";
-"permission_message" = "Kinbo 需要辅助功能权限才能监听键盘输入。请在系统设置中启用它。";
+"permission_title" = "需要输入监控权限";
+"permission_message" = "Kinbo 需要输入监控权限才能监听键盘和滑鼠输入。请在系统设置中启用它。";
 "permission_button_settings" = "前往设置";
 "permission_button_cancel" = "取消";
 

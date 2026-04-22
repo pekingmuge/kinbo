@@ -16,6 +16,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var permissionCheckTimer: Timer?
     private var hasPromptedForPermission = false
     private var permissionWasGranted = false
+    private var onboardingWindowController: OnboardingWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         LaunchAtLogin.shared.enableIfNeeded()
@@ -36,42 +37,70 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             eventTapManager: eventTapManager!
         )
 
-        checkAccessibilityPermission()
+        checkOnboardingStatus()
+    }
+    
+    private func checkOnboardingStatus() {
+        let hasCompletedOnboarding = UserDefaults.standard.bool(forKey: "hasCompletedOnboarding")
+        
+        if !hasCompletedOnboarding {
+            // Show onboarding
+            onboardingWindowController = OnboardingWindowController()
+            onboardingWindowController?.show()
+        } else {
+            // Skip onboarding, check permission immediately
+            checkInputMonitoringPermission()
+        }
     }
 
-    private func checkAccessibilityPermission() {
-        let options: [String: Any] = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
-        let isTrusted = AXIsProcessTrustedWithOptions(options as CFDictionary)
+    public func checkInputMonitoringPermission() {
+        let isGranted = checkEventTapPermission()
+        permissionWasGranted = isGranted
 
-        permissionWasGranted = isTrusted
-
-        if isTrusted {
-            eventTapManager?.startListening()
+        if isGranted {
+            _ = eventTapManager?.startListening()
         } else {
-            // 先尝试创建eventTap，这样系统会将应用添加到辅助功能设置列表中
-            eventTapManager?.startListening()
+            // 尝试启动监听，这会触发系统的权限请求对话框
+            let started = eventTapManager?.startListening() ?? false
             
-            if !hasPromptedForPermission {
+            if !started && !hasPromptedForPermission {
                 hasPromptedForPermission = true
-                requestAccessibilityPermission()
+                requestInputMonitoringPermission()
             }
         }
-        // 延迟启动定时器，给用户一些时间来响应权限请求
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            [weak self] in
             self?.startPermissionCheckTimer()
         }
     }
 
-    private func requestAccessibilityPermission() {
-        let systemPromptOptions: [String: Any] = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
-        let isTrustedAfterSystemPrompt = AXIsProcessTrustedWithOptions(systemPromptOptions as CFDictionary)
+    private func checkEventTapPermission() -> Bool {
+        let keyboardEvents: CGEventMask = (1 << CGEventType.keyDown.rawValue)
+        let eventTap = CGEvent.tapCreate(
+            tap: .cgSessionEventTap,
+            place: .headInsertEventTap,
+            options: .defaultTap,
+            eventsOfInterest: keyboardEvents,
+            callback: { _, _, _, _ in Unmanaged.passRetained(CGEvent(source: nil)!) },
+            userInfo: nil
+        )
+        
+        if let eventTap = eventTap {
+            CFMachPortInvalidate(eventTap)
+            return true
+        }
+        return false
+    }
 
-        if !isTrustedAfterSystemPrompt {
-            showEnableAccessibilityAlert()
+    private func requestInputMonitoringPermission() {
+        let isGranted = checkEventTapPermission()
+
+        if !isGranted {
+            showEnableInputMonitoringAlert()
         }
     }
 
-    private func showEnableAccessibilityAlert() {
+    private func showEnableInputMonitoringAlert() {
         let alert = NSAlert()
         alert.messageText = NSLocalizedString("permission_title", comment: "")
         alert.informativeText = NSLocalizedString("permission_message", comment: "")
@@ -81,13 +110,34 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         let response = alert.runModal()
         if response == .alertFirstButtonReturn {
-            openAccessibilitySettings()
+            openInputMonitoringSettings()
         }
     }
 
-    private func openAccessibilitySettings() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-            NSWorkspace.shared.open(url)
+    private func openInputMonitoringSettings() {
+        // 使用 AppleScript 打开输入监控设置
+        let appleScript = """
+        tell application "System Preferences"
+            set current pane to pane "com.apple.preference.security"
+            delay 0.5
+            tell window "Security & Privacy"
+                click button "Privacy" of toolbar 1
+                delay 0.5
+                select row 9 of table 1 of scroll area 1 of group 1
+            end tell
+            activate
+        end tell
+        """
+        
+        let script = NSAppleScript(source: appleScript)
+        var error: NSDictionary?
+        script?.executeAndReturnError(&error)
+        
+        if error != nil {
+            // 如果 AppleScript 失败，使用备用 URL 方法
+            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security") {
+                NSWorkspace.shared.open(url)
+            }
         }
     }
 
@@ -98,15 +148,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             repeats: true
         ) { [weak self] _ in
             guard let self = self else { return }
-            let options: [String: Any] = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
-            let isTrusted = AXIsProcessTrustedWithOptions(options as CFDictionary)
+            let isGranted = self.checkEventTapPermission()
             
-            // 只在权限状态发生变化时才调用start/stop
-            if isTrusted != self.permissionWasGranted {
-                self.permissionWasGranted = isTrusted
-                if isTrusted {
-                    // 权限授予时，先停止再重新开始，确保eventTap能正确创建
-                    self.eventTapManager?.restartListening()
+            if isGranted != self.permissionWasGranted {
+                self.permissionWasGranted = isGranted
+                if isGranted {
+                    _ = self.eventTapManager?.restartListening()
                 } else {
                     self.eventTapManager?.stopListening()
                 }

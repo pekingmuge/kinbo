@@ -14,7 +14,6 @@
 		5AFEC58C2F8F272300368EE7 /* Exceptions for "Kinbo" folder in "Kinbo" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Assets.xcassets,
 				Resources/README.md,
 			);
 			target = 5AFEC2272F8F1ED800368EE7 /* Kinbo */;

@@ -1,6 +1,6 @@
 /* Permission Alert */
-"permission_title" = "アクセシビリティの権限が必要です";
-"permission_message" = "Kinbo はキーボード入力をリッスンするためにアクセシビリティの権限が必要です。システム設定で有効にしてください。";
+"permission_title" = "入力監視の権限が必要です";
+"permission_message" = "Kinbo はキーボードとマウスの入力を監視するために入力監視の権限が必要です。システム設定で有効にしてください。";
 "permission_button_settings" = "設定に移動";
 "permission_button_cancel" = "キャンセル";
 

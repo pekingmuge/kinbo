@@ -1,6 +1,6 @@
 /* Permission Alert */
-"permission_title" = "Accessibility Permission Required";
-"permission_message" = "Kinbo needs accessibility permission to listen to keyboard input. Please enable it in System Settings.";
+"permission_title" = "Input Monitoring Permission Required";
+"permission_message" = "Kinbo needs input monitoring permission to listen to keyboard and mouse input. Please enable it in System Settings.";
 "permission_button_settings" = "Go to Settings";
 "permission_button_cancel" = "Cancel";
 
