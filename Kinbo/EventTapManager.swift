@@ -30,39 +30,95 @@ class EventTapManager {
             return true
         }
         
-        let keyboardEvents: CGEventMask = (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue) | (1 << CGEventType.flagsChanged.rawValue)
+        // 监听键盘和鼠标事件
+        let keyboardEvents: CGEventMask = (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue)
         let mouseEvents: CGEventMask = (1 << CGEventType.leftMouseDown.rawValue) | (1 << CGEventType.leftMouseUp.rawValue) |
                                         (1 << CGEventType.rightMouseDown.rawValue) | (1 << CGEventType.rightMouseUp.rawValue) |
                                         (1 << CGEventType.otherMouseDown.rawValue) | (1 << CGEventType.otherMouseUp.rawValue)
         let eventsOfInterest = keyboardEvents | mouseEvents
         
-        let eventTap = CGEvent.tapCreate(
-            tap: .cgSessionEventTap,
-            place: .headInsertEventTap,
-            options: .defaultTap,
-            eventsOfInterest: eventsOfInterest,
-            callback: EventTapManager.eventTapCallback,
-            userInfo: Unmanaged.passUnretained(self).toOpaque()
-        )
+        // 确保在主线程上创建事件点击
+        var eventTap: CFMachPort? = nil
+        var runLoopSource: CFRunLoopSource? = nil
+        
+        if Thread.isMainThread {
+            eventTap = createEventTap(eventsOfInterest: eventsOfInterest)
+            if let eventTap = eventTap {
+                runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, eventTap, 0)
+                if let runLoopSource = runLoopSource {
+                    CFRunLoopAddSource(
+                        CFRunLoopGetCurrent(),
+                        runLoopSource,
+                        .commonModes
+                    )
+                    CGEvent.tapEnable(tap: eventTap, enable: true)
+                }
+            }
+        } else {
+            // 如果不在主线程，切换到主线程创建
+            DispatchQueue.main.sync {
+                eventTap = self.createEventTap(eventsOfInterest: eventsOfInterest)
+                if let eventTap = eventTap {
+                    runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, eventTap, 0)
+                    if let runLoopSource = runLoopSource {
+                        CFRunLoopAddSource(
+                            CFRunLoopGetCurrent(),
+                            runLoopSource,
+                            .commonModes
+                        )
+                        CGEvent.tapEnable(tap: eventTap, enable: true)
+                    }
+                }
+            }
+        }
         
         guard let eventTap = eventTap else {
             return false
         }
         
         self.eventTap = eventTap
-        self.runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, eventTap, 0)
+        self.runLoopSource = runLoopSource
+        isListening = true
+        return true
+    }
+    
+    private func createEventTap(eventsOfInterest: CGEventMask) -> CFMachPort? {
+        // 尝试使用不同的事件点击配置
+        // 首先尝试使用.cgSessionEventTap和.kCGEventTapOptionListenOnly选项
+        var eventTap = CGEvent.tapCreate(
+            tap: .cgSessionEventTap,
+            place: .headInsertEventTap,
+            options: .listenOnly,
+            eventsOfInterest: eventsOfInterest,
+            callback: EventTapManager.eventTapCallback,
+            userInfo: Unmanaged.passUnretained(self).toOpaque()
+        )
         
-        if let runLoopSource = runLoopSource {
-            CFRunLoopAddSource(
-                CFRunLoopGetCurrent(),
-                runLoopSource,
-                .commonModes
+        if eventTap == nil {
+            // 如果.cgSessionEventTap失败，尝试使用.cgAnnotatedSessionEventTap
+            eventTap = CGEvent.tapCreate(
+                tap: .cgAnnotatedSessionEventTap,
+                place: .headInsertEventTap,
+                options: .listenOnly,
+                eventsOfInterest: eventsOfInterest,
+                callback: EventTapManager.eventTapCallback,
+                userInfo: Unmanaged.passUnretained(self).toOpaque()
             )
         }
         
-        CGEvent.tapEnable(tap: eventTap, enable: true)
-        isListening = true
-        return true
+        if eventTap == nil {
+            // 最后尝试使用.defaultTap选项
+            eventTap = CGEvent.tapCreate(
+                tap: .cgSessionEventTap,
+                place: .headInsertEventTap,
+                options: .defaultTap,
+                eventsOfInterest: eventsOfInterest,
+                callback: EventTapManager.eventTapCallback,
+                userInfo: Unmanaged.passUnretained(self).toOpaque()
+            )
+        }
+        
+        return eventTap
     }
     
     func stopListening() {
@@ -99,10 +155,13 @@ class EventTapManager {
          event: CGEvent, 
          userInfo: UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>? in
         
+        guard let userInfo = userInfo else { return Unmanaged.passRetained(event) }
+        
         let manager = Unmanaged<EventTapManager>
-            .fromOpaque(userInfo!)
+            .fromOpaque(userInfo)
             .takeUnretainedValue()
         
+        // 处理鼠标事件
         if type == .leftMouseDown || type == .leftMouseUp || 
            type == .rightMouseDown || type == .rightMouseUp ||
            type == .otherMouseDown || type == .otherMouseUp {
@@ -124,6 +183,7 @@ class EventTapManager {
             return Unmanaged.passRetained(event)
         }
         
+        // 处理键盘事件
         guard type == .keyDown || type == .keyUp || type == .flagsChanged else {
             return Unmanaged.passRetained(event)
         }

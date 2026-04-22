@@ -168,7 +168,9 @@ class SoundEngine {
     }
     
     func playKeySound(for keyCode: CGKeyCode, isKeyDown: Bool) {
-        guard keyVolume > 0 else { return }
+        guard keyVolume > 0 else { 
+            return 
+        }
         let layers = currentProfile.getLayers(for: keyCode)
         
         if isKeyDown {

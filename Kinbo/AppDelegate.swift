@@ -57,11 +57,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let isGranted = checkEventTapPermission()
         permissionWasGranted = isGranted
 
-        if isGranted {
-            _ = eventTapManager?.startListening()
-        } else {
-            // 尝试启动监听，这会触发系统的权限请求对话框
-            _ = eventTapManager?.startListening()
+        // 确保在主线程上调用事件点击相关方法
+        DispatchQueue.main.async {
+            if isGranted {
+                _ = self.eventTapManager?.startListening()
+            } else {
+                // 尝试启动监听，这会触发系统的权限请求对话框
+                _ = self.eventTapManager?.startListening()
+                
+                // 打开系统设置的输入监控页面
+                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
+                    NSWorkspace.shared.open(url)
+                }
+            }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             [weak self] in
@@ -70,11 +78,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func checkEventTapPermission() -> Bool {
+        // 使用CGPreflightListenEventAccess()来检查权限，这是更准确的方法
+        let isGranted = CGPreflightListenEventAccess()
+        
+        // 同时尝试使用CGEvent.tapCreate()来检查权限
         let keyboardEvents: CGEventMask = (1 << CGEventType.keyDown.rawValue)
         let eventTap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
-            options: .defaultTap,
+            options: .listenOnly,
             eventsOfInterest: keyboardEvents,
             callback: { _, _, _, _ in Unmanaged.passRetained(CGEvent(source: nil)!) },
             userInfo: nil
@@ -83,8 +95,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         if let eventTap = eventTap {
             CFMachPortInvalidate(eventTap)
             return true
+        } else {
+            return false
         }
-        return false
     }
 
     private func startPermissionCheckTimer() {
@@ -98,10 +111,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             
             if isGranted != self.permissionWasGranted {
                 self.permissionWasGranted = isGranted
-                if isGranted {
-                    _ = self.eventTapManager?.restartListening()
-                } else {
-                    self.eventTapManager?.stopListening()
+                // 确保在主线程上调用事件点击相关方法
+                DispatchQueue.main.async {
+                    if isGranted {
+                        _ = self.eventTapManager?.restartListening()
+                    } else {
+                        self.eventTapManager?.stopListening()
+                    }
                 }
             }
         }

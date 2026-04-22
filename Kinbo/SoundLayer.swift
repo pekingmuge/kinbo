@@ -75,23 +75,6 @@ struct SoundLayer {
     }
     
     private static func loadSample(named fileName: String) -> AVAudioPCMBuffer? {
-        // 尝试从 Bundle 加载文件，支持不同扩展名
-        if let url = Bundle.main.url(forResource: fileName, withExtension: nil) {
-            do {
-                let audioFile = try AVAudioFile(forReading: url)
-                let format = audioFile.processingFormat
-                let frameCount = UInt32(audioFile.length)
-                guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else {
-                    return nil
-                }
-                try audioFile.read(into: buffer)
-                return buffer
-            } catch {
-                print("Failed to load sample: \(error)")
-                return nil
-            }
-        }
-        
         // 尝试分解路径，分别指定目录和文件名
         let components = fileName.components(separatedBy: "/")
         if components.count > 1 {
@@ -107,14 +90,34 @@ struct SoundLayer {
                         let format = audioFile.processingFormat
                         let frameCount = UInt32(audioFile.length)
                         guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else {
+                            print("Failed to create buffer")
                             continue
                         }
                         try audioFile.read(into: buffer)
                         return buffer
                     } catch {
+                        print("Failed to load sample: \(error)")
                         continue
                     }
                 }
+            }
+        }
+        
+        // 尝试从 Bundle 加载文件，支持不同扩展名
+        if let url = Bundle.main.url(forResource: fileName, withExtension: nil) {
+            do {
+                let audioFile = try AVAudioFile(forReading: url)
+                let format = audioFile.processingFormat
+                let frameCount = UInt32(audioFile.length)
+                guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else {
+                    print("Failed to create buffer")
+                    return nil
+                }
+                try audioFile.read(into: buffer)
+                return buffer
+            } catch {
+                print("Failed to load sample: \(error)")
+                return nil
             }
         }
         
@@ -133,11 +136,13 @@ struct SoundLayer {
                     let format = audioFile.processingFormat
                     let frameCount = UInt32(audioFile.length)
                     guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount) else {
+                        print("Failed to create buffer")
                         continue
                     }
                     try audioFile.read(into: buffer)
                     return buffer
                 } catch {
+                    print("Failed to load sample: \(error)")
                     continue
                 }
             }
@@ -149,7 +154,8 @@ struct SoundLayer {
     
     func getSample(forKeyCode keyCode: CGKeyCode) -> AVAudioPCMBuffer? {
         guard !samples.isEmpty else { return nil }
-        let index = Int(keyCode) % samples.count
+        // 使用随机索引而不是基于keyCode的索引，确保不会越界
+        let index = Int.random(in: 0..<samples.count)
         return samples[index]
     }
     
