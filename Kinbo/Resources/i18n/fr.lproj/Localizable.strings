@@ -46,3 +46,34 @@
 
 /* Accessibility */
 "accessibility_keyboard" = "Kinbo";
+
+/* Onboarding */
+"onboarding_button_finish" = "Terminé";
+"onboarding_button_continue" = "Continuer";
+"onboarding_button_open_settings" = "Ouvrir les paramètres système";
+"onboarding_button_next" = "Suivant";
+"onboarding_button_back" = "Retour";
+"onboarding_page_indicator" = "%d / %d";
+
+/* Onboarding Page 1 */
+"onboarding_page1_title" = "Kinbo";
+"onboarding_page1_slogan" = "Améliorez votre expérience de frappe avec des sons satisfaisants";
+"onboarding_page1_feature_spatial_audio" = "Audio spatial";
+"onboarding_page1_feature_keyboard" = "Clavier";
+"onboarding_page1_feature_safe" = "Sécurisé";
+
+/* Onboarding Page 2 */
+"onboarding_page2_title" = "Surveillance des entrées";
+"onboarding_page2_description" = "Kinbo fonctionne entièrement sur votre Mac et utilise les frappes uniquement pour les effets sonores.\nCe que vous tapez ne quitte jamais votre appareil.";
+"onboarding_page2_detect_normal_typing" = "Détecter la frappe normale";
+"onboarding_page2_no_passwords" = "Pas de mots de passe";
+"onboarding_page2_authorized" = "Autorisé";
+"onboarding_page2_authorized_description" = "La permission de surveillance des entrées a été activée avec succès. Kinbo peut maintenant écouter les entrées du clavier.";
+"onboarding_page2_step1" = "Cliquez sur \"Ouvrir les paramètres système\" ci-dessous";
+"onboarding_page2_step2" = "Cliquez sur le bouton + en bas à gauche";
+"onboarding_page2_step3" = "Sélectionnez Kinbo dans la liste des applications";
+"onboarding_page2_step4" = "Activez le commutateur à côté de Kinbo";
+
+/* Onboarding Page 3 */
+"onboarding_page3_title" = "Prêt!";
+"onboarding_page3_description" = "Profitez de votre expérience de frappe améliorée! Vous pouvez modifier les profils sonores et ajuster le volume depuis la barre de menus.";

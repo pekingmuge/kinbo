@@ -32,13 +32,13 @@ struct OnboardingPage1View: View {
             
             VStack(spacing: 12) {
                 // Kinbo文字
-                Text("Kinbo")
+                Text(Localized.onboardingPage1Title)
                     .font(.system(size: 32, weight: .bold))
                     .multilineTextAlignment(.center)
-                
+
                 // slogan
-                Text("Enhance your typing experience with satisfying sounds")
-                    .frame(width: 200)
+                Text(Localized.onboardingPage1Slogan)
+                    .frame(width: 280)
                     .font(.system(size: 13))
                     .lineSpacing(5)
                     .multilineTextAlignment(.center)
@@ -46,12 +46,12 @@ struct OnboardingPage1View: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(.secondary)
             }
-            
+
             // 放置3个feature介绍
             HStack(spacing: 80) {
-                feature(systemName: "wave.3.up", feature: "Spatial Audio")
-                feature(systemName: "keyboard", feature: "Keyboard")
-                feature(systemName: "lock.shield", feature: "Safe")
+                feature(systemName: "wave.3.up", feature: Localized.onboardingPage1FeatureSpatialAudio)
+                feature(systemName: "keyboard", feature: Localized.onboardingPage1FeatureKeyboard)
+                feature(systemName: "lock.shield", feature: Localized.onboardingPage1FeatureSafe)
             }
             .padding(.horizontal, 20)
             .foregroundStyle(.secondary)

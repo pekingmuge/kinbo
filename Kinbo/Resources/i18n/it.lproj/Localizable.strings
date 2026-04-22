@@ -46,3 +46,34 @@
 
 /* Accessibility */
 "accessibility_keyboard" = "Kinbo";
+
+/* Onboarding */
+"onboarding_button_finish" = "Fine";
+"onboarding_button_continue" = "Continua";
+"onboarding_button_open_settings" = "Apri Impostazioni di Sistema";
+"onboarding_button_next" = "Avanti";
+"onboarding_button_back" = "Indietro";
+"onboarding_page_indicator" = "%d / %d";
+
+/* Onboarding Page 1 */
+"onboarding_page1_title" = "Kinbo";
+"onboarding_page1_slogan" = "Migliora la tua esperienza di digitazione con suoni soddisfacenti";
+"onboarding_page1_feature_spatial_audio" = "Audio spaziale";
+"onboarding_page1_feature_keyboard" = "Tastiera";
+"onboarding_page1_feature_safe" = "Sicuro";
+
+/* Onboarding Page 2 */
+"onboarding_page2_title" = "Monitoraggio input";
+"onboarding_page2_description" = "Kinbo funziona interamente sul tuo Mac e utilizza le digitazioni solo per effetti sonori.\nCiò che digiti non lascia mai il tuo dispositivo.";
+"onboarding_page2_detect_normal_typing" = "Rileva digitazione normale";
+"onboarding_page2_no_passwords" = "Nessuna password";
+"onboarding_page2_authorized" = "Autorizzato";
+"onboarding_page2_authorized_description" = "Il permesso di monitoraggio input è stato abilitato con successo. Kinbo ora può ascoltare l'input della tastiera.";
+"onboarding_page2_step1" = "Fai clic su \"Apri Impostazioni di Sistema\" qui sotto";
+"onboarding_page2_step2" = "Fai clic sul pulsante + nell'angolo in basso a sinistra";
+"onboarding_page2_step3" = "Seleziona Kinbo dall'elenco delle applicazioni";
+"onboarding_page2_step4" = "Attiva l'interruttore accanto a Kinbo";
+
+/* Onboarding Page 3 */
+"onboarding_page3_title" = "Pronto!";
+"onboarding_page3_description" = "Goditi la tua esperienza di digitazione migliorata! Puoi cambiare i profili sonori e regolare il volume dalla barra dei menu.";

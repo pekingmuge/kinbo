@@ -46,3 +46,34 @@
 
 /* Accessibility */
 "accessibility_keyboard" = "Kinbo";
+
+/* Onboarding */
+"onboarding_button_finish" = "완료";
+"onboarding_button_continue" = "계속";
+"onboarding_button_open_settings" = "시스템 설정 열기";
+"onboarding_button_next" = "다음";
+"onboarding_button_back" = "뒤로";
+"onboarding_page_indicator" = "%d / %d";
+
+/* Onboarding Page 1 */
+"onboarding_page1_title" = "Kinbo";
+"onboarding_page1_slogan" = "만족스러운 소리로 타이핑 경험 향상";
+"onboarding_page1_feature_spatial_audio" = "공간 오디오";
+"onboarding_page1_feature_keyboard" = "키보드";
+"onboarding_page1_feature_safe" = "안전";
+
+/* Onboarding Page 2 */
+"onboarding_page2_title" = "입력 모니터링";
+"onboarding_page2_description" = "Kinbo는 완전히 귀하의 Mac에서 실행되며 키 입력은 효과음에만 사용됩니다.\n입력한 내용은 기기를 떠나지 않습니다.";
+"onboarding_page2_detect_normal_typing" = "일반 타이핑 감지";
+"onboarding_page2_no_passwords" = "비밀번호 없음";
+"onboarding_page2_authorized" = "승인됨";
+"onboarding_page2_authorized_description" = "입력 모니터링 권한이 성공적으로 활성화되었습니다. Kinbo가 이제 키보드 입력을 모니터링할 수 있습니다.";
+"onboarding_page2_step1" = "아래에서 \"시스템 설정 열기\"를 클릭";
+"onboarding_page2_step2" = "왼쪽 하단의 + 버튼을 클릭";
+"onboarding_page2_step3" = "애플리케이션 목록에서 Kinbo 선택";
+"onboarding_page2_step4" = "Kinbo 옆의 토글 스위치 활성화";
+
+/* Onboarding Page 3 */
+"onboarding_page3_title" = "준비 완료!";
+"onboarding_page3_description" = "향상된 타이핑 경험을 즐기세요! 메뉴 막대에서 사운드 프로필을 변경하고 볼륨을 조정할 수 있습니다.";

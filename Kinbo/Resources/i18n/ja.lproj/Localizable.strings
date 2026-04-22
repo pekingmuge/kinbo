@@ -46,3 +46,34 @@
 
 /* Accessibility */
 "accessibility_keyboard" = "Kinbo";
+
+/* Onboarding */
+"onboarding_button_finish" = "完了";
+"onboarding_button_continue" = "続ける";
+"onboarding_button_open_settings" = "システム設定を開く";
+"onboarding_button_next" = "次へ";
+"onboarding_button_back" = "戻る";
+"onboarding_page_indicator" = "%d / %d";
+
+/* Onboarding Page 1 */
+"onboarding_page1_title" = "Kinbo";
+"onboarding_page1_slogan" = "心地よい音效でタイピング体験を向上";
+"onboarding_page1_feature_spatial_audio" = "空間オーディオ";
+"onboarding_page1_feature_keyboard" = "キーボード";
+"onboarding_page1_feature_safe" = "安全";
+
+/* Onboarding Page 2 */
+"onboarding_page2_title" = "入力監視";
+"onboarding_page2_description" = "Kinbo はすべてお客様の Mac 上で動作し、タイピング入力を効果音にのみ使用します。\n入力した内容がデバイスから離れることはありません。";
+"onboarding_page2_detect_normal_typing" = "通常のタイピングを検出";
+"onboarding_page2_no_passwords" = "パスワードなし";
+"onboarding_page2_authorized" = "承認済み";
+"onboarding_page2_authorized_description" = "入力監視の権限が正常に有効になりました。Kinbo は今すぐキーボード入力を監視できます。";
+"onboarding_page2_step1" = "下の「システム設定を開く」をクリック";
+"onboarding_page2_step2" = "左下の + ボタンをクリック";
+"onboarding_page2_step3" = "アプリケーションリストから Kinbo を選択";
+"onboarding_page2_step4" = "Kinbo の横にあるトグルスイッチを有効にする";
+
+/* Onboarding Page 3 */
+"onboarding_page3_title" = "準備完了！";
+"onboarding_page3_description" = "向上したタイピング体験をお楽しみください！メニュー барからサウンドプロファイルを変更し、音量を調整できます。";

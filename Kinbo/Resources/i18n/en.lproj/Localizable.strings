@@ -50,3 +50,34 @@
 
 /* Accessibility */
 "accessibility_keyboard" = "Kinbo";
+
+/* Onboarding */
+"onboarding_button_finish" = "Finish";
+"onboarding_button_continue" = "Continue";
+"onboarding_button_open_settings" = "Open System Settings";
+"onboarding_button_next" = "Next";
+"onboarding_button_back" = "Back";
+"onboarding_page_indicator" = "%d / %d";
+
+/* Onboarding Page 1 */
+"onboarding_page1_title" = "Kinbo";
+"onboarding_page1_slogan" = "Enhance your typing experience with satisfying sounds";
+"onboarding_page1_feature_spatial_audio" = "Spatial Audio";
+"onboarding_page1_feature_keyboard" = "Keyboard";
+"onboarding_page1_feature_safe" = "Safe";
+
+/* Onboarding Page 2 */
+"onboarding_page2_title" = "Input Monitoring";
+"onboarding_page2_description" = "Kinbo runs entirely on your Mac and uses keystrokes only for sound effects.\nNothing you type leaves your device.";
+"onboarding_page2_detect_normal_typing" = "Detect normal typing";
+"onboarding_page2_no_passwords" = "No passwords";
+"onboarding_page2_authorized" = "Authorized";
+"onboarding_page2_authorized_description" = "Input Monitoring permission has been successfully enabled. Kinbo can now listen to keyboard input.";
+"onboarding_page2_step1" = "Click \"Open System Settings\" below";
+"onboarding_page2_step2" = "Click the + button in the bottom-left corner";
+"onboarding_page2_step3" = "Select Kinbo from the Applications list";
+"onboarding_page2_step4" = "Enable the toggle switch next to Kinbo";
+
+/* Onboarding Page 3 */
+"onboarding_page3_title" = "Ready to Go!";
+"onboarding_page3_description" = "Enjoy your enhanced typing experience! You can change sound profiles and adjust volume from the menu bar.";

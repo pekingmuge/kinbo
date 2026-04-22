@@ -46,3 +46,34 @@
 
 /* Accessibility */
 "accessibility_keyboard" = "Kinbo";
+
+/* 引導頁 */
+"onboarding_button_finish" = "完成";
+"onboarding_button_continue" = "繼續";
+"onboarding_button_open_settings" = "打開系統設定";
+"onboarding_button_next" = "下一步";
+"onboarding_button_back" = "返回";
+"onboarding_page_indicator" = "%d / %d";
+
+/* 引導頁 1 */
+"onboarding_page1_title" = "Kinbo";
+"onboarding_page1_slogan" = "用令人愉悅的聲音提升您的打字體驗";
+"onboarding_page1_feature_spatial_audio" = "空間音訊";
+"onboarding_page1_feature_keyboard" = "鍵盤";
+"onboarding_page1_feature_safe" = "安全";
+
+/* 引導頁 2 */
+"onboarding_page2_title" = "輸入監控";
+"onboarding_page2_description" = "Kinbo 完全在您的 Mac 上運行，僅使用鍵盤輸入來生成音效。\n您輸入的內容不會離開您的裝置。";
+"onboarding_page2_detect_normal_typing" = "偵測正常打字";
+"onboarding_page2_no_passwords" = "無密碼記錄";
+"onboarding_page2_authorized" = "已授權";
+"onboarding_page2_authorized_description" = "輸入監控權限已成功啟用，Kinbo 可以正常監聽鍵盤輸入。";
+"onboarding_page2_step1" = "點擊下方「打開系統設定」按鈕";
+"onboarding_page2_step2" = "點擊左下角的 + 按鈕";
+"onboarding_page2_step3" = "從應用程式列表中選擇 Kinbo";
+"onboarding_page2_step4" = "啟用 Kinbo 旁邊的開關";
+
+/* 引導頁 3 */
+"onboarding_page3_title" = "準備就緒！";
+"onboarding_page3_description" = "享受增強的打字體驗！您可以從選單列更改音效風格和調節音量。";

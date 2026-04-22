@@ -46,3 +46,34 @@
 
 /* Accessibility */
 "accessibility_keyboard" = "Kinbo";
+
+/* Onboarding */
+"onboarding_button_finish" = "Готово";
+"onboarding_button_continue" = "Продолжить";
+"onboarding_button_open_settings" = "Открыть настройки системы";
+"onboarding_button_next" = "Далее";
+"onboarding_button_back" = "Назад";
+"onboarding_page_indicator" = "%d / %d";
+
+/* Onboarding Page 1 */
+"onboarding_page1_title" = "Kinbo";
+"onboarding_page1_slogan" = "Улучшите ваш опыт печати с приятными звуками";
+"onboarding_page1_feature_spatial_audio" = "Пространственное аудио";
+"onboarding_page1_feature_keyboard" = "Клавиатура";
+"onboarding_page1_feature_safe" = "Безопасно";
+
+/* Onboarding Page 2 */
+"onboarding_page2_title" = "Мониторинг ввода";
+"onboarding_page2_description" = "Kinbo полностью работает на вашем Mac и использует нажатия клавиш только для звуковых эффектов.\nТо, что вы печатаете, никогда не покидает ваше устройство.";
+"onboarding_page2_detect_normal_typing" = "Обнаружение нормального набора";
+"onboarding_page2_no_passwords" = "Без паролей";
+"onboarding_page2_authorized" = "Авторизовано";
+"onboarding_page2_authorized_description" = "Разрешение на мониторинг ввода успешно включено. Kinbo теперь может прослушивать ввод с клавиатуры.";
+"onboarding_page2_step1" = "Нажмите «Открыть настройки системы» ниже";
+"onboarding_page2_step2" = "Нажмите кнопку + в левом нижнем углу";
+"onboarding_page2_step3" = "Выберите Kinbo из списка приложений";
+"onboarding_page2_step4" = "Включите переключатель рядом с Kinbo";
+
+/* Onboarding Page 3 */
+"onboarding_page3_title" = "Готово!";
+"onboarding_page3_description" = "Наслаждайтесь улучшенным опытом печати! Вы можете изменить звуковые профили и отрегулировать громкость на панели меню.";

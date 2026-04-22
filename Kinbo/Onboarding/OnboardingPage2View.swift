@@ -42,11 +42,11 @@ struct OnboardingPage2View: View {
                 .frame(width: 40, height: 40)
                 .foregroundColor(hasInputMonitoringPermission ? Color("KinboGreen") : Color("KinboOrange"))
             
-            Text("Input Monitoring")
+            Text(Localized.onboardingPage2Title)
                 .font(.system(size: 18, weight: .bold))
                 .multilineTextAlignment(.center)
-            
-            Text("Kinbo runs entirely on your Mac and uses keystrokes only for sound effects.\nNothing you type leaves your device.")
+
+            Text(Localized.onboardingPage2Description)
                 .font(.system(size: 12))
                 .multilineTextAlignment(.center)
                 .frame(width: 360)
@@ -54,24 +54,24 @@ struct OnboardingPage2View: View {
                 .padding(.horizontal, 20)
                 .foregroundStyle(.secondary)
                 .lineSpacing(4)
-            
+
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Image(systemName: "checkmark.circle.fill")
                         .foregroundColor(Color("KinboGreen"))
-                    Text("Detect normal typing")
+                    Text(Localized.onboardingPage2DetectNormalTyping)
                         .font(.system(size: 13))
                 }
-                
+
                 HStack {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundColor(Color("KinboRed"))
-                    Text("No passwords")
+                    Text(Localized.onboardingPage2NoPasswords)
                         .font(.system(size: 13))
                 }
             }
             .padding(.horizontal, 40)
-            
+
             if hasInputMonitoringPermission {
                 // 已授权状态
                 VStack(spacing: 12) {
@@ -79,11 +79,11 @@ struct OnboardingPage2View: View {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundColor(Color("KinboGreen"))
                             .font(.system(size: 24))
-                        Text("已授权")
+                        Text(Localized.onboardingPage2Authorized)
                             .font(.system(size: 18, weight: .bold))
                             .padding(.leading, 12)
                     }
-                    Text("Input Monitoring 权限已成功启用，Kinbo 可以正常监听键盘输入。")
+                    Text(Localized.onboardingPage2AuthorizedDescription)
                         .font(.system(size: 13))
                         .multilineTextAlignment(.center)
                 }
@@ -94,10 +94,10 @@ struct OnboardingPage2View: View {
             } else {
                 // 未授权状态，显示步骤
                 VStack(alignment: .leading, spacing: 12) {
-                    stepWords(num: "1", "Click \"Open System Settings\" below")
-                    stepWords(num: "2", "Click the + button in the bottom-left corner")
-                    stepWords(num: "3", "Select Kinbo from the Applications list")
-                    stepWords(num: "4", "Enable the toggle switch next to Kinbo")
+                    stepWords(num: "1", Localized.onboardingPage2Step1)
+                    stepWords(num: "2", Localized.onboardingPage2Step2)
+                    stepWords(num: "3", Localized.onboardingPage2Step3)
+                    stepWords(num: "4", Localized.onboardingPage2Step4)
                 }
                 .padding(.horizontal, 40)
                 .padding(.vertical, 20)

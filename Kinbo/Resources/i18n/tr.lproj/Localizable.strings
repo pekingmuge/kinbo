@@ -46,3 +46,34 @@
 
 /* Accessibility */
 "accessibility_keyboard" = "Kinbo";
+
+/* Onboarding */
+"onboarding_button_finish" = "Tamamla";
+"onboarding_button_continue" = "Devam";
+"onboarding_button_open_settings" = "Sistem Ayarlarını Aç";
+"onboarding_button_next" = "İleri";
+"onboarding_button_back" = "Geri";
+"onboarding_page_indicator" = "%d / %d";
+
+/* Onboarding Page 1 */
+"onboarding_page1_title" = "Kinbo";
+"onboarding_page1_slogan" = "Tatmin edici seslerle yazma deneyiminizi geliştirin";
+"onboarding_page1_feature_spatial_audio" = "Uzamsal ses";
+"onboarding_page1_feature_keyboard" = "Klavye";
+"onboarding_page1_feature_safe" = "Güvenli";
+
+/* Onboarding Page 2 */
+"onboarding_page2_title" = "Giriş İzleme";
+"onboarding_page2_description" = "Kinbo tamamen Mac'inizde çalışır ve yazma girişini yalnızca ses efektleri için kullanır.\nNe yazdığınız asla cihazınızdan ayrılmaz.";
+"onboarding_page2_detect_normal_typing" = "Normal yazmayı algıla";
+"onboarding_page2_no_passwords" = "Şifre yok";
+"onboarding_page2_authorized" = "Yetkilendirildi";
+"onboarding_page2_authorized_description" = "Giriş izleme izni başarıyla etkinleştirildi. Kinbo artık klavye girişini dinleyebilir.";
+"onboarding_page2_step1" = "Aşağıdan \"Sistem Ayarlarını Aç\"a tıklayın";
+"onboarding_page2_step2" = "Sol alt köşedeki + düğmesine tıklayın";
+"onboarding_page2_step3" = "Uygulama listesinden Kinbo'yu seçin";
+"onboarding_page2_step4" = "Kinbo'nun yanındaki geçiş düğmesini etkinleştirin";
+
+/* Onboarding Page 3 */
+"onboarding_page3_title" = "Hazır!";
+"onboarding_page3_description" = "Geliştirilmiş yazma deneyiminizin keyfini çıkarın! Ses profillerini değiştirebilir ve menü çubuğundan sesi ayarlayabilirsiniz.";

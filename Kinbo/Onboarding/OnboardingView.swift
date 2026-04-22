@@ -23,11 +23,11 @@ struct OnboardingView: View {
     
     private var buttonText: String {
         if currentPage == totalPages - 1 {
-            return "Finish"
+            return Localized.onboardingButtonFinish
         } else if currentPage == 1 {
-            return hasInputMonitoringPermission ? "Continue" : "Open System Settings"
+            return hasInputMonitoringPermission ? Localized.onboardingButtonContinue : Localized.onboardingButtonOpenSettings
         } else {
-            return "Next"
+            return Localized.onboardingButtonNext
         }
     }
     
@@ -68,7 +68,7 @@ struct OnboardingView: View {
             )
             
             // Page Indicator
-            Text("\(currentPage + 1) / \(totalPages)")
+            Text(Localized.onboardingPageIndicator(currentPage + 1, totalPages))
                 .font(.system(size: 13))
                 .foregroundColor(.secondary)
                 .padding(.bottom, 20)
@@ -83,7 +83,7 @@ struct OnboardingView: View {
                             currentPage -= 1
                         }
                     }) {
-                        Text("Back")
+                        Text(Localized.onboardingButtonBack)
                             .frame(width: 100)
                     }
                     .foregroundStyle(.secondary)

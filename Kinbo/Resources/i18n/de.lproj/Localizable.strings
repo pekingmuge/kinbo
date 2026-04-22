@@ -46,3 +46,34 @@
 
 /* Accessibility */
 "accessibility_keyboard" = "Kinbo";
+
+/* Onboarding */
+"onboarding_button_finish" = "Fertig";
+"onboarding_button_continue" = "Weiter";
+"onboarding_button_open_settings" = "Systemeinstellungen öffnen";
+"onboarding_button_next" = "Weiter";
+"onboarding_button_back" = "Zurück";
+"onboarding_page_indicator" = "%d / %d";
+
+/* Onboarding Page 1 */
+"onboarding_page1_title" = "Kinbo";
+"onboarding_page1_slogan" = "Verbessern Sie Ihr Tipperlebnis mit befriedigenden Sounds";
+"onboarding_page1_feature_spatial_audio" = "Spatial Audio";
+"onboarding_page1_feature_keyboard" = "Tastatur";
+"onboarding_page1_feature_safe" = "Sicher";
+
+/* Onboarding Page 2 */
+"onboarding_page2_title" = "Eingabeüberwachung";
+"onboarding_page2_description" = "Kinbo läuft vollständig auf Ihrem Mac und verwendet Tastatureingaben nur für Soundeffekte.\nWas Sie tippen, verlässt niemals Ihr Gerät.";
+"onboarding_page2_detect_normal_typing" = "Normales Tippen erkennen";
+"onboarding_page2_no_passwords" = "Keine Passwörter";
+"onboarding_page2_authorized" = "Autorisiert";
+"onboarding_page2_authorized_description" = "Die Eingabeüberwachungsberechtigung wurde erfolgreich aktiviert. Kinbo kann jetzt Tastatureingaben überwachen.";
+"onboarding_page2_step1" = "Klicken Sie unten auf \"Systemeinstellungen öffnen\"";
+"onboarding_page2_step2" = "Klicken Sie auf die Schaltfläche + unten links";
+"onboarding_page2_step3" = "Wählen Sie Kinbo aus der Anwendungsliste";
+"onboarding_page2_step4" = "Aktivieren Sie den Schalter neben Kinbo";
+
+/* Onboarding Page 3 */
+"onboarding_page3_title" = "Bereit!";
+"onboarding_page3_description" = "Genießen Sie Ihr verbessertes Tipperlebnis! Sie können Soundprofile ändern und die Lautstärke über die Menüleiste anpassen.";

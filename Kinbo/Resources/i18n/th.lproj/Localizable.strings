@@ -46,3 +46,34 @@
 
 /* Accessibility */
 "accessibility_keyboard" = "Kinbo";
+
+/* Onboarding */
+"onboarding_button_finish" = "เสร็จสิ้น";
+"onboarding_button_continue" = "ดำเนินการต่อ";
+"onboarding_button_open_settings" = "เปิดการตั้งค่าระบบ";
+"onboarding_button_next" = "ถัดไป";
+"onboarding_button_back" = "กลับ";
+"onboarding_page_indicator" = "%d / %d";
+
+/* Onboarding Page 1 */
+"onboarding_page1_title" = "Kinbo";
+"onboarding_page1_slogan" = "ปรับปรุงประสบการณ์การพิมพ์ของคุณด้วยเสียงที่น่าพึงพอใจ";
+"onboarding_page1_feature_spatial_audio" = "เสียงเชิงพื้นที่";
+"onboarding_page1_feature_keyboard" = "แป้นพิมพ์";
+"onboarding_page1_feature_safe" = "ปลอดภัย";
+
+/* Onboarding Page 2 */
+"onboarding_page2_title" = "การตรวจสอบการป้อนข้อมูล";
+"onboarding_page2_description" = "Kinbo ทำงานทั้งหมดบน Mac ของคุณและใช้การพิมพ์เพื่อเอฟเฟกต์เสียงเท่านั้น\nสิ่งที่คุณพิมพ์จะไม่ออกจากอุปกรณ์ของคุณเลย";
+"onboarding_page2_detect_normal_typing" = "ตรวจจับการพิมพ์ปกติ";
+"onboarding_page2_no_passwords" = "ไม่มีรหัสผ่าน";
+"onboarding_page2_authorized" = "ได้รับอนุญาต";
+"onboarding_page2_authorized_description" = "สิทธิ์การตรวจสอบการป้อนข้อมูลเปิดใช้งานสำเร็จแล้ว Kinbo สามารถฟังการป้อนข้อมูลจากแป้นพิมพ์ได้แล้ว";
+"onboarding_page2_step1" = "คลิก \"เปิดการตั้งค่าระบบ\" ด้านล่าง";
+"onboarding_page2_step2" = "คลิกปุ่ม + ที่มุมล่างซ้าย";
+"onboarding_page2_step3" = "เลือก Kinbo จากรายการแอปพลิเคชัน";
+"onboarding_page2_step4" = "เปิดสวิตช์ที่อยู่ถัดจาก Kinbo";
+
+/* Onboarding Page 3 */
+"onboarding_page3_title" = "พร้อมแล้ว!";
+"onboarding_page3_description" = "เพลิดเพลินกับประสบการณ์การพิมพ์ที่ดีขึ้น! คุณสามารถเปลี่ยนโปรไฟล์เสียงและปรับระดับเสียงจากแถบเมนู";

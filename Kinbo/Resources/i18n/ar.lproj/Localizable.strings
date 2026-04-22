@@ -46,3 +46,34 @@
 
 /* Accessibility */
 "accessibility_keyboard" = "Kinbo";
+
+/* Onboarding */
+"onboarding_button_finish" = "اكتمل";
+"onboarding_button_continue" = "متابعة";
+"onboarding_button_open_settings" = "فتح إعدادات النظام";
+"onboarding_button_next" = "التالي";
+"onboarding_button_back" = "رجوع";
+"onboarding_page_indicator" = "%d / %d";
+
+/* Onboarding Page 1 */
+"onboarding_page1_title" = "Kinbo";
+"onboarding_page1_slogan" = "حسّن تجربة الكتابة لديك مع أصوات مُرضية";
+"onboarding_page1_feature_spatial_audio" = "صوت مكاني";
+"onboarding_page1_feature_keyboard" = "لوحة المفاتيح";
+"onboarding_page1_feature_safe" = "آمن";
+
+/* Onboarding Page 2 */
+"onboarding_page2_title" = "مراقبة الإدخال";
+"onboarding_page2_description" = "يعمل Kinbo بالكامل على جهاز Mac الخاص بك ويستخدم ضغطات المفاتيح فقط لتأثيرات الصوت.\nما تكتبه لا يغادر جهازك أبداً.";
+"onboarding_page2_detect_normal_typing" = "اكتشاف الكتابة العادية";
+"onboarding_page2_no_passwords" = "لا توجد كلمات مرور";
+"onboarding_page2_authorized" = "مُصرّح";
+"onboarding_page2_authorized_description" = "تم تمكين إذن مراقبة الإدخال بنجاح. يمكن لـ Kinbo الآن الاستماع إلى إدخال لوحة المفاتيح.";
+"onboarding_page2_step1" = "انقر على \"فتح إعدادات النظام\" أدناه";
+"onboarding_page2_step2" = "انقر على زر + في الزاوية السفلية اليسرى";
+"onboarding_page2_step3" = "اختر Kinbo من قائمة التطبيقات";
+"onboarding_page2_step4" = "فعّل المفتاح بجوار Kinbo";
+
+/* Onboarding Page 3 */
+"onboarding_page3_title" = "جاهز!";
+"onboarding_page3_description" = "استمتع بتجربة الكتابة المحسّنة! يمكنك تغيير ملفات الصوت وضبط مستوى الصوت من شريط القائمة.";
