@@ -563,8 +563,9 @@ class StatusBarController: NSObject, NSMenuDelegate {
         alert.alertStyle = .informational
         alert.addButton(withTitle: NSLocalizedString("menu_button_ok", comment: "OK button"))
         
-        if let icon = NSImage(systemSymbolName: "keyboard", accessibilityDescription: nil) {
-            alert.icon = icon
+        // 使用 App 图标
+        if let appIcon = NSApp.applicationIconImage {
+            alert.icon = appIcon
         }
         
         alert.runModal()
