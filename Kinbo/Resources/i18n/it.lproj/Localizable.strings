@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_open_input_monitoring" = "Apri monitoraggio input";
+"menu_open_input_monitoring_tooltip" = "Fai clic per aprire Impostazioni di Sistema e abilitare l'autorizzazione di monitoraggio input";
 "menu_sound_profiles" = "Tastiere";
 "menu_mouse_profiles" = "Mouse";
 "menu_volume" = "Volume";

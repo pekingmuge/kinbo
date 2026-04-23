@@ -6,6 +6,7 @@
 
 /* 状态栏菜单 */
 "menu_open_input_monitoring" = "打开监控输入";
+"menu_open_input_monitoring_tooltip" = "点击打开系统设置并启用输入监控权限";
 "menu_sound_profiles" = "键盘";
 "menu_mouse_profiles" = "鼠标";
 "menu_volume" = "音量";

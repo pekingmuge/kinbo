@@ -79,6 +79,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
                 )
                 item.target = self
                 item.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: nil)
+                item.toolTip = NSLocalizedString("menu_open_input_monitoring_tooltip", comment: "Click to open System Settings and enable Input Monitoring permission")
                 menu.insertItem(item, at: 0)
                 menu.insertItem(NSMenuItem.separator(), at: 1)
                 permissionMenuItem = item

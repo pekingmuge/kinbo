@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_open_input_monitoring" = "入力監視を開く";
+"menu_open_input_monitoring_tooltip" = "クリックしてシステム設定を開き、入力監視の権限を有効にしてください";
 "menu_sound_profiles" = "キーボード";
 "menu_mouse_profiles" = "マウス";
 "menu_volume" = "音量";

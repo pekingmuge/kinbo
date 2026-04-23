@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_open_input_monitoring" = "打開監控輸入";
+"menu_open_input_monitoring_tooltip" = "點擊打開系統設定並啟用輸入監控權限";
 "menu_sound_profiles" = "鍵盤";
 "menu_mouse_profiles" = "滑鼠";
 "menu_volume" = "音量";

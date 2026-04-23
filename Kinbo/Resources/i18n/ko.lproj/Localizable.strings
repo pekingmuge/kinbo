@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_open_input_monitoring" = "입력 모니터링 열기";
+"menu_open_input_monitoring_tooltip" = "클릭하여 시스템 설정을 열고 입력 모니터링 권한을 활성화하세요";
 "menu_sound_profiles" = "키보드";
 "menu_mouse_profiles" = "마우스";
 "menu_volume" = "볼륨";

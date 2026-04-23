@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_open_input_monitoring" = "فتح مراقبة الإدخال";
+"menu_open_input_monitoring_tooltip" = "انقر لفتح إعدادات النظام وتمكين إذن مراقبة الإدخال";
 "menu_sound_profiles" = "لوحات المفاتيح";
 "menu_mouse_profiles" = "الماوس";
 "menu_volume" = "الصوت";

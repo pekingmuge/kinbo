@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_open_input_monitoring" = "Open Input Monitoring";
+"menu_open_input_monitoring_tooltip" = "Click to open System Settings and enable Input Monitoring permission";
 "menu_sound_profiles" = "Keyboard";
 "menu_mouse_profiles" = "Mouse";
 "menu_volume" = "Volume";

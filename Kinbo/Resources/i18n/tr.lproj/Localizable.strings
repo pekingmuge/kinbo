@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_open_input_monitoring" = "Giriş İzlemeyi Aç";
+"menu_open_input_monitoring_tooltip" = "Sistem Ayarları'nı açmak ve Giriş İzleme iznini etkinleştirmek için tıklayın";
 "menu_sound_profiles" = "Klavyeler";
 "menu_mouse_profiles" = "Fare";
 "menu_volume" = "Ses";

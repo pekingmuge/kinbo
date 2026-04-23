@@ -6,6 +6,7 @@
 
 /* Status Bar Menu */
 "menu_open_input_monitoring" = "Eingabeüberwachung öffnen";
+"menu_open_input_monitoring_tooltip" = "Klicken Sie hier, um die Systemeinstellungen zu öffnen und die Eingabeüberwachungsberechtigung zu aktivieren";
 "menu_sound_profiles" = "Tastaturen";
 "menu_mouse_profiles" = "Maus";
 "menu_volume" = "Lautstärke";
