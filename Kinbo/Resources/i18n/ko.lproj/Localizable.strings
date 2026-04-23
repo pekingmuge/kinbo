@@ -17,6 +17,8 @@
 "help_dynamic_volume_balancing_desc" = "시스템 음량이 변경될 때 키보드와 마우스 음량을 조정하여 일관된 소리 느낌을 유지합니다.";
 "menu_keyboard_sound" = "키보드 소리";
 "menu_mouse_sound" = "마우스 소리";
+"menu_about" = "정보";
+"menu_button_ok" = "확인";
 "menu_quit" = "Kinbo 종료";
 
 /* Volume Levels */

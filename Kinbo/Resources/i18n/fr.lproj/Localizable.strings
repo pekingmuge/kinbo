@@ -17,6 +17,8 @@
 "help_dynamic_volume_balancing_desc" = "Ajuste le volume du clavier et de la souris lorsque le volume système change pour maintenir une sensation sonore cohérente.";
 "menu_keyboard_sound" = "Son du clavier";
 "menu_mouse_sound" = "Son de la souris";
+"menu_about" = "À propos";
+"menu_button_ok" = "OK";
 "menu_quit" = "Quitter Kinbo";
 
 /* Volume Levels */

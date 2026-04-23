@@ -17,6 +17,8 @@
 "help_dynamic_volume_balancing_desc" = "ปรับระดับเสียงแป้นพิมพ์และเมาส์เมื่อระดับเสียงระบบเปลี่ยนเพื่อรักษาระดับเสียงที่สอดคล้องกัน";
 "menu_keyboard_sound" = "เสียงแป้นพิมพ์";
 "menu_mouse_sound" = "เสียงเมาส์";
+"menu_about" = "เกี่ยวกับ";
+"menu_button_ok" = "ตกลง";
 "menu_quit" = "ออกจาก Kinbo";
 
 /* Volume Levels */

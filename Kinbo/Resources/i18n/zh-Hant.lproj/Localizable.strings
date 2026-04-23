@@ -17,6 +17,8 @@
 "help_dynamic_volume_balancing_desc" = "系統音量變更時，自動調整鍵盤與滑鼠音量以維持一致的聽覺體驗。";
 "menu_keyboard_sound" = "鍵盤聲音";
 "menu_mouse_sound" = "滑鼠聲音";
+"menu_about" = "關於";
+"menu_button_ok" = "確定";
 "menu_quit" = "退出 Kinbo";
 
 /* Volume Levels */

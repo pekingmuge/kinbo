@@ -17,7 +17,9 @@
 "help_dynamic_volume_balancing_desc" = "システム音量が変更されたとき、キーボードとマウスの音量を調整して一貫した音量感を維持します。";
 "menu_keyboard_sound" = "キーボード音";
 "menu_mouse_sound" = "マウス音";
-"menu_quit" = "Kinbo を終了";
+"menu_about" = "について";
+"menu_button_ok" = "OK";
+"menu_quit" = "Kinboを終了";
 
 /* Volume Levels */
 "volume_mute" = "ミュート";

@@ -17,6 +17,8 @@
 "help_dynamic_volume_balancing_desc" = "Sistem sesi değiştiğinde klavye ve fare sesini ayarlar, tutarlı bir ses hissi sağlar.";
 "menu_keyboard_sound" = "Klavye Ses";
 "menu_mouse_sound" = "Fare Ses";
+"menu_about" = "Hakkında";
+"menu_button_ok" = "Tamam";
 "menu_quit" = "Kinbo'dan Çık";
 
 /* Volume Levels */

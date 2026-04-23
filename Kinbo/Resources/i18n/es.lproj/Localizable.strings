@@ -16,7 +16,9 @@
 "menu_dynamic_volume_balancing" = "Balance de volumen dinámico";
 "help_dynamic_volume_balancing_desc" = "Ajusta el volumen del teclado y el ratón cuando cambie el volumen del sistema para mantener una sensación de volumen consistente.";
 "menu_keyboard_sound" = "Sonido del teclado";
-"menu_mouse_sound" = "Sonido del mouse";
+"menu_mouse_sound" = "Sonido del ratón";
+"menu_about" = "Acerca de";
+"menu_button_ok" = "OK";
 "menu_quit" = "Salir de Kinbo";
 
 /* Volume Levels */

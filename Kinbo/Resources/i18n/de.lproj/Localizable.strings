@@ -17,6 +17,8 @@
 "help_dynamic_volume_balancing_desc" = "Passt die Tastatur- und Mauslautstärke an, wenn sich die Systemlautstärke ändert, um ein konsistentes Klangerlebnis zu gewährleisten.";
 "menu_keyboard_sound" = "Tastaturgeräusch";
 "menu_mouse_sound" = "Mausgeräusch";
+"menu_about" = "Über";
+"menu_button_ok" = "OK";
 "menu_quit" = "Kinbo beenden";
 
 /* Volume Levels */

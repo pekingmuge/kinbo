@@ -15,6 +15,8 @@
 "menu_launch_at_login" = "开机启动";
 "menu_keyboard_sound" = "键盘音量";
 "menu_mouse_sound" = "鼠标音量";
+"menu_about" = "关于";
+"menu_button_ok" = "确定";
 "menu_dynamic_volume_balancing" = "动态音量平衡";
 "menu_quit" = "退出 Kinbo";
 

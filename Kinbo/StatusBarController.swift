@@ -323,8 +323,6 @@ class StatusBarController: NSObject, NSMenuDelegate {
         menu.addItem(mouseSliderMenuItem)
         
         
-        // 分割线
-        menu.addItem(NSMenuItem.separator())
     }
     
     fileprivate func createLaunchAtLoginMenu(_ menu: NSMenu) {
@@ -334,6 +332,14 @@ class StatusBarController: NSObject, NSMenuDelegate {
         launchAtLoginItem.state = LaunchAtLogin.shared.isEnabled() ? .on : .off
         launchAtLoginItem.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
         menu.addItem(launchAtLoginItem)
+    }
+    
+    fileprivate func createAboutMenu(_ menu: NSMenu) {
+        // 关于
+        let aboutItem = NSMenuItem(title: NSLocalizedString("menu_about", comment: "About menu item"), action: #selector(showAbout), keyEquivalent: "")
+        aboutItem.target = self
+        aboutItem.image = NSImage(systemSymbolName: "info.circle", accessibilityDescription: nil)
+        menu.addItem(aboutItem)
         menu.addItem(NSMenuItem.separator())
     }
     
@@ -359,16 +365,23 @@ class StatusBarController: NSObject, NSMenuDelegate {
         
         // 鼠标音量子菜单
         createMouseVolumeMenu(menu)
+        // 分割线
+        menu.addItem(NSMenuItem.separator())
+
         
         // 动态音量平衡
         let dynamicVolumeBalancingItem = createDynamicVolumeBalancingMenuItem()
         menu.addItem(dynamicVolumeBalancingItem)
         
         // 分割线
-        menu.addItem(NSMenuItem.separator())
+//        menu.addItem(NSMenuItem.separator())
         
         // 开机启动
         createLaunchAtLoginMenu(menu)
+        menu.addItem(NSMenuItem.separator())
+
+        // 关于
+        createAboutMenu(menu)
         
         // 退出按钮
         createQuitMenu(menu)
@@ -536,6 +549,25 @@ class StatusBarController: NSObject, NSMenuDelegate {
                 }
             }
         }
+    }
+    
+    @objc private func showAbout() {
+        let appName = Bundle.main.infoDictionary?["CFBundleName"] as? String ?? "Kinbo"
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        
+        let aboutText = "\(appName)\nVersion \(version)\n\nCopyright © 2026 Kinbo. All rights reserved."
+        
+        let alert = NSAlert()
+        alert.messageText = appName
+        alert.informativeText = aboutText
+        alert.alertStyle = .informational
+        alert.addButton(withTitle: NSLocalizedString("menu_button_ok", comment: "OK button"))
+        
+        if let icon = NSImage(systemSymbolName: "keyboard", accessibilityDescription: nil) {
+            alert.icon = icon
+        }
+        
+        alert.runModal()
     }
     
     @objc private func quitApp() {

@@ -17,6 +17,8 @@
 "help_dynamic_volume_balancing_desc" = "Регулирует громкость клавиатуры и мыши при изменении системной громкости для поддержания постоянного ощущения громкости.";
 "menu_keyboard_sound" = "Звук клавиатуры";
 "menu_mouse_sound" = "Звук мыши";
+"menu_about" = "О программе";
+"menu_button_ok" = "OK";
 "menu_quit" = "Выйти из Kinbo";
 
 /* Volume Levels */

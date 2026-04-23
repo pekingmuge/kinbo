@@ -17,6 +17,8 @@
 "help_dynamic_volume_balancing_desc" = "Regola il volume della tastiera e del mouse quando il volume di sistema cambia per mantenere un livello sonoro coerente.";
 "menu_keyboard_sound" = "Suono della tastiera";
 "menu_mouse_sound" = "Suono del mouse";
+"menu_about" = "Informazioni";
+"menu_button_ok" = "OK";
 "menu_quit" = "Esci da Kinbo";
 
 /* Volume Levels */
