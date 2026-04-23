@@ -119,6 +119,7 @@ struct OnboardingView: View {
                 }) {
                     Text(buttonText)
                         .frame(width: 160)
+                        .padding(6.0)
                 }
                 .buttonStyle(.borderedProminent)
                 .cornerRadius(64)
