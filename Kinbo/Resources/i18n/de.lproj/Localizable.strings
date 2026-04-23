@@ -64,7 +64,7 @@
 "onboarding_page1_slogan" = "Verbessern Sie Ihr Tipperlebnis mit befriedigenden Sounds";
 "onboarding_page1_feature_spatial_audio" = "Spatial Audio";
 "onboarding_page1_feature_keyboard" = "Tastatur";
-"onboarding_page1_feature_safe" = "Sicher";
+"onboarding_page1_feature_safe" = "Keine Datenaufzeichnung";
 
 /* Onboarding Page 2 */
 "onboarding_page2_title" = "Eingabeüberwachung";

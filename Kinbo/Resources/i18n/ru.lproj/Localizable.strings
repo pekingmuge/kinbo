@@ -64,7 +64,7 @@
 "onboarding_page1_slogan" = "Улучшите ваш опыт печати с приятными звуками";
 "onboarding_page1_feature_spatial_audio" = "Пространственное аудио";
 "onboarding_page1_feature_keyboard" = "Клавиатура";
-"onboarding_page1_feature_safe" = "Безопасно";
+"onboarding_page1_feature_safe" = "Нет записи данных";
 
 /* Onboarding Page 2 */
 "onboarding_page2_title" = "Мониторинг ввода";

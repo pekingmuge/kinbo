@@ -64,7 +64,7 @@
 "onboarding_page1_slogan" = "Mejora tu experiencia de escritura con sonidos satisfactorios";
 "onboarding_page1_feature_spatial_audio" = "Audio espacial";
 "onboarding_page1_feature_keyboard" = "Teclado";
-"onboarding_page1_feature_safe" = "Seguro";
+"onboarding_page1_feature_safe" = "No registro de datos";
 
 /* Onboarding Page 2 */
 "onboarding_page2_title" = "Monitoreo de entrada";

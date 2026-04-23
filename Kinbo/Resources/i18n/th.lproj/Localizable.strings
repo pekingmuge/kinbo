@@ -64,7 +64,7 @@
 "onboarding_page1_slogan" = "ปรับปรุงประสบการณ์การพิมพ์ของคุณด้วยเสียงที่น่าพึงพอใจ";
 "onboarding_page1_feature_spatial_audio" = "เสียงเชิงพื้นที่";
 "onboarding_page1_feature_keyboard" = "แป้นพิมพ์";
-"onboarding_page1_feature_safe" = "ปลอดภัย";
+"onboarding_page1_feature_safe" = "ไม่มีการบันทึกข้อมูล";
 
 /* Onboarding Page 2 */
 "onboarding_page2_title" = "การตรวจสอบการป้อนข้อมูล";

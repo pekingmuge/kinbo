@@ -64,7 +64,7 @@
 "onboarding_page1_slogan" = "心地よい音效でタイピング体験を向上";
 "onboarding_page1_feature_spatial_audio" = "空間オーディオ";
 "onboarding_page1_feature_keyboard" = "キーボード";
-"onboarding_page1_feature_safe" = "安全";
+"onboarding_page1_feature_safe" = "データ記録なし";
 
 /* Onboarding Page 2 */
 "onboarding_page2_title" = "入力監視";

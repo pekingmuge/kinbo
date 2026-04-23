@@ -64,7 +64,7 @@
 "onboarding_page1_slogan" = "Tatmin edici seslerle yazma deneyiminizi geliştirin";
 "onboarding_page1_feature_spatial_audio" = "Uzamsal ses";
 "onboarding_page1_feature_keyboard" = "Klavye";
-"onboarding_page1_feature_safe" = "Güvenli";
+"onboarding_page1_feature_safe" = "Veri Kaydı Yok";
 
 /* Onboarding Page 2 */
 "onboarding_page2_title" = "Giriş İzleme";

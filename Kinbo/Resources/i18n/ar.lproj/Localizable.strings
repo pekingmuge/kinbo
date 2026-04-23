@@ -64,7 +64,7 @@
 "onboarding_page1_slogan" = "حسّن تجربة الكتابة لديك مع أصوات مُرضية";
 "onboarding_page1_feature_spatial_audio" = "صوت مكاني";
 "onboarding_page1_feature_keyboard" = "لوحة المفاتيح";
-"onboarding_page1_feature_safe" = "آمن";
+"onboarding_page1_feature_safe" = "لا تسجيل بيانات";
 
 /* Onboarding Page 2 */
 "onboarding_page2_title" = "مراقبة الإدخال";

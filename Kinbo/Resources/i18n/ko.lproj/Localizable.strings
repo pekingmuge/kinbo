@@ -64,7 +64,7 @@
 "onboarding_page1_slogan" = "만족스러운 소리로 타이핑 경험 향상";
 "onboarding_page1_feature_spatial_audio" = "공간 오디오";
 "onboarding_page1_feature_keyboard" = "키보드";
-"onboarding_page1_feature_safe" = "안전";
+"onboarding_page1_feature_safe" = "데이터 기록 없음";
 
 /* Onboarding Page 2 */
 "onboarding_page2_title" = "입력 모니터링";

@@ -64,7 +64,7 @@
 "onboarding_page1_slogan" = "Migliora la tua esperienza di digitazione con suoni soddisfacenti";
 "onboarding_page1_feature_spatial_audio" = "Audio spaziale";
 "onboarding_page1_feature_keyboard" = "Tastiera";
-"onboarding_page1_feature_safe" = "Sicuro";
+"onboarding_page1_feature_safe" = "Nessuna registrazione dati";
 
 /* Onboarding Page 2 */
 "onboarding_page2_title" = "Monitoraggio input";

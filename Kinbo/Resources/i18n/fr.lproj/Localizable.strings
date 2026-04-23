@@ -64,7 +64,7 @@
 "onboarding_page1_slogan" = "Améliorez votre expérience de frappe avec des sons satisfaisants";
 "onboarding_page1_feature_spatial_audio" = "Audio spatial";
 "onboarding_page1_feature_keyboard" = "Clavier";
-"onboarding_page1_feature_safe" = "Sécurisé";
+"onboarding_page1_feature_safe" = "Pas d'enregistrement de données";
 
 /* Onboarding Page 2 */
 "onboarding_page2_title" = "Surveillance des entrées";

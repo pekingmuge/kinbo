@@ -68,7 +68,7 @@
 "onboarding_page1_slogan" = "Enhance your typing experience with satisfying sounds";
 "onboarding_page1_feature_spatial_audio" = "Spatial Audio";
 "onboarding_page1_feature_keyboard" = "Keyboard";
-"onboarding_page1_feature_safe" = "Safe";
+"onboarding_page1_feature_safe" = "No Data Record";
 
 /* Onboarding Page 2 */
 "onboarding_page2_title" = "Input Monitoring";
