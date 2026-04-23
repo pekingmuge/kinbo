@@ -146,6 +146,11 @@ class SoundEngine {
         currentProfile = SoundProfile(type: type)
         settingsStorage.saveProfile(type)
     }
+    
+    // 临时设置 profile，不保存到存储（用于预览）
+    func setProfileTemporarily(_ type: SoundProfileType) {
+        currentProfile = SoundProfile(type: type)
+    }
 
     func setVolume(_ volume: Float) {
         self.keyVolume = max(0.0, min(1.0, volume))
@@ -230,6 +235,12 @@ class SoundEngine {
         loadMouseSounds()
     }
     
+    // 临时设置鼠标 profile，不保存到存储（用于预览）
+    func setMouseProfileTemporarily(_ profile: String) {
+        currentMouseProfile = profile
+        loadMouseSounds()
+    }
+
     func getCurrentMouseProfile() -> String {
         return currentMouseProfile
     }

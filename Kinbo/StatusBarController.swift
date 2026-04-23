@@ -682,8 +682,8 @@ class StatusBarController: NSObject, NSMenuDelegate {
     private func playPreviewSound(for profileType: SoundProfileType) {
         // 临时保存当前配置
         let currentProfile = soundEngine.getCurrentProfileType()
-        // 切换到预览的配置
-        soundEngine.setProfile(profileType)
+        // 切换到预览的配置（临时，不保存）
+        soundEngine.setProfileTemporarily(profileType)
         // 随机选择一个 keyCode 来模拟整个键盘
         let randomKeyCode = UInt16(Int.random(in: 0...127))
         // 播放按键声音 (keydown)
@@ -694,7 +694,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
             // 确保仍然使用预览配置播放 keyup
             soundEngine.playKeySound(for: randomKeyCode, isKeyDown: false)
             // 恢复原来的配置
-            soundEngine.setProfile(currentProfile)
+            soundEngine.setProfileTemporarily(currentProfile)
         }
     }
     
@@ -702,8 +702,8 @@ class StatusBarController: NSObject, NSMenuDelegate {
     private func playPreviewMouseSound(for mouseProfile: String) {
         // 临时保存当前配置
         let currentMouseProfile = soundEngine.getCurrentMouseProfile()
-        // 切换到预览的配置
-        soundEngine.setMouseProfile(mouseProfile)
+        // 切换到预览的配置（临时，不保存）
+        soundEngine.setMouseProfileTemporarily(mouseProfile)
         // 随机选择一个鼠标按键
         let mouseButtons: [CGMouseButton] = [.left, .right, .center]
         let randomButton = mouseButtons.randomElement() ?? .left
@@ -715,7 +715,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
             // 确保仍然使用预览配置播放释放声音
             soundEngine.playMouseSound(button: randomButton, isDown: false)
             // 恢复原来的配置
-            soundEngine.setMouseProfile(currentMouseProfile)
+            soundEngine.setMouseProfileTemporarily(currentMouseProfile)
         }
     }
     
