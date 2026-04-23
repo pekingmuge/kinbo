@@ -21,7 +21,7 @@ class FloatingCharacterViewModel: ObservableObject {
     var hideTimer: Timer?
     
     func showCharacter(_ char: String, at location: CGPoint) {
-        print("[FloatingCharacterView] showCharacter: \(char) at \(location)")
+
         
         character = char
         position = location
