@@ -136,11 +136,15 @@ class FloatingCharacterViewController: NSViewController {
         view = hostingView!
         view.frame = NSRect(x: 0, y: 0, width: 200, height: 60)
         view.setFrameSize(NSSize(width: 200, height: 60))
-//        view.autoresizingMask = [.width, .height]
+        view.autoresizingMask = [.width, .height]
         hostingView?.frame = NSRect(x: 0, y: 0, width: 200, height: 60)
     }
     
     func showCharacter(_ character: String, at location: CGPoint) {
         viewModel.showCharacter(character, at: location)
+    }
+    
+    func hideCharacter() {
+        viewModel.hide()
     }
 }

@@ -14,7 +14,8 @@
 "menu_enable_mouse_sound" = "Ativar som de clique do mouse";
 "menu_launch_at_login" = "Iniciar ao fazer login";
 "menu_dynamic_volume_balancing" = "Equilíbrio de volume dinâmico";
-"help_dynamic_volume_balancing_desc" = "Ajusta o volume do teclado e do mouse quando o volume do sistema muda para manter uma sensação de volume consistente.";
+"menu_visualization" = "Visualização";
+"help_dynamic_volume_balancing_desc" = "Ajusta o volume do teclado e do mouse quando o volume do sistema muda para manter uma sensação de volume consistente。";
 "menu_keyboard_sound" = "Som do teclado";
 "menu_mouse_sound" = "Som do mouse";
 "menu_about" = "Sobre";

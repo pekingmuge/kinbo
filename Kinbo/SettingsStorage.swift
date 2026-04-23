@@ -19,6 +19,7 @@ class SettingsStorage {
     private let launchAtLoginKey = "launchAtLogin"
     private let dynamicVolumeBalancingKey = "dynamicVolumeBalancing"
     private let hasCompletedOnboardingKey = "hasCompletedOnboarding"
+    private let visualizationEnabledKey = "visualizationEnabled"
     
     // 基准音量键名
     private let baseSystemVolumeKey = "baseSystemVolume"
@@ -52,6 +53,17 @@ class SettingsStorage {
     
     func saveHasCompletedOnboarding(_ completed: Bool) {
         defaults.set(completed, forKey: hasCompletedOnboardingKey)
+    }
+    
+    func saveVisualizationEnabled(_ enabled: Bool) {
+        defaults.set(enabled, forKey: visualizationEnabledKey)
+    }
+    
+    func loadVisualizationEnabled() -> Bool {
+        if let value = defaults.object(forKey: visualizationEnabledKey) as? Bool {
+            return value
+        }
+        return true
     }
     
     func loadHasCompletedOnboarding() -> Bool {

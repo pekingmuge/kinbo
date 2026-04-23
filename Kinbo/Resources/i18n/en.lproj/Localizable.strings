@@ -18,6 +18,7 @@
 "menu_about" = "About";
 "menu_button_ok" = "OK";
 "menu_dynamic_volume_balancing" = "Dynamic Volume Balancing";
+"menu_visualization" = "Visualization";
 "menu_quit" = "Quit Kinbo";
 
 /* Help */

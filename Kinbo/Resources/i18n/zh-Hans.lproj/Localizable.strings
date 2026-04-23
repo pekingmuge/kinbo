@@ -18,6 +18,7 @@
 "menu_about" = "关于";
 "menu_button_ok" = "确定";
 "menu_dynamic_volume_balancing" = "动态音量平衡";
+"menu_visualization" = "可视化";
 "menu_quit" = "退出 Kinbo";
 
 /* 帮助 */

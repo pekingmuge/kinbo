@@ -19,6 +19,8 @@ class StatusBarController: NSObject, NSMenuDelegate {
     private var keyVolumeSlider: NSSlider?
     private var mouseVolumeSlider: NSSlider?
     private var isMuted = false
+    private var isVisualizationEnabled = true
+    private var visualizationMenuItem: NSMenuItem?
     private var previousVolume: Float = 1.0
     private var previousMouseVolume: Float = 1.0
     private var volumeObserver: NSObjectProtocol?
@@ -34,6 +36,9 @@ class StatusBarController: NSObject, NSMenuDelegate {
         // 初始化之前的音量值
         self.previousVolume = soundEngine.getVolume()
         self.previousMouseVolume = soundEngine.getMouseSoundVolume()
+        
+        // 加载可视化状态
+        self.isVisualizationEnabled = settingsStorage.loadVisualizationEnabled()
         
         // 监听音量变化通知
         volumeObserver = NotificationCenter.default.addObserver(
@@ -376,6 +381,14 @@ class StatusBarController: NSObject, NSMenuDelegate {
         // 分割线
 //        menu.addItem(NSMenuItem.separator())
         
+        // 可视化开关
+        let visualizationItem = NSMenuItem(title: NSLocalizedString("menu_visualization", comment: "Visualization"), action: #selector(toggleVisualization(_:)), keyEquivalent: "")
+        visualizationItem.target = self
+        visualizationItem.state = isVisualizationEnabled ? .on : .off
+        visualizationItem.image = NSImage(systemSymbolName: "eye", accessibilityDescription: nil)
+        menu.addItem(visualizationItem)
+        visualizationMenuItem = visualizationItem
+        
         // 开机启动
         createLaunchAtLoginMenu(menu)
         menu.addItem(NSMenuItem.separator())
@@ -418,6 +431,14 @@ class StatusBarController: NSObject, NSMenuDelegate {
     }
     
 
+    
+    @objc private func toggleVisualization(_ sender: NSMenuItem) {
+        let newState = !FloatingCharacterManager.shared.isVisualizationOn()
+        FloatingCharacterManager.shared.setVisualizationEnabled(newState)
+        settingsStorage.saveVisualizationEnabled(newState)
+        sender.state = newState ? .on : .off
+        isVisualizationEnabled = newState
+    }
     
     @objc private func toggleLaunchAtLogin(_ sender: NSMenuItem) {
         let isEnabled = !LaunchAtLogin.shared.isEnabled()

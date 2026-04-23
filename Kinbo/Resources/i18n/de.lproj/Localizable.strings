@@ -14,6 +14,7 @@
 "menu_enable_mouse_sound" = "Mausklickgeräusche aktivieren";
 "menu_launch_at_login" = "Beim Start starten";
 "menu_dynamic_volume_balancing" = "Dynamische Lautstärkeausgleich";
+"menu_visualization" = "Visualisierung";
 "help_dynamic_volume_balancing_desc" = "Passt die Tastatur- und Mauslautstärke an, wenn sich die Systemlautstärke ändert, um ein konsistentes Klangerlebnis zu gewährleisten.";
 "menu_keyboard_sound" = "Tastaturgeräusch";
 "menu_mouse_sound" = "Mausgeräusch";

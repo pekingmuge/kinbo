@@ -23,6 +23,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         // 初始化浮动字符管理器
         FloatingCharacterManager.shared.setup()
+        
+        // 加载可视化状态
+        let visualizationEnabled = settingsStorage.loadVisualizationEnabled()
+        FloatingCharacterManager.shared.setVisualizationEnabled(visualizationEnabled)
 
         eventTapManager = EventTapManager(
             keyCallback: { [weak self] keyCode, isKeyDown in

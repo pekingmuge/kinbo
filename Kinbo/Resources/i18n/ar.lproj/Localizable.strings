@@ -14,7 +14,8 @@
 "menu_enable_mouse_sound" = "تمكين صوت نقر الماوس";
 "menu_launch_at_login" = "البدء عند تسجيل الدخول";
 "menu_dynamic_volume_balancing" = "موازنة الصوت الديناميكية";
-"help_dynamic_volume_balancing_desc" = "يضبط صوت لوحة المفاتيح والماوس عندما يتغير صوت النظام للحفاظ على شعور صوتي متسق.";
+"menu_visualization" = "تصور";
+"help_dynamic_volume_balancing_desc" = "يضبط صوت لوحة المفاتيح والماوس عندما يتغير صوت النظام للحفاظ على شعور صوتي متسق。";
 "menu_keyboard_sound" = "صوت لوحة المفاتيح";
 "menu_mouse_sound" = "صوت الماوس";
 "menu_about" = "حول";

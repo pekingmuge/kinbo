@@ -14,6 +14,7 @@
 "menu_enable_mouse_sound" = "Fare Tıklama Sesini Etkinleştir";
 "menu_launch_at_login" = "Girişte Başlat";
 "menu_dynamic_volume_balancing" = "Dinamik Ses Dengeleme";
+"menu_visualization" = "Görselleştirme";
 "help_dynamic_volume_balancing_desc" = "Sistem sesi değiştiğinde klavye ve fare sesini ayarlar, tutarlı bir ses hissi sağlar.";
 "menu_keyboard_sound" = "Klavye Ses";
 "menu_mouse_sound" = "Fare Ses";

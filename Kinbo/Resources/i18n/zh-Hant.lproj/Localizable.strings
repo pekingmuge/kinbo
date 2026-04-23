@@ -14,6 +14,7 @@
 "menu_enable_mouse_sound" = "啟用滑鼠點擊聲音";
 "menu_launch_at_login" = "開機啟動";
 "menu_dynamic_volume_balancing" = "動態音量平衡";
+"menu_visualization" = "可視化";
 "help_dynamic_volume_balancing_desc" = "系統音量變更時，自動調整鍵盤與滑鼠音量以維持一致的聽覺體驗。";
 "menu_keyboard_sound" = "鍵盤聲音";
 "menu_mouse_sound" = "滑鼠聲音";
