@@ -5,6 +5,7 @@
 "permission_button_cancel" = "Отмена";
 
 /* Status Bar Menu */
+"menu_open_input_monitoring" = "Открыть мониторинг ввода";
 "menu_sound_profiles" = "Клавиатуры";
 "menu_mouse_profiles" = "Мышь";
 "menu_volume" = "Громкость";

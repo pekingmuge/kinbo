@@ -23,6 +23,7 @@ class StatusBarController: NSObject, NSMenuDelegate {
     private var previousMouseVolume: Float = 1.0
     private var volumeObserver: NSObjectProtocol?
     private var permissionCancellable: AnyCancellable?
+    private var permissionMenuItem: NSMenuItem?
 
     init(soundEngine: SoundEngine, eventTapManager: EventTapManager) {
         self.soundEngine = soundEngine
@@ -57,7 +58,38 @@ class StatusBarController: NSObject, NSMenuDelegate {
         permissionCancellable = PermissionManager.shared.$hasPermission
             .sink { [weak self] hasPermission in
                 self?.updateStatusBarIcon(hasPermission: hasPermission)
+                self?.updatePermissionMenuItem(hasPermission: hasPermission)
             }
+    }
+
+    private func updatePermissionMenuItem(hasPermission: Bool) {
+        if hasPermission {
+            // 移除权限菜单项
+            if let menu = statusItem.menu, let item = permissionMenuItem {
+                menu.removeItem(item)
+                permissionMenuItem = nil
+            }
+        } else {
+            // 添加权限菜单项（如果还没有）
+            if permissionMenuItem == nil, let menu = statusItem.menu {
+                let item = NSMenuItem(
+                    title: NSLocalizedString("menu_open_input_monitoring", comment: "Open Input Monitoring"),
+                    action: #selector(openInputMonitoringSettings),
+                    keyEquivalent: ""
+                )
+                item.target = self
+                item.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: nil)
+                menu.insertItem(item, at: 0)
+                menu.insertItem(NSMenuItem.separator(), at: 1)
+                permissionMenuItem = item
+            }
+        }
+    }
+
+    @objc private func openInputMonitoringSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
+            NSWorkspace.shared.open(url)
+        }
     }
 
     deinit {
@@ -112,11 +144,11 @@ class StatusBarController: NSObject, NSMenuDelegate {
                 let combinedImage = NSImage(size: combinedSize)
 
                 combinedImage.lockFocus()
-                keyboardImage?.draw(at: NSPoint(x: 6, y: 0), from: .zero, operation: .sourceOver, fraction: 1.0)
-                warningImage?.draw(at: NSPoint(x: 16, y: 0), from: .zero, operation: .sourceOver, fraction: 1.0)
+                keyboardImage?.draw(at: NSPoint(x: 3, y: 2.5), from: .zero, operation: .sourceOver, fraction: 1.0)
+                warningImage?.draw(at: NSPoint(x: 15, y: 0), from: .zero, operation: .sourceOver, fraction: 1.0)
                 combinedImage.unlockFocus()
 
-                combinedImage.isTemplate = false
+                combinedImage.isTemplate = true
                 button.image = combinedImage
             }
         }

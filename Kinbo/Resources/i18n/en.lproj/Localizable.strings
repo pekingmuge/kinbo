@@ -5,6 +5,7 @@
 "permission_button_cancel" = "Cancel";
 
 /* Status Bar Menu */
+"menu_open_input_monitoring" = "Open Input Monitoring";
 "menu_sound_profiles" = "Keyboard";
 "menu_mouse_profiles" = "Mouse";
 "menu_volume" = "Volume";

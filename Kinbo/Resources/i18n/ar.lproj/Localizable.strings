@@ -5,6 +5,7 @@
 "permission_button_cancel" = "إلغاء";
 
 /* Status Bar Menu */
+"menu_open_input_monitoring" = "فتح مراقبة الإدخال";
 "menu_sound_profiles" = "لوحات المفاتيح";
 "menu_mouse_profiles" = "الماوس";
 "menu_volume" = "الصوت";

@@ -5,6 +5,7 @@
 "permission_button_cancel" = "İptal";
 
 /* Status Bar Menu */
+"menu_open_input_monitoring" = "Giriş İzlemeyi Aç";
 "menu_sound_profiles" = "Klavyeler";
 "menu_mouse_profiles" = "Fare";
 "menu_volume" = "Ses";

@@ -5,6 +5,7 @@
 "permission_button_cancel" = "ยกเลิก";
 
 /* Status Bar Menu */
+"menu_open_input_monitoring" = "เปิดการตรวจสอบการป้อนข้อมูล";
 "menu_sound_profiles" = "แป้นพิมพ์";
 "menu_mouse_profiles" = "เมาส์";
 "menu_volume" = "ระดับเสียง";
