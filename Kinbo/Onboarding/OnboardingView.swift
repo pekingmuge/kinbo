@@ -19,20 +19,16 @@ struct OnboardingView: View {
     
     private let totalPages = 3
     
-    @State private var hasInputMonitoringPermission = false
+    @ObservedObject private var permissionManager = PermissionManager.shared
     
     private var buttonText: String {
         if currentPage == totalPages - 1 {
             return Localized.onboardingButtonFinish
         } else if currentPage == 1 {
-            return hasInputMonitoringPermission ? Localized.onboardingButtonContinue : Localized.onboardingButtonOpenSettings
+            return permissionManager.hasPermission ? Localized.onboardingButtonContinue : Localized.onboardingButtonOpenSettings
         } else {
             return Localized.onboardingButtonNext
         }
-    }
-    
-    private func checkInputMonitoringPermission() {
-        hasInputMonitoringPermission = CGPreflightListenEventAccess()
     }
     
     private func openSystemSettings() {
@@ -41,8 +37,6 @@ struct OnboardingView: View {
             NSWorkspace.shared.open(url)
         }
     }
-    
-    @State private var permissionCheckTimer: Timer? = nil
     
     var body: some View {
         VStack(spacing: 0) {
@@ -105,7 +99,7 @@ struct OnboardingView: View {
                         // 调用完成回调
                         onComplete?()
                     } else if currentPage == 1 {
-                        if hasInputMonitoringPermission {
+                        if permissionManager.hasPermission {
                             // 已授权，继续到下一页
                             isGoingBack = false
                             withAnimation(.easeInOut(duration: 0.3)) {
@@ -133,18 +127,6 @@ struct OnboardingView: View {
             .padding(.bottom, 20)
         }
         .frame(width: 480, height: 600)
-        .onChange(of: currentPage) {
-            if $0 == 1 {
-                // 在 page2 时开始检查权限
-                checkInputMonitoringPermission()
-                permissionCheckTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
-                    checkInputMonitoringPermission()
-                }
-            } else {
-                // 离开 page2 时停止检查
-                permissionCheckTimer?.invalidate()
-            }
-        }
     }
 }
 

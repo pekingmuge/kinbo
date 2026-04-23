@@ -7,14 +7,14 @@
 
 import Cocoa
 import SwiftUI
+import Combine
 
 class AppDelegate: NSObject, NSApplicationDelegate {
 
     private var eventTapManager: EventTapManager?
     private var soundEngine: SoundEngine?
     public var statusBarController: StatusBarController?
-    private var permissionCheckTimer: Timer?
-    private var permissionWasGranted = false
+    private var permissionCancellable: AnyCancellable?
     private var onboardingWindowController: OnboardingWindowController?
     private let settingsStorage = SettingsStorage()
 
@@ -36,6 +36,25 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         )
 
         checkOnboardingStatus()
+        setupPermissionManager()
+    }
+
+    private func setupPermissionManager() {
+        PermissionManager.shared.startCheck()
+        setupPermissionObserver()
+    }
+
+    private func setupPermissionObserver() {
+        permissionCancellable = PermissionManager.shared.$hasPermission
+            .sink { [weak self] hasPermission in
+                guard let self = self else { return }
+
+                if hasPermission {
+                    _ = self.eventTapManager?.restartListening()
+                } else {
+                    self.eventTapManager?.stopListening()
+                }
+            }
     }
     
     private func checkOnboardingStatus() {
@@ -47,90 +66,25 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             onboardingWindowController?.show()
         } else {
             // Skip onboarding, check permission immediately
-            checkInputMonitoringPermission()
+            // checkInputMonitoringPermission()
         }
     }
 
     public func checkInputMonitoringPermission() {
-        let isGranted = checkEventTapPermission()
-        permissionWasGranted = isGranted
-
-        // 确保在主线程上调用事件点击相关方法
-        DispatchQueue.main.async {
-            if isGranted {
-                _ = self.eventTapManager?.startListening()
-            } else {
-                // 尝试启动监听，这会触发系统的权限请求对话框
-                _ = self.eventTapManager?.startListening()
-                
-                // 打开系统设置的输入监控页面
-                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
-                    NSWorkspace.shared.open(url)
-                }
-            }
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-            [weak self] in
-            self?.startPermissionCheckTimer()
-        }
-    }
-
-    private func checkEventTapPermission() -> Bool {
-        // 使用CGPreflightListenEventAccess()来检查权限，这是更准确的方法
-        _ = CGPreflightListenEventAccess()
-        
-        // 同时尝试使用CGEvent.tapCreate()来检查权限
-        let keyboardEvents: CGEventMask = (1 << CGEventType.keyDown.rawValue)
-        let eventTap = CGEvent.tapCreate(
-            tap: .cgSessionEventTap,
-            place: .headInsertEventTap,
-            options: .listenOnly,
-            eventsOfInterest: keyboardEvents,
-            callback: { _, _, _, _ in Unmanaged.passRetained(CGEvent(source: nil)!) },
-            userInfo: nil
-        )
-        
-        if let eventTap = eventTap {
-            CFMachPortInvalidate(eventTap)
-            return true
-        } else {
-            return false
-        }
-    }
-
-    private func startPermissionCheckTimer() {
-        stopPermissionCheckTimer()
-        permissionCheckTimer = Timer.scheduledTimer(
-            withTimeInterval: 1.0,
-            repeats: true
-        ) { [weak self] _ in
-            guard let self = self else { return }
-            let isGranted = self.checkEventTapPermission()
+        if !PermissionManager.shared.hasPermission {
+            // 尝试启动监听，这会触发系统的权限请求对话框
+            _ = self.eventTapManager?.startListening()
             
-            if isGranted != self.permissionWasGranted {
-                self.permissionWasGranted = isGranted
-                // 确保在主线程上调用事件点击相关方法
-                DispatchQueue.main.async {
-                    if isGranted {
-                        _ = self.eventTapManager?.restartListening()
-                    } else {
-                        self.eventTapManager?.stopListening()
-                    }
-                }
+            // 打开系统设置的输入监控页面
+            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
+                NSWorkspace.shared.open(url)
             }
         }
-        if let timer = permissionCheckTimer {
-            RunLoop.main.add(timer, forMode: .common)
-        }
-    }
-
-    private func stopPermissionCheckTimer() {
-        permissionCheckTimer?.invalidate()
-        permissionCheckTimer = nil
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        stopPermissionCheckTimer()
+        permissionCancellable?.cancel()
+        PermissionManager.shared.stopCheck()
         eventTapManager?.stopListening()
     }
 }

@@ -6,6 +6,7 @@
 //
 
 import Cocoa
+import Combine
 
 class StatusBarController: NSObject, NSMenuDelegate {
     
@@ -21,7 +22,8 @@ class StatusBarController: NSObject, NSMenuDelegate {
     private var previousVolume: Float = 1.0
     private var previousMouseVolume: Float = 1.0
     private var volumeObserver: NSObjectProtocol?
-    
+    private var permissionCancellable: AnyCancellable?
+
     init(soundEngine: SoundEngine, eventTapManager: EventTapManager) {
         self.soundEngine = soundEngine
         self.eventTapManager = eventTapManager
@@ -48,12 +50,21 @@ class StatusBarController: NSObject, NSMenuDelegate {
         
         setupStatusBar()
         setupMenu()
+        setupPermissionObserver()
     }
-    
+
+    private func setupPermissionObserver() {
+        permissionCancellable = PermissionManager.shared.$hasPermission
+            .sink { [weak self] hasPermission in
+                self?.updateStatusBarIcon(hasPermission: hasPermission)
+            }
+    }
+
     deinit {
         if let observer = volumeObserver {
             NotificationCenter.default.removeObserver(observer)
         }
+        permissionCancellable?.cancel()
     }
     
     private func updateSliders(keyVolume: Float, mouseVolume: Float) {
@@ -84,6 +95,30 @@ class StatusBarController: NSObject, NSMenuDelegate {
     private func setupStatusBar() {
         if let button = statusItem.button {
             button.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: NSLocalizedString("accessibility_keyboard", comment: "Kinbo"))
+            updateStatusBarIcon()
+        }
+    }
+
+    func updateStatusBarIcon(hasPermission: Bool = false) {
+        if let button = statusItem.button {
+            if hasPermission {
+                button.image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: NSLocalizedString("accessibility_keyboard", comment: "Kinbo"))
+            } else {
+                let config = NSImage.SymbolConfiguration(pointSize: 14, weight: .regular)
+                let keyboardImage = NSImage(systemSymbolName: "keyboard", accessibilityDescription: nil)?.withSymbolConfiguration(config)
+                let warningImage = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: "Warning")?.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 8, weight: .bold))
+
+                let combinedSize = NSSize(width: 28, height: 18)
+                let combinedImage = NSImage(size: combinedSize)
+
+                combinedImage.lockFocus()
+                keyboardImage?.draw(at: NSPoint(x: 6, y: 0), from: .zero, operation: .sourceOver, fraction: 1.0)
+                warningImage?.draw(at: NSPoint(x: 16, y: 0), from: .zero, operation: .sourceOver, fraction: 1.0)
+                combinedImage.unlockFocus()
+
+                combinedImage.isTemplate = false
+                button.image = combinedImage
+            }
         }
     }
 

@@ -9,8 +9,7 @@ import SwiftUI
 import AppKit
 
 struct OnboardingPage2View: View {
-    @State private var hasInputMonitoringPermission = false
-    @State private var permissionCheckTimer: Timer? = nil
+    @ObservedObject private var permissionManager = PermissionManager.shared
     
     fileprivate func stepWords(num: String, _ words: String) -> HStack<TupleView<(ZStack<TupleView<(some View, Text)>>, some View)>> {
         return HStack(alignment: .center) {
@@ -28,19 +27,15 @@ struct OnboardingPage2View: View {
         }
     }
     
-    private func checkInputMonitoringPermission() {
-        hasInputMonitoringPermission = CGPreflightListenEventAccess()
-    }
-    
     var body: some View {
         VStack(spacing: 25) {
             Spacer()
             
-            Image(systemName: hasInputMonitoringPermission ? "checkmark.shield.fill" : "gear.badge.checkmark")
+            Image(systemName: permissionManager.hasPermission ? "checkmark.shield.fill" : "gear.badge.checkmark")
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 40, height: 40)
-                .foregroundColor(hasInputMonitoringPermission ? Color("KinboGreen") : Color("KinboOrange"))
+                .foregroundColor(permissionManager.hasPermission ? Color("KinboGreen") : Color("KinboOrange"))
             
             Text(Localized.onboardingPage2Title)
                 .font(.system(size: 18, weight: .bold))
@@ -72,7 +67,7 @@ struct OnboardingPage2View: View {
             }
             .padding(.horizontal, 40)
 
-            if hasInputMonitoringPermission {
+            if permissionManager.hasPermission {
                 // 已授权状态
                 VStack(spacing: 12) {
                     HStack {
@@ -108,17 +103,6 @@ struct OnboardingPage2View: View {
             Spacer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .onAppear {
-            // 开始定期检查权限状态
-            checkInputMonitoringPermission()
-            permissionCheckTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
-                checkInputMonitoringPermission()
-            }
-        }
-        .onDisappear {
-            // 停止定时器
-            permissionCheckTimer?.invalidate()
-        }
     }
 }
 
