@@ -31,7 +31,7 @@ class EventTapManager {
         }
         
         // 监听键盘和鼠标事件
-        let keyboardEvents: CGEventMask = (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue)
+        let keyboardEvents: CGEventMask = (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue) | (1 << CGEventType.flagsChanged.rawValue)
         let mouseEvents: CGEventMask = (1 << CGEventType.leftMouseDown.rawValue) | (1 << CGEventType.leftMouseUp.rawValue) |
                                         (1 << CGEventType.rightMouseDown.rawValue) | (1 << CGEventType.rightMouseUp.rawValue) |
                                         (1 << CGEventType.otherMouseDown.rawValue) | (1 << CGEventType.otherMouseUp.rawValue)
@@ -208,26 +208,45 @@ class EventTapManager {
             if isCommandKey {
                 let isKeyDown = currentFlags.contains(.maskCommand)
                 manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
+                if isKeyDown, let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
+                    FloatingCharacterManager.shared.showCharacter(character)
+                }
             }
             
             if isShiftKey {
                 let isKeyDown = currentFlags.contains(.maskShift)
                 manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
+                if isKeyDown, let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
+                    FloatingCharacterManager.shared.showCharacter(character)
+                }
             }
             
             if isOptionKey {
                 let isKeyDown = currentFlags.contains(.maskAlternate)
                 manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
+                if isKeyDown, let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
+                    FloatingCharacterManager.shared.showCharacter(character)
+                }
             }
             
             if isControlKey {
                 let isKeyDown = currentFlags.contains(.maskControl)
                 manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
+                if isKeyDown, let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
+                    FloatingCharacterManager.shared.showCharacter(character)
+                }
             }
                         
             manager.previousFlags = currentFlags
         } else {
             manager.keyCallback(CGKeyCode(keyCode), type == .keyDown)
+            
+            // 显示敲击的字符
+            if type == .keyDown {
+                if let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
+                    FloatingCharacterManager.shared.showCharacter(character)
+                }
+            }
         }
         
         return Unmanaged.passRetained(event)

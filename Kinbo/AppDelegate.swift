@@ -21,6 +21,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         soundEngine = SoundEngine()
 
+        // 初始化浮动字符管理器
+        FloatingCharacterManager.shared.setup()
+
         eventTapManager = EventTapManager(
             keyCallback: { [weak self] keyCode, isKeyDown in
                 self?.soundEngine?.playKeySound(for: keyCode, isKeyDown: isKeyDown)
