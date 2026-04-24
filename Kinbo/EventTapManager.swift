@@ -19,6 +19,8 @@ class EventTapManager {
     private let mouseCallback: MouseEventCallback
     private var previousFlags: CGEventFlags = []
     private var isListening = false
+    private var currentModifierKeys: String = ""
+    private var pressedCharacters: [String] = []
     
     init(keyCallback: @escaping KeyEventCallback, mouseCallback: @escaping MouseEventCallback) {
         self.keyCallback = keyCallback
@@ -149,6 +151,25 @@ class EventTapManager {
         return startListening()
     }
     
+    private func getModifierKeysString(from flags: CGEventFlags) -> String {
+        var modifierKeys: [String] = []
+        
+        if flags.contains(.maskControl) {
+            modifierKeys.append("⌃")
+        }
+        if flags.contains(.maskAlternate) {
+            modifierKeys.append("⌥")
+        }
+        if flags.contains(.maskShift) {
+            modifierKeys.append("⇧")
+        }
+        if flags.contains(.maskCommand) {
+            modifierKeys.append("⌘")
+        }
+        
+        return modifierKeys.joined()
+    }
+    
     private static let eventTapCallback: CGEventTapCallBack = { 
         (proxy: CGEventTapProxy, 
          type: CGEventType, 
@@ -206,46 +227,28 @@ class EventTapManager {
             let isControlKey = currentFlags.contains(.maskControl) != manager.previousFlags.contains(.maskControl)
             let isCapsLockKey = currentFlags.contains(.maskAlphaShift) != manager.previousFlags.contains(.maskAlphaShift)
             
-            if isCommandKey {
-                let isKeyDown = currentFlags.contains(.maskCommand)
+            // 检查是否有任何修饰键状态改变
+            if isCommandKey || isShiftKey || isOptionKey || isControlKey || isCapsLockKey {
+                // 对于修饰键，根据当前标志位状态判断是按下还是释放
+                let isKeyDown = currentFlags.contains(.maskCommand) || 
+                               currentFlags.contains(.maskShift) || 
+                               currentFlags.contains(.maskAlternate) || 
+                               currentFlags.contains(.maskControl) ||
+                               currentFlags.contains(.maskAlphaShift)
+                
                 manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
-                if isKeyDown, let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
-                    FloatingCharacterManager.shared.showCharacter(character)
+                
+                // 构建当前所有按下的修饰键组合
+                manager.currentModifierKeys = manager.getModifierKeysString(from: currentFlags)
+                
+                // 重置字符列表
+                manager.pressedCharacters = []
+                
+                if !manager.currentModifierKeys.isEmpty {
+                    FloatingCharacterManager.shared.showCharacter(manager.currentModifierKeys)
                 }
             }
             
-            if isShiftKey {
-                let isKeyDown = currentFlags.contains(.maskShift)
-                manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
-                if isKeyDown, let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
-                    FloatingCharacterManager.shared.showCharacter(character)
-                }
-            }
-            
-            if isOptionKey {
-                let isKeyDown = currentFlags.contains(.maskAlternate)
-                manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
-                if isKeyDown, let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
-                    FloatingCharacterManager.shared.showCharacter(character)
-                }
-            }
-            
-            if isControlKey {
-                let isKeyDown = currentFlags.contains(.maskControl)
-                manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
-                if isKeyDown, let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
-                    FloatingCharacterManager.shared.showCharacter(character)
-                }
-            }
-            
-            if isCapsLockKey {
-                let isKeyDown = currentFlags.contains(.maskAlphaShift)
-                manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
-                if isKeyDown, let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
-                    FloatingCharacterManager.shared.showCharacter(character)
-                }
-            }
-                        
             manager.previousFlags = currentFlags
         } else {
             manager.keyCallback(CGKeyCode(keyCode), type == .keyDown)
@@ -253,7 +256,26 @@ class EventTapManager {
             // 显示敲击的字符
             if type == .keyDown {
                 if let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
-                    FloatingCharacterManager.shared.showCharacter(character)
+                    // 构建组合键字符串
+                    let currentFlags = event.flags
+                    let modifierKeys = manager.getModifierKeysString(from: currentFlags)
+                    
+                    if !modifierKeys.isEmpty {
+                        // 有修饰键时，添加字符到列表并显示所有字符
+                        manager.pressedCharacters.append(character)
+                        
+                        // 限制字符数量，避免显示过长
+                        if manager.pressedCharacters.count > 5 {
+                            manager.pressedCharacters.removeFirst()
+                        }
+                        
+                        // 构建显示字符串：修饰键+所有字符
+                        let combinationString = "\(modifierKeys)+\(manager.pressedCharacters.joined(separator: " "))"
+                        FloatingCharacterManager.shared.showCharacter(combinationString)
+                    } else {
+                        // 没有修饰键时，显示单个字符
+                        FloatingCharacterManager.shared.showCharacter(character)
+                    }
                 }
             }
         }

@@ -142,8 +142,8 @@ class FloatingCharacterManager {
             42: "\\", 43: ",", 44: "/", 45: "N", 46: "M", 47: ".",
             48: "Tab ⇥", 49: "Space", 50: "`", 51: "⌫ Delete",
             53: "Esc",
-            55: "⌘", 56: "Shift ⇧", 57: "⇪ CapsLock", 58: "⌥", 59: "⌃",
-            60: "⇧ Shift", 61: "⌥", 62: "⌃", 54: "⌘", // right
+            55: "⌘", 56: "⇧", 57: "⇪", 58: "⌥", 59: "⌃",
+            60: "⇧", 61: "⌥", 62: "⌃", 54: "⌘", // right
             63: "Fn",
             96: "F5", 97: "F6", 98: "F7", 99: "F3", 100: "F8", 101: "F9",
             102: "F11", 103: "F11", 104: "F14", 106: "F10", 107: "F12",
@@ -151,6 +151,7 @@ class FloatingCharacterManager {
             118: "F4", 119: "F2", 120: "F2", 121: "F3", 122: "F1",
             123: "←", 124: "→", 125: "↓", 126: "↑"
         ]
+        print("convertKeyCodeToCharacter", keyCode, keyMap[keyCode])
         return keyMap[keyCode]
     }
 }

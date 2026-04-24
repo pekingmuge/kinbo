@@ -97,6 +97,7 @@ struct FloatingCharacterView: View {
             .overlay(
                 RoundedRectangle(cornerRadius: 30)
                     .stroke(Color.white.opacity(0.5), lineWidth: 1.5)
+                    .shadow(color: Color.black.opacity(0.2), radius: 5, x: 0, y: 2)
             )
             .opacity(viewModel.isHiding ? 0 : 1)
             .scaleEffect(viewModel.isHiding ? 0.9 : 1.0)
