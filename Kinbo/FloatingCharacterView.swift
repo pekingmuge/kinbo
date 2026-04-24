@@ -29,7 +29,7 @@ class FloatingCharacterViewModel: ObservableObject {
         
         // 动画显示
         withAnimation(.easeOut(duration: 0.15)) {
-            scale = 1.05
+            scale = 1.382
         }
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {

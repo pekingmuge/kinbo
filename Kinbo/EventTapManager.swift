@@ -204,6 +204,7 @@ class EventTapManager {
             let isShiftKey = currentFlags.contains(.maskShift) != manager.previousFlags.contains(.maskShift)
             let isOptionKey = currentFlags.contains(.maskAlternate) != manager.previousFlags.contains(.maskAlternate)
             let isControlKey = currentFlags.contains(.maskControl) != manager.previousFlags.contains(.maskControl)
+            let isCapsLockKey = currentFlags.contains(.maskAlphaShift) != manager.previousFlags.contains(.maskAlphaShift)
             
             if isCommandKey {
                 let isKeyDown = currentFlags.contains(.maskCommand)
@@ -231,6 +232,14 @@ class EventTapManager {
             
             if isControlKey {
                 let isKeyDown = currentFlags.contains(.maskControl)
+                manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
+                if isKeyDown, let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
+                    FloatingCharacterManager.shared.showCharacter(character)
+                }
+            }
+            
+            if isCapsLockKey {
+                let isKeyDown = currentFlags.contains(.maskAlphaShift)
                 manager.keyCallback(CGKeyCode(keyCode), isKeyDown)
                 if isKeyDown, let character = FloatingCharacterManager.shared.convertKeyCodeToCharacter(CGKeyCode(keyCode)) {
                     FloatingCharacterManager.shared.showCharacter(character)
