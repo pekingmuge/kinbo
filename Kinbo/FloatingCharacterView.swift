@@ -84,7 +84,8 @@ struct FloatingCharacterView: View {
             ZStack {
                 RoundedRectangle(cornerRadius: 30)
                     .fill(Color.black.opacity(0.85))
-                    .frame(width: 200, height: 60)
+                    .frame(minWidth: 120, maxWidth: .infinity)
+                    .frame(height: 60)
                 
                 Text(viewModel.character)
                     .font(.system(size: 18, weight: .semibold))
@@ -92,8 +93,11 @@ struct FloatingCharacterView: View {
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
                     .scaleEffect(viewModel.isDragging ? 1.0 : viewModel.scale)
+                    .frame(minWidth: 88) // 确保文本有最小宽度
             }
-            .frame(width: 200, height: 60)
+            .frame(minWidth: 120, maxWidth: .infinity)
+            .frame(height: 60)
+//            .padding(.horizontal, 80)
             .overlay(
                 RoundedRectangle(cornerRadius: 30)
                     .stroke(Color.white.opacity(0.5), lineWidth: 1.5)
@@ -135,14 +139,16 @@ class FloatingCharacterViewController: NSViewController {
         let floatingView = FloatingCharacterView(viewModel: viewModel)
         hostingView = NSHostingView(rootView: floatingView)
         view = hostingView!
-        view.frame = NSRect(x: 0, y: 0, width: 200, height: 60)
-        view.setFrameSize(NSSize(width: 200, height: 60))
         view.autoresizingMask = [.width, .height]
-        hostingView?.frame = NSRect(x: 0, y: 0, width: 200, height: 60)
+        view.setContentCompressionResistancePriority(.required, for: .horizontal)
+        view.setContentHuggingPriority(.defaultLow, for: .horizontal)
     }
     
     func showCharacter(_ character: String, at location: CGPoint) {
         viewModel.showCharacter(character, at: location)
+        // 强制更新布局以适应新内容
+        view.needsLayout = true
+        view.layoutSubtreeIfNeeded()
     }
     
     func hideCharacter() {

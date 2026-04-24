@@ -25,7 +25,7 @@ class FloatingCharacterManager {
         
         // 使用 NSPanel 而不是 NSWindow，更适合浮动显示
         let panel = NSPanel(
-            contentRect: NSRect(x: 0, y: 0, width: 200, height: 60),
+            contentRect: NSRect(x: 0, y: 0, width: 120, height: 60), // 最小宽度
             styleMask: [.nonactivatingPanel],
             backing: .buffered,
             defer: false
@@ -50,7 +50,7 @@ class FloatingCharacterManager {
         // 定位面板到屏幕底部正中央
         if let screen = NSScreen.main {
             let screenFrame = screen.frame
-            let panelWidth: CGFloat = 200
+            let panelWidth: CGFloat = 120 // 最小宽度
             let panelHeight: CGFloat = 60
             let screenCenterX = screenFrame.origin.x + screenFrame.size.width / 2
             let panelX = screenCenterX - panelWidth / 2
@@ -92,7 +92,7 @@ class FloatingCharacterManager {
                 panel.setFrameOrigin(position)
             } else if let screen = NSScreen.main {
                 let screenFrame = screen.frame
-                let panelWidth: CGFloat = 200
+                let panelWidth: CGFloat = 120 // 最小宽度
                 let screenCenterX = screenFrame.origin.x + screenFrame.size.width / 2
                 let panelX = screenCenterX - panelWidth / 2
                 let panelY = 120.0
@@ -105,6 +105,25 @@ class FloatingCharacterManager {
             if let characterViewController = self.characterViewController {
                 let location = CGPoint(x: panel.frame.width / 2, y: panel.frame.height / 2)
                 characterViewController.showCharacter(character, at: location)
+                
+                // 强制面板调整大小以适应内容
+                panel.contentView?.needsLayout = true
+                panel.contentView?.layoutSubtreeIfNeeded()
+                if let contentSize = panel.contentView?.fittingSize {
+                    let newWidth = max(contentSize.width + 32, 120) // 最小宽度 120，加上左右 padding
+                    let newHeight = max(contentSize.height + 20, 60) // 最小高度 60，加上上下 padding
+                    let currentFrame = panel.frame
+                    panel.setFrame(NSRect(x: currentFrame.origin.x, y: currentFrame.origin.y, width: newWidth, height: newHeight), display: true)
+                    
+                    // 重新定位到中心
+                    if let screen = NSScreen.main, let position = self.lastPosition {
+                        let screenFrame = screen.frame
+                        let screenCenterX = screenFrame.origin.x + screenFrame.size.width / 2
+                        let newPanelX = screenCenterX - newWidth / 2
+                        panel.setFrame(NSRect(x: newPanelX, y: position.y, width: newWidth, height: newHeight), display: true)
+                        self.lastPosition = NSPoint(x: newPanelX, y: position.y)
+                    }
+                }
             }
         }
     }
@@ -151,7 +170,6 @@ class FloatingCharacterManager {
             118: "F4", 119: "F2", 120: "F2", 121: "F3", 122: "F1",
             123: "←", 124: "→", 125: "↓", 126: "↑"
         ]
-        print("convertKeyCodeToCharacter", keyCode, keyMap[keyCode])
         return keyMap[keyCode]
     }
 }
