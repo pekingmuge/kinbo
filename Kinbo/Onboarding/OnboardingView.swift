@@ -7,6 +7,7 @@
 
 import SwiftUI
 import AppKit
+import CoreGraphics
 
 struct OnboardingView: View {
     @State private var currentPage = 0
@@ -19,13 +20,15 @@ struct OnboardingView: View {
     
     private let totalPages = 3
     
-    @ObservedObject private var permissionManager = PermissionManager.shared
+    private var hasPermission: Bool {
+        CGPreflightListenEventAccess()
+    }
     
     private var buttonText: String {
         if currentPage == totalPages - 1 {
             return Localized.onboardingButtonFinish
         } else if currentPage == 1 {
-            return permissionManager.hasPermission ? Localized.onboardingButtonContinue : Localized.onboardingButtonOpenSettings
+            return hasPermission ? Localized.onboardingButtonContinue : Localized.onboardingButtonOpenSettings
         } else {
             return Localized.onboardingButtonNext
         }
@@ -69,7 +72,7 @@ struct OnboardingView: View {
             
             // Navigation Buttons
             HStack(spacing: 20) {
-                if currentPage > 0 {
+                if currentPage > 0 && currentPage < totalPages - 1 {
                     Button(action: {
                         // 先设置方向，再执行动画
                         isGoingBack = true
@@ -99,7 +102,7 @@ struct OnboardingView: View {
                         // 调用完成回调
                         onComplete?()
                     } else if currentPage == 1 {
-                        if permissionManager.hasPermission {
+                        if hasPermission {
                             // 已授权，继续到下一页
                             isGoingBack = false
                             withAnimation(.easeInOut(duration: 0.3)) {
@@ -126,6 +129,12 @@ struct OnboardingView: View {
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 20)
+        }
+        .onAppear {
+            // 如果已授权，直接跳转到第3页
+            if hasPermission {
+                currentPage = 2
+            }
         }
         .frame(width: 480, height: 600)
     }

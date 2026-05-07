@@ -49,8 +49,8 @@ struct OnboardingPage1View: View {
 
             // 放置3个feature介绍
             HStack(spacing: 80) {
-                feature(systemName: "wave.3.up", feature: Localized.onboardingPage1FeatureSpatialAudio)
-                feature(systemName: "keyboard", feature: Localized.onboardingPage1FeatureKeyboard)
+                feature(systemName: "keyboard.badge.eye", feature: Localized.onboardingPage1FeatureSpatialAudio)
+                feature(systemName: "ear.badge.waveform", feature: Localized.onboardingPage1FeatureKeyboard)
                 feature(systemName: "lock.shield", feature: Localized.onboardingPage1FeatureSafe)
             }
             .padding(.horizontal, 20)
@@ -61,10 +61,15 @@ struct OnboardingPage1View: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
-
-struct OnboardingPage1View_Previews: PreviewProvider {
-    static var previews: some View {
-        OnboardingPage1View()
-            .frame(height: 400)
-    }
+#Preview {
+    OnboardingPage1View()
+        .environment(\.locale, Locale(identifier: "en"))
+        
 }
+
+//struct OnboardingPage1View_Previews: PreviewProvider {
+//    static var previews: some View {
+//        OnboardingPage1View()
+//            .frame(height: 400)
+//    }
+//}

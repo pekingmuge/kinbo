@@ -83,8 +83,21 @@ class StatusBarController: NSObject, NSMenuDelegate {
                     keyEquivalent: ""
                 )
                 item.target = self
-                item.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: nil)
+                
+                // 设置红色图标（使用 macOS 13+ 的 paletteColors API）
+                if let originalImage = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: nil) {
+                    let config = NSImage.SymbolConfiguration(paletteColors: [.systemRed])
+                    item.image = originalImage.withSymbolConfiguration(config)
+                }
+                
                 item.toolTip = NSLocalizedString("menu_open_input_monitoring_tooltip", comment: "Click to open System Settings and enable Input Monitoring permission")
+                
+                // 设置红色文字
+                item.attributedTitle = NSAttributedString(
+                    string: item.title,
+                    attributes: [.foregroundColor: NSColor.systemRed]
+                )
+                
                 menu.insertItem(item, at: 0)
                 menu.insertItem(NSMenuItem.separator(), at: 1)
                 permissionMenuItem = item

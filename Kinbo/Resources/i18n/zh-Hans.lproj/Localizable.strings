@@ -66,18 +66,18 @@
 
 /* 引导页 1 */
 "onboarding_page1_title" = "Kinbo";
-"onboarding_page1_slogan" = "用令人愉悦的声音提升您的打字体验";
-"onboarding_page1_feature_spatial_audio" = "空间音频";
-"onboarding_page1_feature_keyboard" = "键盘";
-"onboarding_page1_feature_safe" = "无数据记录";
+"onboarding_page1_slogan" = "通过实时视觉和听觉反馈，增强您的键盘输入感知";
+"onboarding_page1_feature_spatial_audio" = "视觉反馈";
+"onboarding_page1_feature_keyboard" = "听觉提示";
+"onboarding_page1_feature_safe" = "隐私保护";
 
 /* 引导页 2 */
-"onboarding_page2_title" = "输入监控";
-"onboarding_page2_description" = "Kinbo 完全在您的 Mac 上运行，仅使用键盘输入来生成音效。\n您输入的内容不会离开您的设备。";
-"onboarding_page2_detect_normal_typing" = "检测正常打字";
-"onboarding_page2_no_passwords" = "无密码记录";
+"onboarding_page2_title" = "输入监控权限";
+"onboarding_page2_description" = "Kinbo 所有键盘事件处理均在您的设备本地执行，不会记录、存储、传输或分析任何输入内容或个人数据。";
+"onboarding_page2_detect_normal_typing" = "实时反馈";
+"onboarding_page2_no_passwords" = "零数据记录";
 "onboarding_page2_authorized" = "已授权";
-"onboarding_page2_authorized_description" = "输入监控权限已成功启用，Kinbo 可以正常监听键盘输入。";
+"onboarding_page2_authorized_description" = "输入监控权限已成功启用，Kinbo 可以为您提供实时的视觉和听觉反馈。";
 "onboarding_page2_step1" = "点击下方「打开系统设置」按钮";
 "onboarding_page2_step2" = "点击左下角的 + 按钮";
 "onboarding_page2_step3" = "从应用程序列表中选择 Kinbo";
@@ -85,4 +85,4 @@
 
 /* 引导页 3 */
 "onboarding_page3_title" = "准备就绪！";
-"onboarding_page3_description" = "享受增强的打字体验！您可以从菜单栏更改音效风格和调节音量。";
+"onboarding_page3_description" = "享受增强的打字体验！您可以从菜单栏自定义反馈风格、视觉外观和声音偏好，创造更舒适、更无障碍的打字体验。";
